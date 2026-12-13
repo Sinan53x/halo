@@ -384,12 +384,16 @@ function Inspector({ page, source, trainedName }: { page: Page; source: SourceBu
 
 function BubbleStrip({ page, selectedId, onSelect }: { page: Page; selectedId: string; onSelect: (id: string) => void }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [moreLeft, setMoreLeft] = useState(false);
   const [moreRight, setMoreRight] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const update = () => setMoreRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    const update = () => {
+      setMoreLeft(el.scrollLeft > 4);
+      setMoreRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    };
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
       const next = clamp(el.scrollLeft + e.deltaY, 0, el.scrollWidth - el.clientWidth);
@@ -410,37 +414,81 @@ function BubbleStrip({ page, selectedId, onSelect }: { page: Page; selectedId: s
     };
   }, [page.scene_id]);
 
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    ref.current
+      ?.querySelector(`[data-bubble="${selectedId}"]`)
+      ?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }, [selectedId, page.scene_id]);
+
+  const nudge = (dir: 1 | -1) => {
+    const el = ref.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: dir * Math.round(el.clientWidth * 0.7), behavior: reduce ? "auto" : "smooth" });
+  };
+
   return (
-    <div
-      ref={ref}
-      className={cx("no-scrollbar flex gap-1 overflow-x-auto border-t-2 border-ink bg-white p-1.5", moreRight && "[mask-image:linear-gradient(to_right,#000_92%,transparent)]")}
-      role="group"
-      aria-label="Balloons on this page"
-    >
-      {page.source_bubbles.map((b) => {
-        const base = outputFor(page, "base", b.id)?.status ?? "missing";
-        const trained = outputFor(page, "trained", b.id)?.status ?? "missing";
-        const active = b.id === selectedId;
-        return (
-          <button
-            key={b.id}
-            type="button"
-            onClick={() => onSelect(b.id)}
-            aria-pressed={active}
-            title={`base: ${statusText[base]} · ${DISPLAY_NAME}: ${statusText[trained]}`}
-            className={cx(
-              "press flex shrink-0 items-center gap-1.5 rounded-[4px] px-2 py-1 font-mono text-xs font-semibold",
-              active ? "bg-ink text-paper" : "text-ink-soft hover:bg-paper-deep",
-            )}
-          >
+    <div className="relative border-t-2 border-ink bg-white">
+      <div
+        ref={ref}
+        className={cx(
+          "no-scrollbar flex gap-1 overflow-x-auto p-1.5",
+          moreLeft && "[mask-image:linear-gradient(to_right,transparent,#000_8%,#000_100%)]",
+          moreRight && "[mask-image:linear-gradient(to_right,#000_92%,transparent)]",
+          moreLeft && moreRight && "[mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]",
+        )}
+        role="group"
+        aria-label="Bubbles on this page"
+      >
+        {page.source_bubbles.map((b) => {
+          const base = outputFor(page, "base", b.id)?.status ?? "missing";
+          const trained = outputFor(page, "trained", b.id)?.status ?? "missing";
+          const active = b.id === selectedId;
+          return (
+            <button
+              key={b.id}
+              type="button"
+              data-bubble={b.id}
+              onClick={() => onSelect(b.id)}
+              aria-pressed={active}
+              title={`base: ${statusText[base]} · ${DISPLAY_NAME}: ${statusText[trained]}`}
+              className={cx(
+                "press flex shrink-0 items-center gap-1.5 rounded-[4px] px-2 py-1 font-mono text-xs font-semibold",
+                active ? "bg-ink text-paper" : "text-ink-soft hover:bg-paper-deep",
+              )}
+            >
             <span className="flex gap-0.5" aria-hidden>
               <span className={cx("h-2 w-2 rounded-full", statusColor[base])} />
               <span className={cx("h-2 w-2 rounded-full", statusColor[trained])} />
             </span>
             {b.id}
           </button>
-        );
-      })}
+          );
+        })}
+      </div>
+      {moreLeft || moreRight ? (
+        <>
+          <button
+            type="button"
+            onClick={() => nudge(-1)}
+            disabled={!moreLeft}
+            aria-label="Show earlier bubbles"
+            className="press absolute left-1 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-[4px] border-2 border-ink bg-white font-display text-sm font-black text-ink shadow-[2px_2px_0_rgba(26,23,20,0.25)] disabled:opacity-0"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onClick={() => nudge(1)}
+            disabled={!moreRight}
+            aria-label="Show more bubbles"
+            className="press absolute right-1 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-[4px] border-2 border-ink bg-white font-display text-sm font-black text-ink shadow-[2px_2px_0_rgba(26,23,20,0.25)] disabled:opacity-0"
+          >
+            ›
+          </button>
+        </>
+      ) : null}
     </div>
   );
 }
@@ -455,7 +503,10 @@ function ProvenanceLine({ page, mode, trainedName }: { page: Page; mode: Mode; t
     return (
       <>
         <span className="caption">Original</span>
-        <span>Korean lettering from Pepper&amp;Carrot. The model never sees this image, only the extracted text.</span>
+        <span>
+          Korean lettering from Pepper&amp;Carrot. The model never sees this image, only the extracted text. Bubble markers are hidden here: the
+          Korean scan uses a different page layout, so the saved bubble boxes would land in the wrong spots. The strip below still inspects every bubble.
+        </span>
       </>
     );
   }
