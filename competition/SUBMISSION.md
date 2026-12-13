@@ -29,7 +29,7 @@ On a second H200 run with staged weights, base scored 0.2034 and R4 scored 0.639
 bash scripts/run_full_eval.sh --eval-file hf://datasets/Sinanxv/comicloc-scenes/eval.jsonl --trained Sinanxv/comicloc-qwen3-4b-r4-champion
 ```
 
-The command scores both checkpoints without keys once public. See [training and replay](../docs/REPRODUCE.md) and [diagnostics](../docs/DIAGNOSTICS.md). Run `python3 scripts/restore_reports.py` to verify and extract the saved reports in `evidence/`.
+The command scores both checkpoints without API keys. To retrain R4 from R2, follow [training and replay](../docs/REPRODUCE.md) before running `finetune.command`. Run `python3 scripts/restore_reports.py` to verify and extract the saved reports in `evidence/`. See [diagnostics](../docs/DIAGNOSTICS.md) for the scoring checks.
 
 ## Credits and limits
 

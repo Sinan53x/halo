@@ -134,7 +134,16 @@ optimization:
 finetune:
   checkpoint: "https://huggingface.co/Sinanxv/comicloc-qwen3-4b-r4-champion"
   recipe: "configs/dpo_qwen3_4b_wc_r4.yaml"
-  command: "bash scripts/reproduce_r4.sh plan && bash scripts/reproduce_r4.sh <stage> --execute (stages in order: stage-inputs, sft, restem, dpo1, dpo2, merge, soup, eval; see docs/REPRODUCE.md)"
+  command: |-
+    export HF_NAMESPACE=Sinanxv COMICLOC_REPRO_PREFIX=r4_repro
+    bash scripts/reproduce_r4.sh stage-inputs --execute &&
+    bash scripts/reproduce_r4.sh restem --execute &&
+    bash scripts/reproduce_r4.sh merge --adapter r4_repro/comicloc-r4-rest-em-wc/checkpoint-74 --dst r4_repro/comicloc-r4-rest-em-wc-ep2-merged --execute &&
+    bash scripts/reproduce_r4.sh dpo1 --execute &&
+    bash scripts/reproduce_r4.sh merge --adapter r4_repro/comicloc-r4-dpo-wc/checkpoint-104 --dst r4_repro/comicloc-r4-dpo-wc-ep2-merged --execute &&
+    bash scripts/reproduce_r4.sh dpo2 --execute &&
+    bash scripts/reproduce_r4.sh merge --adapter r4_repro/comicloc-r4-dpo-iter2/checkpoint-83 --dst r4_repro/comicloc-r4-dpo-iter2-merged --execute &&
+    bash scripts/reproduce_r4.sh soup --execute
   dataset: "https://huggingface.co/datasets/Sinanxv/comicloc-dpo-v4-wc"
   dataset_code: "comicloc/pipeline/dpo_r4.py"
   generated_with: ["OpenAI: gpt-4.1-mini", "OpenAI: gpt-4.1", "OpenRouter: qwen/qwen3-235b-a22b-2507", "OpenRouter: google/gemini-2.5-flash-lite", "OpenRouter: google/gemini-3.8-flash", "OpenRouter: deepseek/deepseek-chat-v3"]
@@ -188,7 +197,7 @@ extra:
   r5_followup: "not judged; anthropic/claude-sonnet-5.5 teacher rollouts via OpenRouter (160 scenes, USD 3.44) + SFX-gap and lexicon drills -> https://huggingface.co/datasets/Sinanxv/comicloc-dpo-v5-sonnet-sfx-wc (1,173 pairs / 1,114 train, 630 scenes); LoRA/full RPO (TRL DPOTrainer, rpo_alpha) from R4 soup and WC-ReST-EM plus three soups: best held-out 0.6335 (r5_soup_ep1_5050), best fresh 0.8515 (r5_lora_rpo_from_soup_ep2); reports eval_results_r5/"
   r6_followup: "not judged; bubble-fit 'tightfit' DPO pairs https://huggingface.co/datasets/Sinanxv/comicloc-dpo-v6-tightfit-wc (558 pairs / 544 train, 366 scenes; chosen fit 0.9665 vs rejected 0.5682) from R4 and R5-A, then blended; best blend r6_soup_r5a_50_r6b_50 (R5-A ckpt-280 + R6-B ckpt-136 per Modal merge records) 0.6375 +/- 0.0063 held-out, 0.8456 fresh, gencap 1.0000; strict all-lines-fit 193/405 vs R4 166/405; paired bootstrap R6-R4 +0.00153, approx 95% CI -0.00674..+0.00960 (10,000 resamples, NumPy seed 1213); reports eval_results_r6/"
   h200_repeat: "Same frozen held-out scenes, keyless staged R4 0.6391 vs base 0.2034. Additional synthetic 100, R4 0.8458 vs base 0.7380. Instruction-injection trials 75/75 for R4 vs 51/75 for base. See docs/EXPERIMENTS.md."
-  r4_champion_hub_revision: "f1160a7229f714575a26f80653ba9981d7cccfaa (card update only, identical weights to 38d4c467cc9c7b90fa83f996e54f9d46747da207)"
+  r4_champion_hub_revision: "f2bd392b082bc2e005e3a47e7f0007c3fa299fbc (card update only, identical weights to 38d4c467cc9c7b90fa83f996e54f9d46747da207)"
   whitecircle_policy_uuid: "8172f538-6a62-40fb-8602-ed9e4aceea8b"
   whitecircle_verdict_coverage: "R2 GRPO 1.0000 (2968/2968); R4 ReST-EM filter 425/425 candidates, 1275 events, 0 retries, 65 flagged (15.3%); R5 pair screen 748 checks / 2244 events / 0 retries; R6 pair screen 90 checks / 270 events / 0 retries"
   wc_heldout_audit_r4: "60 scenes x 5 arms, 900 events, 2.994 ev/s, 0 retries, 100% cov (data/wc_audit_report_r4.json): pass rate R2 WC-GRPO 75.0%, R4 WC-ReST-EM 88.3%, R4 WC-DPO-I2 83.3%, R4 WC-DPO-I1 80.0%, R4 soup 78.3%; JA flag rate R2 35% -> soup 15%"
