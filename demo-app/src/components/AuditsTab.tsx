@@ -383,9 +383,19 @@ function PairCard({ pair, index }: { pair: JuryPair; index: number }) {
           </div>
         ) : Math.abs(all.a_win_rate - all.b_win_rate) < 0.1 ? (
           <div className="rounded-2xl border border-fit/25 bg-fit/10 p-3 text-sm leading-6 text-ink-soft">
-            <strong className="text-ink">No fluency trade-off.</strong> Training against the White Circle grader leaves blind judges at a near coin flip
-            ({all.b_wins}–{all.ties}–{all.a_wins}); mean overall scores per judge differ by at most{" "}
-            {Math.max(...pair.per_judge.map((j) => Math.abs(j.mean_overall.a - j.mean_overall.b))).toFixed(3)} on a 1–5 scale.
+            {pair.a.includes("Det") || pair.b.includes("WC") ? (
+              <>
+                <strong className="text-ink">No fluency trade-off.</strong> Training against the White Circle grader leaves blind judges at a near coin flip
+                ({all.b_wins}–{all.ties}–{all.a_wins}); mean overall scores per judge differ by at most{" "}
+                {Math.max(...pair.per_judge.map((j) => Math.abs(j.mean_overall.a - j.mean_overall.b))).toFixed(3)} on a 1–5 scale.
+              </>
+            ) : (
+              <>
+                <strong className="text-ink">Near coin flip.</strong> Blind judges split {armLabel(pair.a)} {all.a_wins}, {armLabel(pair.b)} {all.b_wins}, with {all.ties} ties;
+                mean overall scores per judge differ by at most{" "}
+                {Math.max(...pair.per_judge.map((j) => Math.abs(j.mean_overall.a - j.mean_overall.b))).toFixed(3)} on a 1–5 scale.
+              </>
+            )}
             {otherStatuses.length ? ` (${otherStatuses.join("; ")}.)` : ""}
           </div>
         ) : null}
@@ -438,7 +448,9 @@ function JuryPanel({ jury, picker }: { jury: Jury; picker?: ReactNode }) {
           <div className="rounded-[4px] bg-white/5 p-3">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">judge agreement (Fleiss&apos; κ)</p>
             <p className="font-display text-3xl font-black">{jury.pairs.map((p) => p.agreement.all_scenes.fleiss_kappa.toFixed(2)).join(" / ")}</p>
-            <p className="font-mono text-[11px] text-paper/60">pair 1 / pair 2 · 0 = chance, 1 = unanimous</p>
+            <p className="font-mono text-[11px] text-paper/60">
+              {jury.pairs.length > 1 ? jury.pairs.map((_, i) => `pair ${i + 1}`).join(" / ") : "this pair"} · 0 = chance, 1 = unanimous
+            </p>
           </div>
           <div className="rounded-[4px] bg-white/5 p-3">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">OpenRouter spend</p>

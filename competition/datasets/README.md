@@ -2,9 +2,8 @@
 
 Dataset cards for the Hugging Face datasets behind the Halo Competition submission (track `ft-hf`,
 model `Qwen/Qwen3-4B-Instruct-2507`, judged checkpoint `Sinanxv/comicloc-qwen3-4b-r4-champion`).
-All repos are private on the Hub until the final submission. Cards for the Round 4 datasets also
-live under `competition_draft/model_cards/datasets/` for the Hub upload; this directory is the
-complete set for the ported repository.
+Cards for the Round 4 datasets also live under `competition/model_cards/datasets/` for the Hub
+upload; this directory is the complete set for the ported repository.
 
 | Card | Hub dataset | Round | Role |
 |---|---|---|---|

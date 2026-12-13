@@ -89,4 +89,4 @@ soup:
   model_b: /outputs/comicloc-r4-dpo-iter2-from-restem-ep1-merged
   dst: /outputs/comicloc-r4-soup-dpo-i1-i2
   hub_repo: Sinanxv/comicloc-qwen3-4b-r4-champion
-  hub_revision_private: 38d4c467cc9c7b90fa83f996e54f9d46747da207   # docs/HALO_FINISH_PLAN.md; check it against the Hub
+  hub_revision_private: 38d4c467cc9c7b90fa83f996e54f9d46747da207   # pre-card-update revision; f1160a72... is identical weights

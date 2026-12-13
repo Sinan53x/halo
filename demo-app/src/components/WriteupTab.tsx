@@ -4,7 +4,7 @@ import { DISPLAY_NAME } from "../links";
 import { cx, formatNumber, formatPercent, SectionHeader, TonePill } from "./ui";
 
 // Numbers not carried by the bundle come from the frozen evaluation record for the R4 decision
-// (docs/HALO_FINISH_PLAN.md, data/wc_audit_report_r4.json, data/built-r5|r6 manifests, frontier ceiling summary).
+// (data/wc_audit_report_r4.json, data/built-r5|r6 manifests, frontier ceiling summary).
 
 const MODEL_ID = "Sinanxv/comicloc-qwen3-4b-r4-champion";
 const REPRO_CMD = `bash scripts/run_full_eval.sh --eval-file hf://datasets/Sinanxv/comicloc-scenes/eval.jsonl --trained ${MODEL_ID}`;
@@ -43,7 +43,7 @@ const rounds = [
   {
     round: "R5–R6",
     where: "Modal",
-    body: "Follow-up DPO. R5 used 1,173 pairs, including Claude Sonnet 5.5 teacher answers aimed at sound effects. R6 used 558 bubble-fit pairs. The R6 blend averages R5-A checkpoint 280 and R6-B checkpoint 136, both trained from R4.",
+    body: "Follow-up DPO. R5 used 1,173 pairs, including Claude Sonnet 5.5 teacher answers aimed at sound effects. R6 used 558 bubble-fit pairs. The R6 blend averages R5-A checkpoint 280 (trained from R4) and R6-B checkpoint 136 (trained from R5-A).",
   },
 ];
 

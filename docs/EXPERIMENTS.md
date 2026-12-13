@@ -4,7 +4,7 @@ The judged checkpoint is the 50/50 R4 blend. The selection set was reused across
 
 ## Keyless inference on one H200
 
-The second run used the staged R4 model and staged scenes on Modal. The scorer received no API credentials. Loading the public model and data anonymously remains untested while the repositories are private. The comparison used the same harness and seeds 42, 43 and 44 for both models.
+The second run used the staged R4 model and staged scenes on Modal. The scorer received no API credentials. Anonymous loading of the public model and data is verified as the last publish step; while the repositories are private the staging copies need a token. The comparison used the same harness and seeds 42, 43 and 44 for both models.
 
 | Test | Base | R4 | Elapsed for both |
 |---|---:|---:|---:|
@@ -34,16 +34,16 @@ The [main reproduction guide](REPRODUCE.md) gives the public evaluation command.
 
 ```bash
 hf download Sinanxv/comicloc-confirmation-100 confirmation.jsonl --repo-type dataset \
-  --revision a4b96bb5317f65677fb69e156fdfa7899c32e5cd --local-dir ./confirmation
-bash scripts/run_full_eval.sh --eval-file confirmation/confirmation.jsonl \
-  --trained Sinanxv/comicloc-qwen3-4b-r4-champion --output-dir ./confirmation/scores
+  --revision a4b96bb5317f65677fb69e156fdfa7899c32e5cd --local-dir /tmp/comicloc-confirmation
+bash scripts/run_full_eval.sh --eval-file /tmp/comicloc-confirmation/confirmation.jsonl \
+  --trained Sinanxv/comicloc-qwen3-4b-r4-champion --output-dir /tmp/comicloc-confirmation/scores
 ```
 
 ## Direct 4-bit inference on an Apple M4
 
 The [Episode 37 log](../data/mlx_episode37.json) contains greedy decoding from locally quantized weights. Eight pages took 426 seconds plus 1.1 seconds for lazy model loading. MLX reported a 3.49 GB peak. All 72 calls returned without tool errors and all eight final responses parsed. Only pages 1–3 met the [complete output rule](DIAGNOSTICS.md). This check measures tool execution and editing work. It cannot establish translation accuracy or equivalence to the original model. A separate [three-scene smoke test](../data/mlx_smoke.json) had one failure at the turn limit.
 
-After restoring the scene files as in the reproduction guide, use a Python 3.12 environment on Apple Silicon with the project dependencies. The download requires read access while the model is private.
+After restoring the scene files as in the reproduction guide, use a Python 3.12 environment on Apple Silicon with the project dependencies. While the model repo is private the download requires a Hugging Face token with read access.
 
 ```bash
 python -m pip install mlx-lm==0.32.2 mlx==0.32.5

@@ -78,7 +78,10 @@ All numbers are `aggregate` values from the keyless reports in `eval_results_r4/
 | GPT-4.1 (seed 42 only, keyed diagnostic) | 0.6328 | 0.9014 | - |
 
 This model scores 0.6347, 0.6294 and 0.6439 on held-out seeds 42, 43 and 44. That is +0.4313 over base (3.11x) and
-The GPT-4.1 reference uses one seed. The gap is within one seed standard deviation.
++0.0084 over the R2 champion (0.6276). The GPT-4.1 reference uses one seed. The gap is within one seed standard
+deviation. A second H200 run with the staged weights reproduced 0.6391 (base 0.2034) on the same 135 scenes; on a
+separately frozen 100-scene set it scored 0.8458 (base 0.7380) and passed 75/75 instruction-injection trials
+(base 51/75).
 
 **Follow-up rounds (measured, not this model).** Round 5 trained LoRA and full RPO arms on a Claude Sonnet 5.5
 teacher DPO set (`Sinanxv/comicloc-dpo-v5-sonnet-sfx-wc`, 1,173 pairs); the best R5 arm scored 0.6335 held-out.

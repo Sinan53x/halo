@@ -4,8 +4,8 @@ This guide runs `Sinanxv/comicloc-qwen3-4b-r4-champion` locally through `comiclo
 standard-library Python. It sends chat requests to an OpenAI-compatible server (Ollama, `llama-server`, or
 `mlx_lm.server`), executes the four ComicLoc tools on your machine, and keeps one glossary per episode.
 
-**Before you start:** the model repos are private until the final submission. You need a Hugging Face token with read
-access to `Sinanxv/comicloc-qwen3-4b-r4-champion`, or a local copy of its merged weights. Do not put the token in a file you commit.
+**Before you start:** while the model repos are private you need a Hugging Face token with read
+access to `Sinanxv/comicloc-qwen3-4b-r4-champion`, or a local copy of its merged weights. After publication the download is anonymous. Do not put the token in a file you commit.
 
 ## Hardware
 

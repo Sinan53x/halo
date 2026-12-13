@@ -47,8 +47,8 @@ Its private Hub revision is `38d4c467cc9c7b90fa83f996e54f9d46747da207`. Both wei
 
 ### Correcting the attribution
 
-The draft model card, `SUBMISSION.md`, `submission.yaml` and the earlier version of
-`configs/dpo_qwen3_4b_wc_r4.yaml` say the DPO stage ran Halo's `scripts/training/preference/dpo.py`. It did not.
+Earlier drafts of the model card, `SUBMISSION.md`, `submission.yaml` and
+`configs/dpo_qwen3_4b_wc_r4.yaml` said the DPO stage ran Halo's `scripts/training/preference/dpo.py`. It did not.
 `train_dpo` imports `trl.DPOConfig` and `trl.DPOTrainer`, renders the pairs with the init model's chat template,
 and hard-codes the TRL settings. No code reads `configs/dpo_qwen3_4b_wc_r4.yaml`. That file is now a record of the
 settings, and `scripts/reproduce_r4.sh verify` fails if any of them drifts from `train_dpo`. Halo supplied the
@@ -64,11 +64,9 @@ project's own code.
   R2 used `halo:blackwell-1.3.0` on HF Jobs.
 - **Unrecorded**: the image digests and the TRL, transformers, PEFT, vLLM and torch versions inside them. A tag can
   be rebuilt, so the same tag today may hold different libraries.
-- **Halo source**: the project plan names `d18283633f241412d888c2d9a3c3858698be38bd` as the setup parent for Halo
-  1.3.0. `competition_draft/submission.yaml` records `base_commit: db5cca3f2f529557a50dc9c76d116469dfbbdb32`, which
-  is the local `../halo-competition` checkout that `scripts/verify_submission.py` validates configs against.
-  Nothing saved shows which commit the 1.3.0 images were built from. The parent must reconcile these before
-  publishing.
+- **Halo source**: `base_commit` is `d18283633f241412d888c2d9a3c3858698be38bd` (Halo 1.3.0), the setup parent
+  recorded in `competition/submission.yaml`. Nothing saved shows which commit the 1.3.0 images were built from;
+  their digests are unrecorded.
 - **Tools**: `modal` CLI with `modal setup`, `hf` from `huggingface_hub>=1.8.0` with read access to the private
   repos while they stay private, Python 3.10+ with this repo's dependencies, and `datasets` for staging.
 - **Secrets**: a Modal secret `huggingface-secret` holding `HF_TOKEN`. The R4 training stages need no White Circle,
