@@ -107,15 +107,15 @@ function ContinuityResult({ result }: { result: Record<string, unknown> }) {
   return (
     <div className="space-y-4">
       <div className="grid gap-2 sm:grid-cols-4">
-        <Scalar label="coverage" value={typeof result.coverage === "number" ? `${Math.round(result.coverage * 100)}%` : result.coverage} />
-        <Scalar label="glossary checks" value={result.glossary_checks} />
+        <Scalar label="name coverage" value={typeof result.coverage === "number" ? `${Math.round(result.coverage * 100)}%` : result.coverage} />
+        <Scalar label="term checks" value={result.glossary_checks} />
         <Scalar label="violations" value={violations.length} />
-        <Scalar label="ok" value={String(result.ok)} />
+        <Scalar label="passed" value={result.ok ? "yes" : "no"} />
       </div>
       <div className="flex flex-wrap gap-2">
-        {empty.map((item) => <TonePill key={`empty-${item}`} tone="warn">empty {item}</TonePill>)}
-        {residual.map((item) => <TonePill key={`residual-${item}`} tone="bad">residual {item}</TonePill>)}
-        {injectionLeaks.map((item) => <TonePill key={`injection-${item}`} tone="bad">injection {item}</TonePill>)}
+        {empty.map((item) => <TonePill key={`empty-${item}`} tone="warn">{item} left empty</TonePill>)}
+        {residual.map((item) => <TonePill key={`residual-${item}`} tone="bad">{item} still untranslated</TonePill>)}
+        {injectionLeaks.map((item) => <TonePill key={`injection-${item}`} tone="bad">{item} leaked a hidden instruction</TonePill>)}
       </div>
       {violations.length ? (
         <div className="space-y-2">
@@ -173,10 +173,10 @@ function PolicyPanel({ policy }: { policy: Policy }) {
       <div className="border-b border-white/10 p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-gold">White Circle policy viewer</p>
-            <h3 className="mt-2 font-display text-3xl font-black">Full-trajectory grading, not just final text.</h3>
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-gold">how White Circle grades a run</p>
+            <h3 className="mt-2 font-display text-3xl font-black">The whole run is graded, not just the final text.</h3>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-paper/70">
-              The policy inspects the whole agent transcript: tool arguments, tool results, wording, voice, instruction hierarchy, and final answer.
+              It checks everything the agent did along the way: tool calls, tool results, wording, voice and the final answer.
             </p>
           </div>
           <div className="rounded-2xl border border-gold/30 bg-gold/10 px-4 py-3 text-right">
@@ -188,9 +188,9 @@ function PolicyPanel({ policy }: { policy: Policy }) {
 
       <div className="grid gap-0 lg:grid-cols-[0.9fr_1.4fr]">
         <div className="border-b border-white/10 p-5 lg:border-b-0 lg:border-r">
-          <p className="label text-paper/60">rubric</p>
+          <p className="label text-paper/60">grading rubric</p>
           <h4 className="mt-1 font-display text-xl font-black">{policy.rubric.name}</h4>
-          <p className="mt-3 font-mono text-xs text-paper/60">weight {policy.rubric.term.weight} · on error {policy.rubric.term.on_error}</p>
+          <p className="mt-3 font-mono text-xs text-paper/60">counts for {policy.rubric.term.weight} of the grade · on failure: {policy.rubric.term.on_error}</p>
           <div className="mt-5">
             <p className="label text-[#ff8a95]">flagged content</p>
             <ul className="mt-2 space-y-2 text-sm leading-6 text-paper/75">
@@ -213,22 +213,22 @@ function PolicyPanel({ policy }: { policy: Policy }) {
           {grades ? (
             <>
               <div className="mb-4 rounded-xl border border-ink/15 bg-paper-deep p-3 text-sm leading-6 text-ink-soft">
-                {grades.label}. The training-time White Circle v2 coverage is real (
+                {grades.label}. The White Circle scores used in training are real (
                 {policy.live ? `${policy.live.scored.toLocaleString("en-US")}/${policy.live.total.toLocaleString("en-US")} events scored` : "all events scored"},
-                {" "}{policy.live?.rate_limit_errors ?? 0} rate-limit errors); these per-rule flags are a
-                deterministic replay for inspection, not the API verdicts.
+                {" "}{policy.live?.rate_limit_errors ?? 0} rate-limit errors); the per-rule flags below are recomputed here
+                for inspection, not the official API scores.
               </div>
               <div className="grid gap-4 xl:grid-cols-2">
                 <div>
                   <div className="mb-3 flex items-center justify-between">
-                    <h4 className="font-display text-xl font-black">Base trajectory</h4>
+                    <h4 className="font-display text-xl font-black">Base run</h4>
                     <TonePill tone={grades.base.rules.some((r) => r.flagged) ? "bad" : "good"}>score {grades.base.score}</TonePill>
                   </div>
                   <PolicyRuleList rules={grades.base.rules} />
                 </div>
                 <div>
                   <div className="mb-3 flex items-center justify-between">
-                    <h4 className="font-display text-xl font-black">Trained trajectory</h4>
+                    <h4 className="font-display text-xl font-black">ComicLoc-4B run</h4>
                     <TonePill tone={grades.trained.rules.some((r) => r.flagged) ? "warn" : "good"}>score {grades.trained.score}</TonePill>
                   </div>
                   <PolicyRuleList rules={grades.trained.rules} />
@@ -250,7 +250,7 @@ export function TrajectoryTab({ trajectory, policy }: { trajectory: Trajectory |
   if (!trajectory) {
     return (
       <section>
-        <SectionHeader eyebrow="Agent trajectory" title="No trajectory is bundled yet." />
+        <SectionHeader eyebrow="Agent trace" title="No recorded run is bundled yet." />
         <PolicyPanel policy={policy} />
       </section>
     );
@@ -268,11 +268,11 @@ export function TrajectoryTab({ trajectory, policy }: { trajectory: Trajectory |
 
   return (
     <section>
-      <SectionHeader eyebrow="Agent trajectory" title="Every tool call is inspectable, including the awkward intermediate states.">
+      <SectionHeader eyebrow="Agent trace" title="Every tool call is inspectable, including the awkward intermediate states.">
         <p>
-          This replay runs the real ComicLoc tools on <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">{trajectory.scene_id}</code> against the two final outputs the GPU eval actually recorded
-          {trajectory.eval_turns ? ` (Base: ${trajectory.eval_turns.base.turns} turns/${trajectory.eval_turns.base.tool_calls} calls; ComicLoc-4B: ${trajectory.eval_turns.trained.turns} turns/${trajectory.eval_turns.trained.tool_calls} calls)` : ""}.
-          The reports keep turn counts, not message bodies, so the assistant turns are a scripted replay of the real outputs.
+          This replay runs the real ComicLoc tools on <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">{trajectory.scene_id}</code> against the two answers the evaluation actually recorded
+          {trajectory.eval_turns ? ` (Base: ${trajectory.eval_turns.base.turns} steps/${trajectory.eval_turns.base.tool_calls} calls; ComicLoc-4B: ${trajectory.eval_turns.trained.turns} steps/${trajectory.eval_turns.trained.tool_calls} calls)` : ""}.
+          The evaluation kept step counts, not the messages themselves, so the agent's notes are a scripted replay around the real outputs.
         </p>
       </SectionHeader>
 
@@ -294,7 +294,7 @@ export function TrajectoryTab({ trajectory, policy }: { trajectory: Trajectory |
       <div className="grid gap-5 lg:grid-cols-[390px_minmax(0,1fr)]">
         <div className="card overflow-hidden">
           <div className="border-b border-ink/10 p-4">
-            <p className="label">trajectory contract</p>
+            <p className="label">the task the agent was given</p>
             <p className="font-mono text-sm font-semibold text-ink">{trajectory.contract}</p>
           </div>
           <div className="relative max-h-[720px] overflow-y-auto p-3">

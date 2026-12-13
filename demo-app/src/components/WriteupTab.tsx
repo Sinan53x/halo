@@ -28,17 +28,17 @@ const rounds = [
   {
     round: "R1–R2",
     where: "Halo on Hugging Face Jobs, RTX 6000 PRO",
-    body: "LoRA SFT, then Halo's environmental GRPO on a custom comicloc environment. The reward combines deterministic checks (JSON, coverage, fit, glossary, leftover source script, SFX, injected-instruction isolation) with one White Circle policy term over the whole trajectory.",
+    body: "Teacher-guided training, then reinforcement learning on comic-translation practice tasks. The score combines automatic checks (valid output, coverage, fit, names, untranslated text, sound effects, hidden-instruction resistance) with one White Circle quality grade over the whole run.",
   },
   {
     round: "R3",
     where: "Halo on Hugging Face Jobs",
-    body: "A scaling study with 120 more synthetic episodes and 9 arms. Fluency and tool errors improved, but no arm beat R2 on the composite. The mix drifted away from the target pages.",
+    body: "A scaling study with 120 more AI-written episodes and 9 versions. Fluency and tool errors improved, but no version beat Round 2 overall. The new training mix drifted away from the target pages.",
   },
   {
     round: "R4 · judged",
     where: "Modal, one H200, halo:hopper-1.3.0",
-    body: "SFT on GPT-4.1 best-of-N answers, ReST-EM on 11,408 on-policy rollouts filtered by the live White Circle policy, two DPO iterations, then an equal weight blend of DPO iteration 1 and iteration 2. SFT and merges used Halo. DPO used TRL's DPOTrainer inside the Halo image. Evaluation ran keyless on halo:vllm-0.32.0-1.3.0.",
+    body: "Trained on GPT-4.1's best answers, self-trained on 11,408 practice runs filtered by the live White Circle grader, two rounds of preference tuning (DPO), then an equal weight blend of both rounds. SFT and merges used Halo, DPO used TRL's trainer inside the Halo image. The evaluation ran with no API key.",
   },
   {
     round: "R5–R6",
@@ -119,7 +119,7 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
 
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         {[
-          { k: "held-out composite", v: `${f4(m(base, "comicloc_score"))} → ${f4(champ?.held.mean ?? m(r4, "comicloc_score"))}`, n: "135 scenes, 51 pages, seeds 42/43/44" },
+          { k: "overall score, unseen pages", v: `${f4(m(base, "comicloc_score"))} → ${f4(champ?.held.mean ?? m(r4, "comicloc_score"))}`, n: "135 scenes, 51 pages, 3 runs each" },
           { k: "valid JSON answers", v: `${formatPercent(m(base, "json_valid_rate"))} → ${formatPercent(m(r4, "json_valid_rate"))}`, n: `base vs ${DISPLAY_NAME}` },
           { k: "complete, within limit", v: "67 → 166 of 405", n: "every line nonempty and within its limit" },
         ].map((s) => (
@@ -138,7 +138,7 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
               <H>The problem</H>
               <P>
                 A comic line can be a good translation and still fail the page. It has to fit a fixed bubble, keep character names stable across pages,
-                and leave no source script behind. The base Qwen3-4B model mostly fails before any of that: on the held-out pages it produces a valid JSON
+                and leave no untranslated text behind. The untrained Qwen3-4B model mostly fails before any of that: on the unseen pages it produces a valid JSON
                 answer {formatPercent(m(base, "json_valid_rate"))} of the time, so most bubbles stay blank.
               </P>
             </section>
@@ -146,7 +146,7 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
             <section>
               <H>One page, before and after</H>
               <P>
-                Pepper&amp;Carrot episode 24, page 6, Korean, eval seed 44. The base model returned no parseable JSON, so all 15 slots are blank.
+                Pepper&amp;Carrot episode 24, page 6, Korean, run 44. The base model returned no parseable JSON, so all 15 slots are blank.
                 {DISPLAY_NAME} filled all 15, and 14 fit their limits. This page was chosen because the base model failed it.
               </P>
               <Table
@@ -156,7 +156,7 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
                   <span key="s"><span className="font-mono text-xs text-ink-soft">{r.id}</span> <span className="korean">{r.src}</span></span>,
                   <span key="r" className="font-sans">{r.ref}</span>,
                   r.limit,
-                  <span key="o" className="font-sans">{r.out} {r.ok ? null : <TonePill tone="bad">box overflow</TonePill>}</span>,
+                  <span key="o" className="font-sans">{r.out} {r.ok ? null : <TonePill tone="bad">too long for the bubble</TonePill>}</span>,
                 ])}
               />
               <P>
@@ -183,7 +183,7 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
             <section>
               <H>A failure</H>
               <P>
-                Episode 26, page 2, seed 42. R4 answered every slot but overflowed 4 of 13. Both 통 effects (reference &ldquo;BOING&rdquo;) became
+                Episode 26, page 2, run 42. R4 answered every slot but ran over the space on 4 of 13. Both 통 effects (reference &ldquo;BOING&rdquo;) became
                 &ldquo;Bang!&rdquo;, &ldquo;좋아!&rdquo; (&ldquo;OK!&rdquo;) became &ldquo;Great!&rdquo; and overflowed, and &ldquo;I so love
                 books!&rdquo; became a flat repeat, &ldquo;Books are great!&rdquo;.
               </P>
@@ -207,10 +207,10 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
             <section>
               <H>Results, and why R4 is the judged model</H>
               <Table
-                head={["check", "base", "R4 (judged)", "R6 blend"]}
+                head={["check", "base", DISPLAY_NAME, "R6 blend"]}
                 rows={[
-                  ["Held-out composite, 3 seeds", "0.2047", r4Held, "0.6375"],
-                  ["25 newer KR/ZH scenes, composite", "0.6455", f4(champ?.fresh?.mean ?? 0.8405), "0.8456"],
+                  ["Overall score, unseen pages, 3 runs", "0.2047", r4Held, "0.6375"],
+                  ["25 newer Korean, Chinese & Japanese scenes", "0.6455", f4(champ?.fresh?.mean ?? 0.8405), "0.8456"],
                   ["Complete outputs within every limit", "67/405", "166/405", "193/405"],
                   ["General capability, 24 items", "0.9861", formatNumber(champ?.gencap?.mean ?? 1, 4), "1.0000"],
                 ]}
@@ -229,18 +229,18 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
 
             <section>
               <H>Outside checks</H>
-              <P>Three models compared anonymous R4 and R6 answers on the same 60 scenes at seed 42. R4 won 22, R6 won 21 and 17 were ties, including four split decisions. The judges saw the source and both translations without a reference answer. <a className="underline" href="#audits">Inspect the votes</a>.</P>
+              <P>Three large models compared anonymous R4 and R6 answers on the same 60 scenes at run 42. R4 won 22, R6 won 21 and 17 were ties, including four split decisions. The judges saw the source and both translations without a reference answer. <a className="underline" href="#audits">Inspect the votes</a>.</P>
               <P>
-                A live White Circle audit of 60 held-out answers (seed 42) gives pass rates of 75.0% for R2, 88.3% for R4 ReST-EM, 80.0% and 83.3% for
-                the two DPO iterations, and 78.3% for the judged blend. The blend passes less often than its parents. The audit is a diagnostic; the
-                official evaluation needs no key.
+                A live White Circle check of 60 unseen-page answers (run 42) gives pass rates of 75.0% for R2, 88.3% for R4 ReST-EM, 80.0% and 83.3% for
+                the two DPO rounds, and 78.3% for {DISPLAY_NAME}. The blend passes less often than its parents. This check is a side study; the
+                official evaluation needs no API key.
               </P>
               <P>
-                On the same 60 held-out and 25 newer scenes, seed 42, frontier models lead. This reference needs API keys and is not part of the keyless
+                On the same 60 unseen and 25 newer scenes, run 42, large cloud models lead. This reference needs API keys and is not part of the no-key
                 benchmark.
               </P>
               <Table
-                head={["model", "60 held-out", "25 newer"]}
+                head={["model", "60 unseen", "25 newer"]}
                 rows={frontierRows(meta.metrics.frontier_ceiling).map((r) => [r.ours ? <strong key="l">{r.label}</strong> : r.label, r.held.toFixed(4), r.fresh.toFixed(4)])}
               />
             </section>
@@ -248,8 +248,8 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
             <section>
               <H>Episode 37</H>
               <P>
-                The Episode 37 tab shows all eight pages of <em>The Tears of the Phoenix</em> (81 bubbles, 6 SFX), every one from the held-out split,
-                with {DISPLAY_NAME} outputs from eval seed 42.
+                The Episode 37 tab shows all eight pages of <em>The Tears of the Phoenix</em> (81 bubbles, 6 sound effects), every one from the unseen test set,
+                with {DISPLAY_NAME} outputs from run 42.
               </P>
             </section>
 
@@ -262,9 +262,9 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
             <section>
               <H>Limitations</H>
               <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-ink-soft">
-                <li>Korean, Chinese and Japanese to English only. Tested on Pepper&amp;Carrot pages and synthetic KR/ZH manhwa, not scanned commercial comics.</li>
+                <li>Korean, Chinese and Japanese to English only. Tested on Pepper&amp;Carrot pages and AI-written comics, not scanned commercial comics.</li>
                 <li>Text extraction and lettering are fixed steps. The model reads extracted text and never sees the image.</li>
-                <li>The held-out set has seven episodes and was reused for model selection, so small differences between checkpoints are exploratory. The 25-scene set comes from familiar templates.</li>
+                <li>The unseen test set has seven episodes and was reused for picking the best version, so small differences between versions are tentative. The 25-scene set comes from familiar templates.</li>
                 <li>The complete-output count checks IDs, nonempty text and length. It does not check translation quality or rendered geometry.</li>
                 <li>White Circle is used at training time and needs an account. The evaluation does not.</li>
               </ul>
@@ -311,7 +311,7 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
               <p>Qwen3-4B-Instruct-2507 by the Qwen team (Apache 2.0). Halo by White Circle. TRL, PEFT and vLLM (Apache 2.0). Code and this Space are Apache 2.0.</p>
               <div className="flex flex-wrap gap-2">
                 <TonePill tone="good">CC BY 4.0</TonePill>
-                <TonePill tone="neutral">held-out pages</TonePill>
+                <TonePill tone="neutral">unseen test pages</TonePill>
                 <TonePill tone="accent">saved predictions</TonePill>
               </div>
             </div>

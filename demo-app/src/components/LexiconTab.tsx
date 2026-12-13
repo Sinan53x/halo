@@ -5,8 +5,8 @@ import { cx, SectionHeader, TonePill } from "./ui";
 
 type LoadState = { status: "loading" } | { status: "error"; message: string } | { status: "ready"; lexicon: Lexicon };
 
-const TYPE_LABEL: Record<LexiconType, string> = { sfx: "SFX", term: "Wuxia / Murim", register: "Register rules" };
-const LANG_LABEL: Record<Lang, string> = { ko: "ko · Korean", ja: "ja · Japanese", zh: "zh · Chinese" };
+const TYPE_LABEL: Record<LexiconType, string> = { sfx: "Sound effects", term: "Slang / genre terms", register: "Politeness rules" };
+const LANG_LABEL: Record<Lang, string> = { ko: "Korean", ja: "Japanese", zh: "Chinese" };
 const PAGE = 60;
 
 function useLexicon(file: string): LoadState {
@@ -124,7 +124,7 @@ function Explorer({ lexicon }: { lexicon: Lexicon }) {
     <div className="card overflow-hidden">
       <div className="space-y-3 border-b border-ink/10 p-4">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
-          <Seg label="Language" value={lang} onChange={setLang} options={[["all", "All"], ["ko", "ko"], ["ja", "ja"], ["zh", "zh"]]} />
+          <Seg label="Language" value={lang} onChange={setLang} options={[["all", "All"], ["ko", "Korean"], ["ja", "Japanese"], ["zh", "Chinese"]]} />
           <Seg
             label="Type"
             value={type}
@@ -175,7 +175,7 @@ function Provenance({ lexicon }: { lexicon: Lexicon }) {
   return (
     <div className="space-y-5">
       <div className="card p-5">
-        <p className="label">license hygiene</p>
+        <p className="label">source licenses</p>
         <ul className="mt-3 space-y-1.5 text-sm text-ink-soft">
           {Object.entries(firecrawl.licenses)
             .sort((a, b) => b[1] - a[1])
@@ -187,14 +187,14 @@ function Provenance({ lexicon }: { lexicon: Lexicon }) {
             ))}
         </ul>
         <p className="mt-3 text-xs leading-5 text-ink-mute">
-          {copyright.archived_pages} CC BY / CC BY-SA pages archived verbatim; {copyright.blocked_domains} scanlation / reader domains blocked. {copyright.archive_rule}
+          {copyright.archived_pages} CC BY / CC BY-SA pages archived verbatim; {copyright.blocked_domains} fan-translation sites blocked. {copyright.archive_rule}
         </p>
       </div>
       <details className="card group p-5">
         <summary className="flex cursor-pointer list-none items-start justify-between gap-3">
           <span>
-            <span className="label block">tavily · {tavily.n_ok}/{tavily.n_queries} queries</span>
-            <span className="block font-display text-lg font-black text-ink">Discovery queries (search_depth: {tavily.search_depth})</span>
+            <span className="label block">web search · {tavily.n_ok}/{tavily.n_queries} queries answered</span>
+            <span className="block font-display text-lg font-black text-ink">Discovery searches (depth: {tavily.search_depth})</span>
           </span>
           <span aria-hidden className="mt-1 text-ink-mute transition-transform duration-150 ease-[var(--ease-out)] group-open:rotate-180">▾</span>
         </summary>
@@ -241,21 +241,24 @@ export function LexiconTab({ knowledge }: { knowledge: KnowledgeSummary }) {
   const c = knowledge.counts;
   return (
     <section>
-      <SectionHeader eyebrow="Knowledge base" title="A cited SFX and register lexicon, discovered with Tavily and scraped with Firecrawl.">
+      <SectionHeader eyebrow="Knowledge base" title="The vocabulary the model consults: sound effects, slang and politeness rules, gathered from cited public sources.">
         <p>
-          {knowledge.tavily_queries} advanced Tavily searches found public reference pages on comic onomatopoeia, murim / wuxia vocabulary and politeness
-          registers; Firecrawl scraped {knowledge.firecrawl_pages} of them ({knowledge.firecrawl_credits} credits) and an offline distiller kept only entries
-          attested verbatim on their source page. Every row below links to that page.
+          {knowledge.tavily_queries} web searches found public reference pages on comic sound effects, martial-arts (murim / wuxia) vocabulary and politeness
+          registers; {knowledge.firecrawl_pages} pages were scraped ({knowledge.firecrawl_credits} scraping credits) and an offline tool kept only entries
+          that appear word-for-word on their source page. Every row below links to that page.
+        </p>
+        <p className="mt-2">
+          The model looks these up while it translates. None of this vocabulary was used to train the model, it is a reference, not training data.
         </p>
       </SectionHeader>
 
       <div className="mb-6 grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
-        <Tile value={`${knowledge.tavily_queries}`} label="Tavily queries" tone="text-ink" />
+        <Tile value={`${knowledge.tavily_queries}`} label="web searches" tone="text-ink" />
         <Tile value={`${knowledge.firecrawl_pages}`} label="pages scraped" tone="text-ink" />
-        <Tile value={`${knowledge.firecrawl_credits}`} label="Firecrawl credits" tone="text-ink" />
-        <Tile value={`${c.verified_sfx}`} label={`verified SFX · ${c.sfx.ko} ko / ${c.sfx.ja} ja / ${c.sfx.zh} zh`} tone="text-fit-ink" />
-        <Tile value={`${c.wuxia_total}`} label={`murim / wuxia terms · ${c.wuxia_terms.ko ?? 0} ko / ${c.wuxia_terms.zh ?? 0} zh`} tone="text-ink" />
-        <Tile value={`${c.register_total}`} label="register rules" tone="text-ink" />
+        <Tile value={`${knowledge.firecrawl_credits}`} label="scraping credits" tone="text-ink" />
+        <Tile value={`${c.verified_sfx}`} label={`sound effects · ${c.sfx.ko} Korean / ${c.sfx.ja} Japanese / ${c.sfx.zh} Chinese`} tone="text-fit-ink" />
+        <Tile value={`${c.wuxia_total}`} label={`slang / genre terms · ${c.wuxia_terms.ko ?? 0} Korean / ${c.wuxia_terms.zh ?? 0} Chinese`} tone="text-ink" />
+        <Tile value={`${c.register_total}`} label="politeness rules" tone="text-ink" />
       </div>
 
       {state.status === "loading" ? <div className="card h-64 animate-pulse bg-ink/5" /> : null}

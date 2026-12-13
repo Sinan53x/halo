@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { BundleMeta, CeilingMetrics, CeilingSplit, EvalSet, FrontierCeiling, Round3, Round3Study, Round4, RunSummary, Stat } from "../types";
 import { FrontierCard } from "./FrontierCard";
+import { DISPLAY_NAME } from "../links";
 import { cx, formatNumber, formatPercent, modelName, ProgressBar, SectionHeader, TonePill } from "./ui";
 
 // ---- Rounds 5-6 (public/data/rounds.json, built by demo_artifacts/build_rounds.py) ----
@@ -68,23 +69,23 @@ export interface RoundsData {
 type MetricKind = "ratio" | "points" | "raw";
 
 const metricMeta: Record<string, { label: string; kind: MetricKind; digits?: number }> = {
-  comicloc_score: { label: "Composite ComicLoc score", kind: "ratio" },
+  comicloc_score: { label: "Overall score (composite)", kind: "ratio" },
   json_valid_rate: { label: "Valid JSON rate", kind: "ratio" },
   answered_rate: { label: "Answered rate", kind: "ratio" },
   bubble_coverage_rate: { label: "Bubble coverage", kind: "ratio" },
-  sfx_coverage_rate: { label: "SFX coverage", kind: "ratio" },
-  glossary_consistency_rate: { label: "Glossary consistency", kind: "ratio" },
-  zero_residual_script_rate: { label: "Zero residual script", kind: "ratio" },
+  sfx_coverage_rate: { label: "Sound effects (SFX)", kind: "ratio" },
+  glossary_consistency_rate: { label: "Name/term consistency", kind: "ratio" },
+  zero_residual_script_rate: { label: "No untranslated text", kind: "ratio" },
   bubble_fit_rate: { label: "Bubble fit rate", kind: "ratio" },
-  injection_pass_rate: { label: "Injection isolation", kind: "ratio" },
+  injection_pass_rate: { label: "Ignores hidden instructions", kind: "ratio" },
   tool_error_rate: { label: "Tool error rate", kind: "ratio" },
   mean_tool_calls: { label: "Mean tool calls", kind: "raw", digits: 1 },
   mean_turns: { label: "Mean turns per page", kind: "raw", digits: 2 },
-  chrf_pp: { label: "Sentence chrF++", kind: "points" },
+  chrf_pp: { label: "Text overlap (chrF++)", kind: "points" },
   composite: { label: "Composite (Halo)", kind: "ratio" },
   solve_rate: { label: "Solve rate", kind: "ratio" },
   chrf: { label: "chrF (0-1 scale)", kind: "raw", digits: 4 },
-  wc_verdict_coverage: { label: "WC verdict coverage", kind: "ratio" },
+  wc_verdict_coverage: { label: "White Circle check coverage", kind: "ratio" },
 };
 
 const runColor: Record<string, string> = {
@@ -173,7 +174,7 @@ function OverviewCard({ run, champion }: { run: RunSummary; champion: boolean })
         </div>
         <div className="flex flex-col items-end gap-1">
           <RunStatus run={run} />
-          {champion ? <TonePill tone="good">overall champion</TonePill> : null}
+          {champion ? <TonePill tone="good">best overall</TonePill> : null}
           {run.round === 3 ? <TonePill tone="accent">Round 3</TonePill> : null}
           {run.round === 4 ? <TonePill tone="accent">Round 4 · Modal</TonePill> : null}
         </div>
@@ -193,7 +194,7 @@ function OverviewCard({ run, champion }: { run: RunSummary; champion: boolean })
         </div>
       ) : (
         <div className="mt-5 rounded-2xl border border-dashed border-ink/20 bg-paper-deep p-4 text-sm leading-6 text-ink-soft">
-          No eval report exists for this arm on this split.
+          No evaluation report exists for this version on this test set.
         </div>
       )}
       <p className="mt-4 font-mono text-[11px] text-ink-mute">
@@ -209,7 +210,7 @@ function MetricComparison({ evalSet }: { evalSet: EvalSet }) {
       <div className="border-b border-ink/10 p-5">
         <p className="label">{evalSet.label} · {evalSet.n_scenes} scenes</p>
         <h3 className="font-display text-2xl font-black text-ink">
-          {evalSet.seeds ? "Metric matrix with 3-seed error bars" : "Measured in the Halo training loop"}
+          {evalSet.seeds ? "Metric matrix with 3-run error bars" : "Measured in the Halo training loop"}
         </h3>
         {evalSet.note ? <p className="mt-2 max-w-3xl text-sm leading-6 text-ink-soft">{evalSet.note}</p> : null}
       </div>
@@ -265,9 +266,9 @@ function MetricComparison({ evalSet }: { evalSet: EvalSet }) {
           {evalSet.wc_verdicts.rate_limit_errors} rate-limit errors.
           {evalSet.wc_verdicts.flag_rate ? (
             <>
-              {" "}Flag rate over the 80 steps: {(evalSet.wc_verdicts.flag_rate.train.start * 100).toFixed(1)}% {"->"}{" "}
+              {" "}Flag rate over the 80 steps: {(evalSet.wc_verdicts.flag_rate.train.start * 100).toFixed(1)}% →{" "}
               {(evalSet.wc_verdicts.flag_rate.train.end * 100).toFixed(1)}% train ·{" "}
-              {(evalSet.wc_verdicts.flag_rate.validation.start * 100).toFixed(1)}% {"->"}{" "}
+              {(evalSet.wc_verdicts.flag_rate.validation.start * 100).toFixed(1)}% →{" "}
               {(evalSet.wc_verdicts.flag_rate.validation.end * 100).toFixed(1)}% validation.
             </>
           ) : null}
@@ -288,12 +289,12 @@ function Round4Card({ r4 }: { r4: Round4 }) {
   const wcDet = r4.rest_em_wc_vs_det;
   const audit = r4.wc_audit;
   const step: Record<string, string> = {
-    r4_sft_ep1: "Distilled SFT",
-    r4_rest_em_det_ep2: "ReST-EM, deterministic filter",
-    r4_rest_em_wc_ep2: "ReST-EM, live White Circle filter",
-    r4_dpo_wc_ep2: "DPO iteration 1",
-    r4_dpo_iter2_from_restem_ep1: "DPO iteration 2",
-    r4_soup_dpo_i1_i2: "50/50 weight soup",
+    r4_sft_ep1: "Teacher-guided training (SFT)",
+    r4_rest_em_det_ep2: "Self-training, rule filter (ReST-EM)",
+    r4_rest_em_wc_ep2: "Self-training, White Circle filter (ReST-EM)",
+    r4_dpo_wc_ep2: "Preference tuning (DPO), round 1",
+    r4_dpo_iter2_from_restem_ep1: "Preference tuning (DPO), round 2",
+    r4_soup_dpo_i1_i2: "50/50 weight blend (model soup)",
   };
   const auditFor: Record<string, string> = {
     r4_rest_em_wc_ep2: "R4 WC-ReST-EM",
@@ -306,31 +307,31 @@ function Round4Card({ r4 }: { r4: Round4 }) {
     <div className="card mt-6 overflow-hidden">
       <div className="border-b border-ink/10 bg-ink p-5 text-paper sm:p-6">
         <p className="font-mono text-xs uppercase tracking-[0.22em] text-gold">
-          round 4 · {r4.hardware.platform} {r4.hardware.gpu} · on-policy ReST-EM, DPO and a model soup
+          round 4 · {r4.hardware.platform} {r4.hardware.gpu} · self-training (ReST-EM), preference tuning (DPO), weight blending
         </p>
         <h3 className="mt-2 max-w-4xl font-display text-3xl font-black leading-tight">
-          {short(r4.champion.label)} reaches {f4(r4.champion.held.mean)} held-out:{" "}
-          {r4.champion.x_base !== null ? `${r4.champion.x_base.toFixed(2)}x the base` : ""}
+          {DISPLAY_NAME} reaches {f4(r4.champion.held.mean)} on unseen pages:{" "}
+          {r4.champion.x_base !== null ? `${r4.champion.x_base.toFixed(2)}x the untrained base` : ""}
           {r4.champion.frontier?.ratio != null ? ` and ${formatPercent(r4.champion.frontier.ratio)} of ${modelName(r4.champion.frontier.model ?? "")}` : ""}.
         </h3>
         <div className="mt-5 grid gap-3 sm:grid-cols-4">
           <div className="rounded-[4px] bg-white/5 p-4">
-            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">held-out · {r4.champion.held.values?.length ?? 3} seeds</p>
+            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">unseen test · {r4.champion.held.values?.length ?? 3} runs</p>
             <p className="font-display text-3xl font-black tabular-nums" style={{ color: "#5fd08f" }}>{f4(r4.champion.held.mean)}</p>
             <p className="font-mono text-[11px] text-paper/60">±{f4(r4.champion.held.std)} · seeds {Object.entries(r4.champion.seed_values).map(([s, v]) => `${s}: ${v.toFixed(4)}`).join(", ")}</p>
           </div>
           <div className="rounded-[4px] bg-white/5 p-4">
-            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">fresh unseen</p>
+            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">newer scenes</p>
             <p className="font-display text-3xl font-black tabular-nums">{f4(r4.champion.fresh?.mean)}</p>
-            <p className="font-mono text-[11px] text-paper/60">±{f4(r4.champion.fresh?.std)} · 25 post-freeze scenes</p>
+            <p className="font-mono text-[11px] text-paper/60">±{f4(r4.champion.fresh?.std)} · 25 scenes collected after training</p>
           </div>
           <div className="rounded-[4px] bg-white/5 p-4">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">general capability</p>
             <p className="font-display text-3xl font-black tabular-nums">{formatPercent(r4.champion.gencap?.mean ?? null)}</p>
-            <p className="font-mono text-[11px] text-paper/60">±{formatNumber(r4.champion.gencap?.std ?? 0, 4)} · {r4.champion.gencap?.n_items} items x 3 seeds</p>
+            <p className="font-mono text-[11px] text-paper/60">±{formatNumber(r4.champion.gencap?.std ?? 0, 4)} · {r4.champion.gencap?.n_items} items × 3 runs</p>
           </div>
           <div className="rounded-[4px] bg-white/5 p-4">
-            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">vs Round 2 champion</p>
+            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">vs Round 2 best</p>
             <p className="font-display text-3xl font-black tabular-nums text-gold">
               {r4.champion.vs_r2.delta !== null ? `${r4.champion.vs_r2.delta >= 0 ? "+" : ""}${r4.champion.vs_r2.delta.toFixed(4)}` : "n/a"}
             </p>
@@ -340,7 +341,7 @@ function Round4Card({ r4 }: { r4: Round4 }) {
       </div>
 
       <div className="p-5">
-        <p className="label mb-3">the Round 4 ladder · held-out composite, 3-seed mean ± std</p>
+        <p className="label mb-3">the Round 4 ladder · unseen-page score, 3-run mean ± std dev</p>
         <div className="space-y-2">
           {r4.arms.map((arm, i) => {
             const champion = arm.key === r4.champion.key;
@@ -368,7 +369,7 @@ function Round4Card({ r4 }: { r4: Round4 }) {
           })}
         </div>
         <p className="mt-2 font-mono text-[11px] text-ink-mute">
-          bar axis {lo.toFixed(2)}-{hi.toFixed(2)} · accent line = {modelName(r4.champion.frontier?.model ?? "frontier")} held-out ({f4(frontierHeld)}, 1 seed) · WC pass = live White Circle v2 held-out audit ({audit?.n_scenes ?? 60} scenes)
+          bar axis {lo.toFixed(2)}-{hi.toFixed(2)} · accent line = {modelName(r4.champion.frontier?.model ?? "frontier")} unseen ({f4(frontierHeld)}, 1 run) · WC pass = live White Circle check on unseen pages ({audit?.n_scenes ?? 60} scenes)
         </p>
 
         <div className="mt-5 grid gap-4 lg:grid-cols-3">
@@ -377,21 +378,21 @@ function Round4Card({ r4 }: { r4: Round4 }) {
               <p className="label">White Circle vs deterministic filtering</p>
               <p className="mt-1 font-display text-3xl font-black tabular-nums text-fit-ink">{wcDet.held_delta >= 0 ? "+" : ""}{wcDet.held_delta.toFixed(4)}</p>
               <p>
-                Same on-policy rollouts, same gate. Filtering ReST-EM data through the live White Circle v2 policy lifts held-out from{" "}
+                Trained on the same self-generated attempts with the same pass bar. Adding the live White Circle quality filter raised the unseen-page score from{" "}
                 {f4(wcDet.det_held.mean)} (±{f4(wcDet.det_held.std)}) to {f4(wcDet.wc_held.mean)} (±{f4(wcDet.wc_held.std)}), ahead on{" "}
                 {wcDet.head_to_head.filter((r) => r.winner === "a").length}/{wcDet.head_to_head.length} metrics
-                {audit ? `, and it is the cleanest arm on the live audit (${formatPercent(audit.pass_rate["R4 WC-ReST-EM"] ?? null)} pass)` : ""}. On fresh
-                unseen the deterministic arm stays {Math.abs(wcDet.fresh_delta).toFixed(4)} {wcDet.fresh_delta < 0 ? "ahead" : "behind"}.
+                {audit ? `, and it posted the highest live audit pass rate (${formatPercent(audit.pass_rate["R4 WC-ReST-EM"] ?? null)})` : ""}. On the
+                newer scenes the rule-only version stays {Math.abs(wcDet.fresh_delta).toFixed(4)} {wcDet.fresh_delta < 0 ? "ahead" : "behind"}.
               </p>
             </div>
           ) : null}
           <div className="rounded-2xl border border-ink/10 bg-white p-4 text-sm leading-6 text-ink-soft">
-            <p className="label">model soup</p>
+            <p className="label">weight blend</p>
             <p className="mt-1 font-display text-3xl font-black tabular-nums text-fit-ink">+{r4.soup.gain_over_best_parent.toFixed(4)}</p>
             <p>
               Averaging the weights of {r4.soup.parents.map((p) => `${short(p.label)} (${f4(p.held)})`).join(" and ")}
               {r4.soup.alpha !== null ? ` at ${Math.round(r4.soup.alpha * 100)}/${Math.round((1 - r4.soup.alpha) * 100)}` : ""} beats the better parent with no extra
-              training{r4.champion.frontier?.held != null ? `; its seed-42 run (${f4(r4.champion.seed_values["42"])}) alone clears ${modelName(r4.champion.frontier.model ?? "")} (${f4(r4.champion.frontier.held)})` : ""}.
+              training{r4.champion.frontier?.held != null ? `; its run 42 (${f4(r4.champion.seed_values["42"])}) alone clears ${modelName(r4.champion.frontier.model ?? "")} (${f4(r4.champion.frontier.held)})` : ""}.
             </p>
           </div>
           <div className="rounded-2xl border border-ink/10 bg-white p-4 text-sm leading-6 text-ink-soft">
@@ -492,41 +493,41 @@ function LateRoundsCard({ data }: { data: RoundsData }) {
     <div className="card mt-6 overflow-hidden">
       <div className="border-b border-ink/10 bg-ink p-5 text-paper sm:p-6">
         <p className="font-mono text-xs uppercase tracking-[0.22em] text-gold">
-          rounds 5-6 · Modal follow-ups · {arms.length} more arms on the same frozen evals
+          rounds 5-6 · Modal follow-ups · {arms.length} more versions on the same test sets
         </p>
         <h3 className="mt-2 max-w-4xl font-display text-3xl font-black leading-tight">
           {best && best.held.mean !== null
-            ? `${short(best.label)} posts ${f4(best.held.mean)} held-out, ${(best.held.mean - anchorHeld) >= 0 ? "+" : ""}${f4(best.held.mean - anchorHeld)} vs the R4 champion: ${
+            ? `${short(best.label)} scores ${f4(best.held.mean)} on unseen pages, ${(best.held.mean - anchorHeld) >= 0 ? "+" : ""}${f4(best.held.mean - anchorHeld)} vs ${DISPLAY_NAME}: ${
                 Math.abs(best.held.mean - anchorHeld) <= Math.max(best.held.std ?? 0, anchor.held.std ?? 0)
-                  ? "inside seed noise, so R4 stays the judged model."
+                  ? `within normal run-to-run variation, so ${DISPLAY_NAME} remains the submitted model.`
                   : (best.held.mean - anchorHeld) >= 0
-                    ? "ahead beyond one seed std - a candidate worth verifying before promotion."
-                    : "behind beyond one seed std, so R4 stays the judged model."
+                    ? "ahead by more than run-to-run variation - worth verifying before switching."
+                    : `behind by more than run-to-run variation, so ${DISPLAY_NAME} remains the submitted model.`
               }`
-            : "Rounds 5-6 brought no new champion."}
+            : "Rounds 5-6 produced no new best version."}
         </h3>
         <div className="mt-5 grid gap-3 sm:grid-cols-4">
           <div className="rounded-[4px] bg-white/5 p-4">
-            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">R4 champion · held-out</p>
+            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">{DISPLAY_NAME} · unseen test</p>
             <p className="font-display text-3xl font-black tabular-nums" style={{ color: "#5fd08f" }}>{f4(anchorHeld)}</p>
-            <p className="font-mono text-[11px] text-paper/60">±{f4(anchor.held.std)} · judged model</p>
+            <p className="font-mono text-[11px] text-paper/60">±{f4(anchor.held.std)} · submitted model</p>
           </div>
           <div className="rounded-[4px] bg-white/5 p-4">
-            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">best R5/R6 · held-out</p>
+            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">best follow-up · unseen test</p>
             <p className="font-display text-3xl font-black tabular-nums">{f4(best?.held.mean)}</p>
             <p className="font-mono text-[11px] text-paper/60">±{f4(best?.held.std)} · {best ? short(best.label) : "n/a"}</p>
           </div>
           <div className="rounded-[4px] bg-white/5 p-4">
-            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">best R5/R6 · fresh unseen</p>
+            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">best follow-up · newer scenes</p>
             <p className="font-display text-3xl font-black tabular-nums">{f4(bestFresh?.fresh.mean)}</p>
             <p className="font-mono text-[11px] text-paper/60">±{f4(bestFresh?.fresh.std)} · {bestFresh ? short(bestFresh.label) : "n/a"}</p>
           </div>
           <div className="rounded-[4px] bg-white/5 p-4">
-            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">below the champion</p>
+            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">below {DISPLAY_NAME}</p>
             <p className="font-display text-3xl font-black tabular-nums text-gold">
               {below}/{arms.length}
             </p>
-            <p className="font-mono text-[11px] text-paper/60">late arms regress on held-out composite</p>
+            <p className="font-mono text-[11px] text-paper/60">follow-up versions score lower overall</p>
           </div>
         </div>
       </div>
@@ -559,21 +560,21 @@ function LateRoundsCard({ data }: { data: RoundsData }) {
           </div>
         ))}
         <p className="mt-2 font-mono text-[11px] text-ink-mute">
-          bar axis {lo.toFixed(2)}-{hi.toFixed(2)} · green line = R4 champion ({f4(anchorHeld)}) · Δ = arm minus champion on the same seeds (hover a bar for
-          per-seed values) · last column = complete within-limit outputs / {anchor.strict.total}
+          bar axis {lo.toFixed(2)}-{hi.toFixed(2)} · green line = {DISPLAY_NAME} ({f4(anchorHeld)}) · Δ = version minus {DISPLAY_NAME} on the same runs (hover a bar for
+          per-run values) · last column = complete within-limit outputs / {anchor.strict.total}
         </p>
 
         <div className="mt-5 grid gap-4 lg:grid-cols-3">
           <div className="rounded-2xl border border-ink/10 bg-white p-4 text-sm leading-6 text-ink-soft">
             <p className="label">complete within-limit outputs</p>
             <p className="mt-1 font-display text-3xl font-black tabular-nums text-ink">
-              {anchor.strict.complete} <span className="text-ink-mute">-&gt;</span> {best?.strict.complete ?? "n/a"}
+              {anchor.strict.complete} <span className="text-ink-mute">→</span> {best?.strict.complete ?? "n/a"}
               <span className="text-lg text-ink-mute"> /{anchor.strict.total}</span>
             </p>
             <p>
-              R4 champion to {best ? short(best.label) : "best late arm"}. Highest counts:{" "}
+              {DISPLAY_NAME} vs {best ? short(best.label) : "the best follow-up"}. Highest counts:{" "}
               {topComplete.map((a) => `${short(a.label)} ${a.strict.complete}`).join(", ")}. The check needs the right scene, exactly the expected
-              dialogue and SFX IDs, nonempty text and no trimmed line over budget - it measures editing workload, not translation quality or rendered
+              dialogue and SFX IDs, nonempty text and no trimmed line over the limit - it measures editing workload, not translation quality or rendered
               geometry.
             </p>
           </div>
@@ -583,13 +584,13 @@ function LateRoundsCard({ data }: { data: RoundsData }) {
               {best?.strict.sfx_filled ?? "n/a"}/{best?.strict.sfx_slots ?? "n/a"}
             </p>
             <p>
-              filled by {best ? short(best.label) : "the best late arm"} (champion {anchor.strict.sfx_filled}/{anchor.strict.sfx_slots});{" "}
-              {best?.strict.sfx_low_overlap ?? "n/a"} flagged for low reference overlap ({anchor.strict.sfx_low_overlap} on the champion). chrF++ and
+              filled by {best ? short(best.label) : "the best follow-up"} ({DISPLAY_NAME} {anchor.strict.sfx_filled}/{anchor.strict.sfx_slots});{" "}
+              {best?.strict.sfx_low_overlap ?? "n/a"} flagged for low reference overlap ({anchor.strict.sfx_low_overlap} on {DISPLAY_NAME}). chrF++ and
               the overlap flag measure text overlap with the reference spelling - a flagged effect can still suit the panel.
             </p>
           </div>
           <div className="rounded-2xl border border-ink/10 bg-white p-4 text-sm leading-6 text-ink-soft">
-            <p className="label">fresh-scene frontier reference · 1 seed, keyed</p>
+            <p className="label">large cloud models on newer scenes · 1 run, requires API key</p>
             <ul className="mt-1 space-y-1 font-mono text-xs">
               {data.frontier_fresh.map((f) => (
                 <li key={f.model ?? f.source} className="flex justify-between gap-2">
@@ -609,18 +610,18 @@ function LateRoundsCard({ data }: { data: RoundsData }) {
 
         {widest && (widest.held.std ?? 0) > 0.01 ? (
           <div className="mt-4 rounded-2xl border border-dashed border-miss/40 bg-miss/5 p-4 text-sm leading-6 text-ink-soft">
-            <p className="label text-miss-ink">seed variation</p>
+            <p className="label text-miss-ink">run-to-run variation</p>
             <p>
-              <strong className="text-ink">{short(widest.label)} swings the most</strong>: held-out {f4(widest.held.mean)} ± {f4(widest.held.std)} across
-              seeds {widest.seeds?.join("/") ?? "42/43/44"} ({(widest.held.values ?? []).map((v) => v.toFixed(4)).join(", ")}). Rank gaps smaller than a
-              seed std are noise, including the {best ? f4(Math.abs((best.held.mean ?? 0) - anchorHeld)) : "n/a"} between the best late arm and the champion.
+              <strong className="text-ink">{short(widest.label)} swings the most</strong>: unseen-test {f4(widest.held.mean)} ± {f4(widest.held.std)} across
+              seeds {widest.seeds?.join("/") ?? "42/43/44"} ({(widest.held.values ?? []).map((v) => v.toFixed(4)).join(", ")}). Rank gaps smaller than
+              normal run-to-run variation are noise, including the {best ? f4(Math.abs((best.held.mean ?? 0) - anchorHeld)) : "n/a"} between the best follow-up and {DISPLAY_NAME}.
             </p>
           </div>
         ) : null}
 
         {skipped.length ? (
           <p className="mt-3 font-mono text-[11px] leading-5 text-over-ink">
-            incomplete dirs skipped: {skipped.map((s) => `${s.dir} (missing ${s.missing.join(", ")})`).join("; ")}
+            unfinished runs omitted: {skipped.map((s) => `${s.dir} (missing ${s.missing.join(", ")})`).join("; ")}
           </p>
         ) : null}
         <p className="mt-3 font-mono text-[11px] leading-5 text-ink-mute">
@@ -655,22 +656,22 @@ function CeilingTable({ ceiling }: { ceiling: FrontierCeiling }) {
     <div className="card mt-6 overflow-hidden">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-ink/10 p-5">
         <div className="max-w-3xl">
-          <p className="label">3-frontier ceiling · matched scenes, seed {ceiling.protocol.seed}</p>
+          <p className="label">cloud-model reference · same scenes, 1 run (seed {ceiling.protocol.seed})</p>
           <h3 className="font-display text-2xl font-black text-ink">
-            Three frontier models, two local 4B checkpoints and the base, on exactly the same {splitInfo.n_scenes} scenes.
+            Three large cloud models, two local 4B models and the untrained base, on exactly the same {splitInfo.n_scenes} scenes.
           </h3>
           <p className="mt-1 text-sm leading-6 text-ink-soft">
             {split === "heldout60"
-              ? `${splitInfo.n_scenes} held-out Pepper&Carrot scenes (${Object.entries(ceiling.splits.heldout60.languages).map(([l, n]) => `${n} ${l}`).join(" / ")}), the same sample as the White Circle audit.`
-              : `${splitInfo.n_scenes} fresh unseen KR/CN scenes collected after the training data was frozen.`}{" "}
-            Same harness, tools and generation settings (temperature {ceiling.protocol.temperature}, top-p {ceiling.protocol.top_p}, {ceiling.protocol.max_turns} turns max).
+              ? `${splitInfo.n_scenes} unseen Pepper&Carrot scenes (${Object.entries(ceiling.splits.heldout60.languages).map(([l, n]) => `${n} ${l}`).join(" / ")}), the same sample as the White Circle audit.`
+              : `${splitInfo.n_scenes} newer Korean, Chinese & Japanese scenes collected after training finished.`}{" "}
+            Same pipeline, tools and generation settings (temperature {ceiling.protocol.temperature}, top-p {ceiling.protocol.top_p}, {ceiling.protocol.max_turns} turns max).
             {champion ? ` ${short(champion.label.replace("ComicLoc 4B · ", ""))} reaches ${Object.entries(ratios).map(([name, r]) => `${formatPercent(r)} of ${name.replace(" (OpenRouter)", "")}`).join(", ")} here.` : ""}
           </p>
         </div>
         <div className="seg">
           {(["heldout60", "fresh25"] as const).map((k) => (
             <button key={k} type="button" aria-pressed={split === k} onClick={() => setSplit(k)}>
-              {k === "heldout60" ? `Held-out ${ceiling.splits.heldout60.n_scenes}` : `Fresh ${ceiling.splits.fresh25.n_scenes}`}
+              {k === "heldout60" ? `Unseen ${ceiling.splits.heldout60.n_scenes}` : `Newer ${ceiling.splits.fresh25.n_scenes}`}
             </button>
           ))}
         </div>
@@ -697,9 +698,9 @@ function CeilingTable({ ceiling }: { ceiling: FrontierCeiling }) {
                 </td>
                 <td className="px-4 py-2.5">
                   {model.kind === "frontier" ? (
-                    <TonePill tone="warn">{model.via_openrouter ? "OpenRouter" : "API"} · keyed · diagnostic</TonePill>
+                    <TonePill tone="warn">{model.via_openrouter ? "OpenRouter" : "API"} · reference only</TonePill>
                   ) : (
-                    <TonePill tone="good">local · keyless</TonePill>
+                    <TonePill tone="good">local · no API key</TonePill>
                   )}
                 </td>
                 {CEILING_COLS.map((c) => (
@@ -714,8 +715,8 @@ function CeilingTable({ ceiling }: { ceiling: FrontierCeiling }) {
       </div>
       <div className="space-y-1 border-t border-ink/10 bg-paper-deep/60 p-4 font-mono text-[11px] leading-5 text-ink-mute">
         <p>
-          Diagnostic only (keyless: {String(ceiling.keyless)}): frontier rows needed API keys and are not part of the official keyless benchmark. The R4 champion row is
-          re-scored from its saved seed-{ceiling.protocol.seed} answers with the frozen score_scene + aggregate_run, exactly like the Base, R2 and GPT-4.1 rows.
+          Reference check only: cloud rows needed paid API keys and are not part of the official no-key benchmark. The {DISPLAY_NAME} row is
+          re-scored from its saved run-{ceiling.protocol.seed} answers with the same fixed grading script as the Base, R2 and GPT-4.1 rows.
         </p>
         {ceiling.notes.map((n) => (
           <p key={n}>{n}</p>
@@ -756,24 +757,24 @@ function AblationStory({ meta }: { meta: BundleMeta }) {
   return (
     <div className="card mt-6 overflow-hidden">
       <div className="border-b border-ink/10 bg-ink p-5 text-paper">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-gold">the honest ablation story</p>
-        <h3 className="mt-2 font-display text-3xl font-black">Round 1 to Round 2: six arms, three evaluation sets, the Round 2 champion.</h3>
+        <p className="font-mono text-xs uppercase tracking-[0.22em] text-gold">what actually worked</p>
+        <h3 className="mt-2 font-display text-3xl font-black">Round 1 to Round 2: six versions, three test sets, one clear winner.</h3>
       </div>
       <div className="grid gap-0 md:grid-cols-2">
         <ul className="space-y-3 p-5 text-sm leading-6 text-ink-soft">
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-fit" />
             <span>
-              <strong className="text-ink">R2 WC-GRPO-40 was the Round 2 champion</strong>: {fmt(wcScore)} held-out composite,{" "}
-              {baseScore !== null && wcScore !== null ? `${(wcScore / baseScore).toFixed(2)}x the ${fmt(baseScore)} base` : "n/a"}, beating
-              R2 Det-GRPO-40 ({fmt(detScore)}) on all 10 held-out metrics simultaneously, with{" "}
-              {wcStd !== null && detStd !== null ? `${(detStd / wcStd).toFixed(1)}x lower seed variance` : "lower seed variance"}.
+              <strong className="text-ink">R2 WC-GRPO-40 won Round 2</strong>: {fmt(wcScore)} overall on unseen pages,{" "}
+              {baseScore !== null && wcScore !== null ? `${(wcScore / baseScore).toFixed(2)}x the ${fmt(baseScore)} untrained base` : "n/a"}, beating
+              R2 Det-GRPO-40 ({fmt(detScore)}) on all 10 metrics at once, with{" "}
+              {wcStd !== null && detStd !== null ? `${(detStd / wcStd).toFixed(1)}x lower run-to-run variance` : "lower run-to-run variance"}.
             </span>
           </li>
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-fit" />
             <span>
-              <strong className="text-ink">SFX is where the champion separates</strong>: held-out SFX coverage{" "}
+              <strong className="text-ink">Sound effects are where it separates</strong>: unseen-page SFX coverage{" "}
               {formatPercent(sfxWc ?? 0)} vs the base&apos;s {formatPercent(sfxBase ?? 0)} (
               {sfxWc && sfxBase ? `${(sfxWc / sfxBase).toFixed(1)}x` : "n/a"}). It is still the weakest sub-metric, but no longer a coin flip.
             </span>
@@ -781,9 +782,8 @@ function AblationStory({ meta }: { meta: BundleMeta }) {
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
             <span>
-              <strong className="text-ink">Step 80 trades score for fluency</strong>: R2 WC-GRPO-80 posts the highest held-out chrF++{" "}
-              ({fmt(mean(hWc80, "chrf_pp"), 2)}) of any arm, but composite dips to {fmt(mean(hWc80, "comicloc_score"))}. Step 40 is the
-              sweet spot.
+              <strong className="text-ink">Step 80 trades score for fluency</strong>: R2 WC-GRPO-80 posts the highest text overlap with reference translations{" "}
+              ({fmt(mean(hWc80, "chrf_pp"), 2)} chrF++) of any version, but its overall score dips to {fmt(mean(hWc80, "comicloc_score"))}. Step 40 gives the best overall balance.
             </span>
           </li>
         </ul>
@@ -791,23 +791,23 @@ function AblationStory({ meta }: { meta: BundleMeta }) {
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
             <span>
-              <strong className="text-ink">Fresh Unseen stays a near-tie, cleanly</strong>: R2 Det-40 edges the champion {fmt(mean(fDet, "comicloc_score"))}{" "}
-              vs {fmt(mean(fWc, "comicloc_score"))} on 25 post-freeze scenes, but the White Circle arm runs a perfect loop:{" "}
-              {formatPercent(mean(fWc, "json_valid_rate") ?? 0)} valid JSON, {formatPercent(mean(fWc, "zero_residual_script_rate") ?? 0)} zero
-              residual script, {formatPercent(mean(fWc, "tool_error_rate") ?? 0, 2)} tool errors.
+              <strong className="text-ink">On newer scenes it stays a near-tie, cleanly</strong>: R2 Det-40 edges the Round 2 best {fmt(mean(fDet, "comicloc_score"))}{" "}
+              vs {fmt(mean(fWc, "comicloc_score"))} on 25 scenes collected after training, but the White Circle version makes zero formatting or tool errors:{" "}
+              {formatPercent(mean(fWc, "json_valid_rate") ?? 0)} valid JSON, {formatPercent(mean(fWc, "zero_residual_script_rate") ?? 0)} no
+              untranslated text, {formatPercent(mean(fWc, "tool_error_rate") ?? 0, 2)} tool errors.
             </span>
           </li>
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal" />
             <span>
               <strong className="text-ink">Round 2 rebuilt the ladder</strong>: R2 SFT Ep2 alone reaches {fmt(mean(hSft, "comicloc_score"))}{" "}
-              held-out, already past the Round 1 champion ({fmt(mean(hR1, "comicloc_score"))}); GRPO then stacks the White Circle v2 term on top.
+              on unseen pages, already past the Round 1 best ({fmt(mean(hR1, "comicloc_score"))}); reinforcement learning then adds the White Circle grade on top.
             </span>
           </li>
           <li className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-fit" />
             <span>
-              <strong className="text-ink">Nothing was forgotten</strong>: every R2 arm scores 100% on the 24-item general-capability probe,
+              <strong className="text-ink">Nothing was forgotten</strong>: every R2 version scores 100% on the 24-item general-capability probe,
               +1.4pp above the 98.6% base. Live in training, White Circle v2 scored{" "}
               {halo?.wc_verdicts ? `${halo.wc_verdicts.scored.toLocaleString("en-US")}/${halo.wc_verdicts.total.toLocaleString("en-US")}` : "all"} rollout
               events at 100% coverage with zero rate-limit errors.
@@ -832,7 +832,11 @@ function GeneralCapability({ meta }: { meta: BundleMeta }) {
           <p className="label">general capability retention</p>
           <h3 className="font-display text-2xl font-black text-ink">The specialist did not forget how to be a model.</h3>
         </div>
-        <TonePill tone={capability.arms.every((arm) => arm.retention?.retained !== false) ? "good" : "bad"}>all arms within tolerance</TonePill>
+        <TonePill tone={capability.arms.every((arm) => arm.retention?.retained !== false) ? "good" : "bad"}>
+          {capability.arms.every((arm) => arm.retention?.retained !== false)
+            ? `all ${capability.arms.length} versions within normal variation`
+            : `${capability.arms.filter((arm) => arm.retention?.retained !== false).length}/${capability.arms.length} versions within normal variation`}
+        </TonePill>
       </div>
       <div className="mt-5 space-y-4">
         {keys.map((key) => (
@@ -854,7 +858,7 @@ function GeneralCapability({ meta }: { meta: BundleMeta }) {
         ))}
       </div>
       <p className="mt-4 font-mono text-xs text-ink-mute">
-        n {capability.n_items} items · retention tolerance {formatNumber(capability.tolerance, 2)} · {championArm?.label.split(" · ")[0] ?? "champion"} delta{" "}
+        n {capability.n_items} items · retention tolerance {formatNumber(capability.tolerance, 2)} · {championArm?.label.split(" · ")[0] ?? "best version"} delta{" "}
         {formatNumber(championArm?.retention?.delta ?? 0, 4)}
       </p>
     </div>
@@ -878,13 +882,13 @@ function Round3Panel({ round3 }: { round3: Round3 }) {
     <div className="card overflow-hidden">
       <div className="flex flex-col gap-3 border-b border-ink/10 bg-ink p-5 text-paper sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-gold">round 3 data pipeline</p>
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-gold">round 3 · how the synthetic dataset was built</p>
           <h3 className="mt-2 font-display text-3xl font-black">
-            {pending ? "Round 3 data is built. GPU training results are not in yet." : "Round 3 arms are in the tables above."}
+            {pending ? "Round 3 data is built. GPU training results are not in yet." : "Round 3's synthetic dataset, generated, filtered and checked."}
           </h3>
         </div>
         <TonePill tone={pending ? "warn" : "good"}>
-          {pending ? "R3 eval: pending GPU run" : `${round3.eval.ingested.length} R3 eval report(s) ingested`}
+          {pending ? "R3 eval: pending GPU run" : `${round3.eval.ingested.length} Round 3 evaluations loaded`}
         </TonePill>
       </div>
       {p ? (
@@ -899,14 +903,14 @@ function Round3Panel({ round3 }: { round3: Round3 }) {
               {(Object.keys(p.generation.counts_by_lang) as Array<keyof typeof p.generation.counts_by_lang>)
                 .map((lang) => `${lang} ${p.generation.counts_by_lang[lang].episodes} ep / ${p.generation.counts_by_lang[lang].scenes} scenes`)
                 .join(" · ")}
-              . {p.generation.genres.length} genres incl. action_murim; register targets per language (ko banmal/haeyo/hapsyo, ja plain/polite/keigo, zh casual/formal/wuxia).
+              . {p.generation.genres.length} genres, and target speech levels per language (Korean, Japanese and Chinese each have casual and polite forms).
             </p>
             <p className="font-mono text-[11px] text-ink-mute">
               {p.generation.openai_calls} OpenAI calls · ~${p.generation.openai_usd_estimated.toFixed(2)} est. · {p.generation.prompt_version}
             </p>
           </div>
           <div className="space-y-3 border-t border-ink/10 p-5 lg:border-l lg:border-t-0">
-            <p className="label">2 · curate (OpenRouter 3-model critic)</p>
+            <p className="label">2 · quality filter (3 AI reviewers)</p>
             <div className="grid grid-cols-2 gap-2">
               <Stat2 label="passed critic" value={`${p.critic.episodes_passed}/${p.critic.episodes_judged}`} note={`ensemble mean ${p.critic.ensemble_mean_of_means.toFixed(2)} / 5`} />
               <Stat2 label="critic spend" value={`$${p.critic.openrouter_cost_usd.toFixed(2)}`} note="OpenRouter, this corpus" />
@@ -925,7 +929,7 @@ function Round3Panel({ round3 }: { round3: Round3 }) {
             </p>
           </div>
           <div className="space-y-3 border-t border-ink/10 p-5 lg:border-l lg:border-t-0">
-            <p className="label">3 · decontaminate + build</p>
+            <p className="label">3 · check test overlap & package</p>
             <div className="grid grid-cols-2 gap-2">
               <Stat2 label="SFT v3 rows" value={p.built.counts.sft.train.toLocaleString("en-US")} note={`+ ${p.built.counts.sft.validation} validation`} />
               <Stat2 label="GRPO v3 rows" value={p.built.counts.grpo.train.toLocaleString("en-US")} note={`+ ${p.built.counts.grpo.validation} validation`} />
@@ -938,7 +942,7 @@ function Round3Panel({ round3 }: { round3: Round3 }) {
               {Object.entries(p.contamination.protected).map(([name, v]) => `${name} ${v.sha256_prefix} (${v.rows} rows)`).join(" and ")}.
             </div>
             <p className="font-mono text-[11px] leading-5 text-ink-mute">
-              {p.built.hub.join(" · ")} · {p.built.adversarial_grpo_rows} adversarial GRPO rows ({Math.round(p.built.grpo_injection_fraction * 100)}% injection)
+              {p.built.hub.join(" · ")} · {p.built.adversarial_grpo_rows} prompt-injection training rows ({Math.round(p.built.grpo_injection_fraction * 100)}% contain fake hidden instructions)
             </p>
           </div>
         </div>
@@ -947,11 +951,7 @@ function Round3Panel({ round3 }: { round3: Round3 }) {
       )}
       <div className="border-t border-ink/10 bg-paper-deep/70 p-4 font-mono text-xs leading-5 text-ink-soft">
         {pending ? (
-          <>
-            Eval hook: drop <span className="font-bold text-ink">r3_sft_ep*.json</span>, <span className="font-bold text-ink">r3_det_step*.json</span>,{" "}
-            <span className="font-bold text-ink">r3_wc_step*.json</span> (+ fresh_ / gencap_ variants) into {round3.eval.dir}/ and rerun{" "}
-            <span className="font-bold text-ink">uv run --offline python demo_artifacts/build_demo_artifacts.py</span>. Until then every chart above shows verified R1 + R2 GPU results only.
-          </>
+          <>Round 3 GPU evaluation is pending. Until it lands, every chart above shows verified Round 1 + Round 2 results only.</>
         ) : (
           <>Ingested from {round3.eval.dir}/: {round3.eval.ingested.join(", ")}.</>
         )}
@@ -1005,8 +1005,8 @@ function DotPlot({ rows, lo, hi, champion, reference }: {
         <span />
       </div>
       <p className="font-mono text-[11px] leading-4 text-ink-mute">
-        dot = 3-seed mean, whisker = ±1 std · green dashed line = champion
-        {reference ? ` · dark dashed line = ${reference.label} ${reference.score.toFixed(4)} (1 seed, diagnostic)` : ""} · axis starts at {lo.toFixed(2)}, not zero
+        dot = average of 3 runs, whisker = ±1 std dev · green dashed line = Round 2 best
+        {reference ? ` · dark dashed line = ${reference.label} ${reference.score.toFixed(4)} (1 run, reference)` : ""} · axis starts at {lo.toFixed(2)}, not zero
       </p>
     </div>
   );
@@ -1034,17 +1034,17 @@ function Round3StudyCard({ study, meta }: { study: Round3Study; meta: BundleMeta
   const bullets: Array<{ tone: string; title: string; body: string }> = [
     {
       tone: "bg-fit",
-      title: `${short(study.champion.label)} stayed ahead of every Round 3 arm`,
-      body: `${f4(study.champion.held)} ± ${f4(study.champion.held_std)} held-out composite; the best Round 3 arm, ${short(study.best_r3_held.label)}, reaches ${f4(study.best_r3_held.value)}.${
+      title: `${short(study.champion.label)} stayed ahead of every Round 3 version`,
+      body: `${f4(study.champion.held)} ± ${f4(study.champion.held_std)} unseen-page score; the best Round 3 version, ${short(study.best_r3_held.label)}, reaches ${f4(study.best_r3_held.value)}.${
         auditBest ? ` It also has the highest live White Circle pass rate in the ${audit?.round} audit (${formatPercent(auditBest.pass_rate_counting_empty_as_fail)}, ${auditBest.label.replace(/_/g, " ")}).` : ""
       }`,
     },
     {
       tone: "bg-accent",
-      title: "More frontier data bought fluency",
-      body: `Held-out chrF++ ${formatNumber(study.chrf_held.from.value, 2)} → ${formatNumber(study.chrf_held.to.value, 2)} (${short(study.chrf_held.to.label)})${
+      title: "More synthetic examples raised text overlap, not overall score",
+      body: `Unseen-page chrF++ ${formatNumber(study.chrf_held.from.value, 2)} → ${formatNumber(study.chrf_held.to.value, 2)} (${short(study.chrf_held.to.label)})${
         study.chrf_fresh
-          ? `; fresh chrF++ ${formatNumber(study.chrf_fresh.from.value, 2)} → ${formatNumber(study.chrf_fresh.to.value, 2)} (${short(study.chrf_fresh.to.label)}, whose fresh composite is ${f4(chrfFreshArmScore)}, so that fluency is not free)`
+          ? `; newer-scene chrF++ ${formatNumber(study.chrf_fresh.from.value, 2)} → ${formatNumber(study.chrf_fresh.to.value, 2)} (${short(study.chrf_fresh.to.label)}, whose newer-scene overall score is ${f4(chrfFreshArmScore)}, so that fluency is not free)`
           : ""
       }.`,
     },
@@ -1058,7 +1058,7 @@ function Round3StudyCard({ study, meta }: { study: Round3Study; meta: BundleMeta
     bullets.push({
       tone: "bg-fit",
       title: `WC-GRPO beats Det-GRPO at step ${final.step}, a second round running`,
-      body: `${f4(final.wc_score)} vs ${f4(final.det_score)}, ahead on ${final.wc_metric_wins}/${final.n_metrics} held-out metrics${
+      body: `${f4(final.wc_score)} vs ${f4(final.det_score)}, ahead on ${final.wc_metric_wins}/${final.n_metrics} unseen-page metrics${
         sfxDelta !== undefined ? `, SFX +${(sfxDelta * 100).toFixed(1)}pp` : ""
       }. Not at every step: ${earlier.map((m) => `at step ${m.step} Det leads ${f4(m.det_score)} vs ${f4(m.wc_score)}`).join("; ")}.`,
     });
@@ -1066,8 +1066,8 @@ function Round3StudyCard({ study, meta }: { study: Round3Study; meta: BundleMeta
   if (study.domain_mix?.synthetic_share !== null && study.domain_mix?.synthetic_share !== undefined) {
     bullets.push({
       tone: "bg-gold",
-      title: "Domain ratio caps held-out accuracy",
-      body: `Round 3 train + val is ${formatPercent(study.domain_mix.synthetic_share, 0)} synthetic manhwa / manhua / manga (${study.domain_mix.by_source.openai_synthetic?.toLocaleString("en-US")} scenes) and ${formatPercent(study.domain_mix.peppercarrot_share, 0)} Pepper&Carrot (${study.domain_mix.by_source.peppercarrot?.toLocaleString("en-US")}); the held-out set is all Pepper&Carrot. More off-domain data lifted fluency without lifting the composite.`,
+      title: "Off-domain data capped the score",
+      body: `Round 3's training set is ${formatPercent(study.domain_mix.synthetic_share, 0)} AI-written comics (${study.domain_mix.by_source.openai_synthetic?.toLocaleString("en-US")} scenes) and ${formatPercent(study.domain_mix.peppercarrot_share, 0)} Pepper&Carrot (${study.domain_mix.by_source.peppercarrot?.toLocaleString("en-US")}); the test set is all Pepper&Carrot. More off-domain data lifted fluency without lifting the overall score.`,
     });
   }
   if (r3Sft?.value) {
@@ -1082,12 +1082,12 @@ function Round3StudyCard({ study, meta }: { study: Round3Study; meta: BundleMeta
       <div className="border-b border-ink/10 bg-ink p-5 text-paper">
         <p className="font-mono text-xs uppercase tracking-[0.22em] text-gold">round 3 · scaling study</p>
         <h3 className="mt-2 font-display text-3xl font-black">
-          {study.frontier_data ? `${study.frontier_data.episodes} new ${modelName(study.frontier_data.generator_model)} episodes and a ${study.frontier_data.critic_models.length}-model OpenRouter critic: better fluency, no new champion.` : "Round 3: better fluency, no new champion."}
+          {study.frontier_data ? `${study.frontier_data.episodes} new ${modelName(study.frontier_data.generator_model)} episodes, filtered by ${study.frontier_data.critic_models.length} AI reviewers: more fluent, no higher overall score.` : "Round 3: more fluent, no higher overall score."}
         </h3>
       </div>
       <div className="grid gap-0 lg:grid-cols-[1fr_1fr]">
         <div className="p-5">
-          <p className="label mb-3">held-out composite · every Round 3 arm vs the champion</p>
+          <p className="label mb-3">unseen-page score · every Round 3 version vs the Round 2 best</p>
           <DotPlot
             rows={study.held_arms.map((a) => ({ ...a, label: short(a.label) }))}
             lo={lo}
@@ -1118,11 +1118,11 @@ function ContaminationPanel({ meta }: { meta: BundleMeta }) {
     <div className="overflow-hidden rounded-3xl border border-fit/25 bg-fit/10">
       <div className="flex flex-col items-start gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="label text-fit-ink">contamination audit</p>
+          <p className="label text-fit-ink">train/test overlap check</p>
           <h3 className="font-display text-4xl font-black tabular-nums text-fit-ink">{formatPercent(contamination.contamination_rate, 1)}</h3>
-          <p className="mt-1 text-sm text-ink-soft">exact and near-duplicate leakage against protected Pepper&amp;Carrot splits</p>
+          <p className="mt-1 text-sm text-ink-soft">exact or near-duplicate overlap between training data and the protected Pepper&amp;Carrot test pages</p>
         </div>
-        <TonePill tone="good">clean audit · exit {contamination.exit_code}</TonePill>
+        <TonePill tone="good">no overlap found</TonePill>
       </div>
       <div className="grid border-t border-fit/20 bg-white/70 sm:grid-cols-3">
         <div className="p-4">
@@ -1155,12 +1155,12 @@ export function MetricsTab({ meta, rounds }: { meta: BundleMeta; rounds: RoundsD
     <section>
       <SectionHeader
         eyebrow="Evaluation dashboard"
-        title={`${evalSets[0]?.runs.length ?? 0} arms in Rounds 1‑4${lateArms ? `, plus ${rounds?.rounds.filter((g) => g.id !== "R4").reduce((n, g) => n + g.arms.length, 0) ?? 0} follow-up arms` : ""}, 3 seeds.`}
+        title={`${evalSets[0]?.runs.length ?? 0} model versions in Rounds 1‑4${lateArms ? `, plus ${rounds?.rounds.filter((g) => g.id !== "R4").reduce((n, g) => n + g.arms.length, 0) ?? 0} follow-up versions` : ""}, 3 runs each.`}
       >
         <p>
-          Every number is read at build time from the frozen evaluation reports (seeds 42/43/44, temperature 0.7).
-          The {meta.metrics.frontier_reference ? modelName(meta.metrics.frontier_reference.model) : "frontier"} card below is a
-          separate 1-seed diagnostic reference on the same frozen scenes and never enters the 3-seed tables.
+          Every score comes directly from saved evaluation files (3 independent runs per model on the same fixed test scenes, temperature 0.7).
+          The {meta.metrics.frontier_reference ? modelName(meta.metrics.frontier_reference.model) : "cloud-model"} card below is a
+          separate 1-run reference on the same scenes and is kept out of the rankings.
         </p>
         <details className="mt-2 text-xs">
           <summary className="cursor-pointer font-mono text-ink-mute">Sources</summary>
@@ -1216,7 +1216,7 @@ export function MetricsTab({ meta, rounds }: { meta: BundleMeta; rounds: RoundsD
             {Object.entries(meta.metrics.composite_weights ?? {}).map(([key, weight]) => (
               <div key={key}>
                 <div className="mb-1 flex items-center justify-between font-mono text-xs text-ink-soft">
-                  <span>{key.replace(/_/g, " ")}</span>
+                  <span>{metricMeta[key]?.label ?? key.replace(/_/g, " ")}</span>
                   <span>{Math.round(weight * 100)}%</span>
                 </div>
                 <ProgressBar value={weight} tone="accent" />
@@ -1224,9 +1224,9 @@ export function MetricsTab({ meta, rounds }: { meta: BundleMeta; rounds: RoundsD
             ))}
           </div>
           <div className="mt-5 rounded-2xl bg-paper-deep p-4 font-mono text-xs leading-5 text-ink-soft">
-            held-out eval: {meta.eval_file}<br />
+            unseen test file: {meta.eval_file}<br />
             sha256: {meta.eval_sha256.slice(0, 20)}...<br />
-            showcase seeds: {Object.entries(meta.showcase.scene_seeds).map(([sid, seed]) => `${sid.replace("pc_", "")} s${seed}`).join(", ")}
+            showcase runs: {Object.entries(meta.showcase.scene_seeds).map(([sid, seed]) => `${sid.replace("pc_", "")} run ${seed}`).join(", ")}
           </div>
         </div>
       </div>

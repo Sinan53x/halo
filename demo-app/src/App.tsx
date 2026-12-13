@@ -101,9 +101,9 @@ function Masthead({ meta }: { meta: BundleMeta }) {
   const champ = meta.round4?.champion;
   const stats: Array<{ value: string; label: string }> = champ
     ? [
-        { value: formatNumber(champ.held.mean, 3), label: `held-out score (${champ.held.values?.length ?? 3} seeds)` },
-        { value: champ.x_base != null ? `${champ.x_base.toFixed(1)}×` : "n/a", label: `vs base (${formatNumber(champ.base_held, 3)})` },
-        { value: champ.gencap ? `${champ.gencap.n_items}/${champ.gencap.n_items}` : "n/a", label: "general checks kept" },
+        { value: formatNumber(champ.held.mean, 3), label: `unseen-page score (${champ.held.values?.length ?? 3} runs)` },
+        { value: champ.x_base != null ? `${champ.x_base.toFixed(1)}×` : "n/a", label: `vs untrained (${formatNumber(champ.base_held, 3)})` },
+        { value: champ.gencap ? `${champ.gencap.n_items}/${champ.gencap.n_items}` : "n/a", label: "general checks passed" },
       ]
     : [];
   return (
@@ -112,14 +112,15 @@ function Masthead({ meta }: { meta: BundleMeta }) {
         <div className="max-w-3xl">
           <div className="mb-2 flex flex-wrap items-center gap-1.5">
             <span className="caption">{DISPLAY_NAME} · Qwen3-4B</span>
-            <span className="caption-muted">Korean → English · held-out pages</span>
+            <span className="caption-muted">Korean → English · unseen test pages</span>
           </div>
           <h1 className="font-serif text-[30px] font-black leading-[1.02] tracking-tight text-ink sm:text-[44px]">
             A comic isn&apos;t translated <span className="italic text-accent">until it fits the bubble.</span>
           </h1>
           <p className="mt-2 max-w-2xl text-[15px] leading-6 text-ink-soft">
-            A 4B agent trained in Halo looks up names, checks every line against the balloon&apos;s length limit, and returns structured English.
-            Below: real held-out pages with the outputs the evaluation saved. Pick a bubble to see source, both models and the reference.
+            A small (4B-parameter) AI agent trained in Halo looks up character names, checks every line against the bubble&apos;s character
+            limit, and outputs English ready to typeset. Below are real unseen test pages with the answers the evaluation saved. Pick a bubble
+            to compare the Korean source, the untrained model, {DISPLAY_NAME} and the official English.
           </p>
         </div>
         {stats.length ? (

@@ -3,15 +3,15 @@ import type { BundleMeta, FrontierSplit, HeadToHead } from "../types";
 import { cx, formatNumber, formatPercent, modelName, TonePill } from "./ui";
 
 const LABEL: Record<string, string> = {
-  comicloc_score: "Composite",
+  comicloc_score: "Overall score",
   answered_rate: "Answered rate",
   json_valid_rate: "Valid JSON",
   bubble_coverage_rate: "Bubble coverage",
-  zero_residual_script_rate: "Zero residual script",
+  zero_residual_script_rate: "No untranslated text",
   bubble_fit_rate: "Bubble fit",
-  glossary_consistency_rate: "Glossary consistency",
-  sfx_coverage_rate: "SFX coverage",
-  chrf_pp: "Sentence chrF++",
+  glossary_consistency_rate: "Name consistency",
+  sfx_coverage_rate: "Sound effects (SFX)",
+  chrf_pp: "Text overlap (chrF++)",
   mean_tool_calls: "Tool calls / page",
   tool_error_rate: "Tool error rate",
   mean_turns: "Turns / page",
@@ -96,11 +96,11 @@ export function FrontierCard({ meta, compact = false }: { meta: BundleMeta; comp
   const champion = meta.metrics.eval_sets.find((s) => s.key === splitKey)?.runs.find((r) => r.key === split.champion_key);
   const seedIx = champion?.seeds?.indexOf(ref.seeds?.[0] ?? -1) ?? -1;
   const championSeed = seedIx >= 0 ? champion?.metrics?.comicloc_score?.values?.[seedIx] : undefined;
-  const splitName = splitKey === "held_out" ? `${split.reference.n_scenes}-scene held-out Pepper&Carrot` : `${split.reference.n_scenes}-scene fresh unseen KR/CN/JA`;
+  const splitName = splitKey === "held_out" ? `${split.reference.n_scenes}-scene unseen Pepper&Carrot test set` : `${split.reference.n_scenes} newer Korean, Chinese & Japanese scenes`;
   const otherKey = available.find((k) => k !== splitKey);
   const otherSplit = otherKey ? (ref.splits[otherKey] as FrontierSplit) : undefined;
   const otherComp = otherSplit?.head_to_head.find((r) => r.metric === "comicloc_score");
-  const otherName = otherKey === "held_out" ? "held-out" : "fresh unseen";
+  const otherName = otherKey === "held_out" ? "unseen test" : "newer scenes";
   const d = comp ? comp.a - comp.b : 0;
   const sd = split.champion_std ?? 0;
   const verb = sd > 0 && Math.abs(d) <= 2 * sd ? "matches" : d > 0 ? "edges" : "trails";
@@ -113,9 +113,9 @@ export function FrontierCard({ meta, compact = false }: { meta: BundleMeta; comp
             <h3 className="mt-2 max-w-3xl font-display text-3xl font-black leading-tight sm:text-4xl">
               {comp && split.ratio !== null
                 ? verb === "matches"
-                  ? `A local 4B matches ${model} within seed noise on the ${splitName} split: ${formatNumber(comp.a, 3)} vs ${formatNumber(comp.b, 3)}.`
-                  : `A local 4B ${verb} ${model} on the ${splitName} split: ${formatNumber(comp.a, 3)} vs ${formatNumber(comp.b, 3)}.`
-                : `A local 4B model reaches ${split.ratio !== null ? formatPercent(split.ratio) : "n/a"} of ${model} on the ${splitName} split.`}
+                  ? `A local 4B model scores within run-to-run variation of ${model} on the ${splitName}: ${formatNumber(comp.a, 3)} vs ${formatNumber(comp.b, 3)}.`
+                  : `A local 4B model ${verb} ${model} on the ${splitName}: ${formatNumber(comp.a, 3)} vs ${formatNumber(comp.b, 3)}.`
+                : `A local 4B model reaches ${split.ratio !== null ? formatPercent(split.ratio) : "n/a"} of ${model} on the ${splitName}.`}
             </h3>
             {otherComp ? (
               <p className="mt-2 font-mono text-xs text-paper/60">
@@ -128,7 +128,7 @@ export function FrontierCard({ meta, compact = false }: { meta: BundleMeta; comp
             <div className="seg seg-dark">
               {available.map((k) => (
                 <button key={k} type="button" aria-pressed={splitKey === k} onClick={() => setSplitKey(k)}>
-                  {k === "held_out" ? "Held-out" : "Fresh unseen"}
+                  {k === "held_out" ? "Unseen test" : "Newer scenes"}
                 </button>
               ))}
             </div>
@@ -136,17 +136,17 @@ export function FrontierCard({ meta, compact = false }: { meta: BundleMeta; comp
         </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-[4px] bg-white/5 p-4">
-            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">ComicLoc 4B · local champion</p>
+            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">ComicLoc-4B · local champion</p>
             <p className="font-display text-4xl font-black tabular-nums" style={{ color: "#5fd08f" }}>{comp ? formatNumber(comp.a, 3) : "n/a"}</p>
             <p className="font-mono text-[11px] text-paper/60">
-              {split.champion_label.split(" · ")[0]} · {champion?.seeds?.length ?? 3} seeds{split.champion_std !== null ? ` · σ ${formatNumber(split.champion_std, 3)}` : ""}
+              {split.champion_label.split(" · ")[0]} · {champion?.seeds?.length ?? 3} runs{split.champion_std !== null ? ` · ± ${formatNumber(split.champion_std, 3)}` : ""}
             </p>
           </div>
           <div className="rounded-[4px] bg-white/5 p-4">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">{model} · frontier cloud</p>
             <p className="font-display text-4xl font-black tabular-nums">{comp ? formatNumber(comp.b, 3) : "n/a"}</p>
             <p className="font-mono text-[11px] text-paper/60">
-              {ref.seeds?.length ?? 1} seed ({ref.seeds?.join(", ")}) · {ref.keyless ? "keyless" : "uses API key"}
+              {ref.seeds?.length ?? 1} run (seed {ref.seeds?.join(", ")}) · {ref.keyless ? "needs no API key" : "requires API key"}
             </p>
           </div>
           <div className="rounded-[4px] bg-white/5 p-4">
@@ -165,9 +165,9 @@ export function FrontierCard({ meta, compact = false }: { meta: BundleMeta; comp
           </div>
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
-          <TonePill tone="warn">diagnostic frontier ceiling · not the official keyless eval</TonePill>
+          <TonePill tone="warn">cloud-model reference · not the official no-key benchmark</TonePill>
           <span className="chip border border-white/15 bg-white/5 text-paper/80">
-            sha {split.reference.eval_sha256?.slice(0, 8)} · same scenes as the 3-seed table
+            sha {split.reference.eval_sha256?.slice(0, 8)} · same scenes as the 3-run table
           </span>
         </div>
       </div>
@@ -178,7 +178,7 @@ export function FrontierCard({ meta, compact = false }: { meta: BundleMeta; comp
             <div className="flex flex-wrap gap-4 py-2 text-xs text-ink-soft">
               <span className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: LOCAL }} />
-                ComicLoc 4B ({split.champion_label.split(" · ")[0]}, 3-seed mean)
+                ComicLoc-4B ({split.champion_label.split(" · ")[0]}, 3-run mean)
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: CLOUD }} />
@@ -198,14 +198,14 @@ export function FrontierCard({ meta, compact = false }: { meta: BundleMeta; comp
               <strong className="text-ink">Where {model} leads:</strong> {losses.length ? names(losses) : "nothing"}. Those remain the open quality gaps.
             </p>
             <p>
-              <strong className="text-ink">How to read it.</strong> {model} ran once (seed {ref.seeds?.join(", ")}) through the same harness, tools and generation settings
+              <strong className="text-ink">How to read it.</strong> {model} ran once through the same pipeline, tools and generation settings
               {ref.generation ? ` (temperature ${ref.generation.temperature}, top-p ${ref.generation.top_p}, ${ref.generation.max_turns} turns max)` : ""}
-              {ref.keyless ? ", keyless" : ", using an API key"}. It is a ceiling reference, not a leaderboard entry. The champion&apos;s seed-{ref.seeds?.[0]} run alone scores{" "}
+              {ref.keyless ? ", and needed no API key" : ", and needed a paid API key"}. It is a reference point, not a leaderboard entry. The champion&apos;s run {ref.seeds?.[0]} alone scores{" "}
               {championSeed !== undefined ? formatNumber(championSeed, 4) : "n/a"}.
             </p>
             <p>
-              <strong className="text-ink">No parity claim.</strong> A ratio under 100% is a real gap, and even 100% on one seed over{" "}
-              {split.reference.n_scenes} scenes would not show equivalence - the measured numbers above are the claim, nothing more.
+              <strong className="text-ink">No parity claim.</strong> A ratio under 100% is a real gap, and even 100% on one run over{" "}
+              {split.reference.n_scenes} scenes would not prove equivalence - the measured numbers above are the claim, nothing more.
             </p>
             <p className="font-mono text-[11px] leading-5 text-ink-mute">source: {ref.sources.join(" · ")}</p>
           </div>

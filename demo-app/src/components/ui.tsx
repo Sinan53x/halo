@@ -39,8 +39,10 @@ const fitStyles: Record<FitStatus, string> = {
   missing: "border-miss/30 bg-miss/10 text-miss-ink",
 };
 
+const fitLabel: Record<FitStatus, string> = { fit: "fits", overflow: "too long", residual: "untranslated text", missing: "no line" };
+
 export function FitPill({ status }: { status: FitStatus }) {
-  return <span className={cx("chip border uppercase tracking-wide", fitStyles[status])}>{status}</span>;
+  return <span className={cx("chip border uppercase tracking-wide", fitStyles[status])}>{fitLabel[status]}</span>;
 }
 
 export function TonePill({ tone, children }: { tone: "good" | "bad" | "warn" | "neutral" | "accent"; children: ReactNode }) {

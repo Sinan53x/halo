@@ -92,14 +92,14 @@ function EpisodeHeader({ episode }: { episode: EpisodeReaderBundle }) {
       <div className="grid gap-6 p-5 lg:grid-cols-[minmax(0,1fr)_420px] lg:p-6">
         <div>
           <div className="mb-3 flex flex-wrap gap-2">
-            <TonePill tone="accent">held-out eval split</TonePill>
-            <TonePill tone="neutral">seed {episode.seed}</TonePill>
+            <TonePill tone="accent">unseen test episode</TonePill>
+            <TonePill tone="neutral">run (seed {episode.seed})</TonePill>
             <TonePill tone="neutral">{s.pages} consecutive pages</TonePill>
             <TonePill tone="good">{episode.license.replace("CC-BY-", "CC BY ")}</TonePill>
           </div>
-          <h3 className="font-serif text-2xl font-black leading-tight text-ink">Episode scorecard</h3>
+          <h3 className="font-serif text-2xl font-black leading-tight text-ink">About this episode</h3>
           <p className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-ink-mute">
-            Korean → English · {s.pages} consecutive held-out pages · seed {episode.seed}
+            Korean → English · {s.pages} consecutive unseen test pages · run {episode.seed}
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-6 text-ink-soft">{episode.held_out_note}</p>
           <div className="mt-4 grid grid-cols-3 gap-2 sm:max-w-md">
@@ -115,29 +115,29 @@ function EpisodeHeader({ episode }: { episode: EpisodeReaderBundle }) {
             ))}
           </div>
           <p className="mt-4 text-xs leading-5 text-ink-mute">
-            Artwork and Korean lettering: {episode.attribution}. Korean translation by {episode.translators.join(", ")}. Re-lettered with the frozen
-            gfx-only renderer; outputs read verbatim from <span className="font-mono">{episode.models.base.report}</span> and{" "}
-            <span className="font-mono">{episode.models.trained.report}</span>.
+            Artwork and Korean lettering: {episode.attribution}. Korean translation by {episode.translators.join(", ")}. Re-lettered by the same
+            fixed lettering script used for every render on this site; the English lines come verbatim from the models' saved answers in{" "}
+            <span className="font-mono">{episode.models.base.report}</span> and <span className="font-mono">{episode.models.trained.report}</span>.
           </p>
         </div>
         <div className="rounded-2xl border border-ink/10 bg-paper/50 p-4">
           <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-4 pb-2">
             <p className="label">Episode scorecard</p>
             <p className="label w-16 text-right text-over-ink">Base</p>
-            <p className="label w-16 text-right text-fit-ink">Trained</p>
+            <p className="label w-16 text-right text-fit-ink">ComicLoc-4B</p>
           </div>
-          <ScoreRow label="Units that fit" base={s.base.fit} trained={s.trained.fit} total={s.units} hint="bubbles + SFX inside char budget, no leftover script" />
-          <ScoreRow label="Valid pages" base={s.base.valid_pages} trained={s.trained.valid_pages} total={s.pages} hint="answer passes the harness JSON + adequacy checks" />
-          <ScoreRow label="Answered pages" base={s.base.answered_pages} trained={s.trained.answered_pages} total={s.pages} hint="emitted any final answer at all" />
+          <ScoreRow label="Units that fit" base={s.base.fit} trained={s.trained.fit} total={s.units} hint="bubbles and sound effects that fit the space, no text left untranslated" />
+          <ScoreRow label="Valid pages" base={s.base.valid_pages} trained={s.trained.valid_pages} total={s.pages} hint="the model's answer passes all format and completeness checks" />
+          <ScoreRow label="Answered pages" base={s.base.answered_pages} trained={s.trained.answered_pages} total={s.pages} hint="the model produced an answer at all" />
           <ScoreRow
             label="Locked-term hits"
             base={s.base.glossary_hits}
             trained={s.trained.glossary_hits}
             total={s.glossary_occurrences}
-            hint="glossary term in the Korean → its English form kept"
+            hint="a locked name or term in the Korean kept its required English form"
           />
           <p className="mt-2 text-[11px] leading-4 text-ink-mute">
-            Base: {episode.models.base.label}. Trained: {episode.models.trained.label}.
+            Base: {episode.models.base.label}. ComicLoc-4B: {episode.models.trained.label}.
           </p>
         </div>
       </div>
@@ -173,6 +173,9 @@ function PageStrip({ pages, index, onSelect }: { pages: EpisodePage[]; index: nu
           );
         })}
       </div>
+      <p className="self-end px-1 font-mono text-[10px] leading-4 text-ink-mute sm:self-center sm:px-2">
+        units that fit: B = Base, T = ComicLoc-4B
+      </p>
       <div className="flex items-center gap-1.5 sm:flex-col sm:justify-center">
         <button
           type="button"
@@ -310,7 +313,7 @@ function OutputCell({ out }: { out: EpisodeUnitOutput }) {
         <FitPill status={out.status} />
         {out.status !== "missing" ? (
           <span className="font-mono text-[11px] text-ink-mute">
-            {out.length} ch{out.overflow > 0 ? ` · +${out.overflow}` : ""}
+            {out.length} chars{out.overflow > 0 ? ` · ${out.overflow} over` : ""}
           </span>
         ) : null}
       </div>
@@ -323,8 +326,8 @@ function UnitRow({ unit, glossary }: { unit: EpisodeUnit; glossary: Record<strin
     <div className="grid gap-3 border-t border-ink/10 px-4 py-3 first:border-t-0 md:grid-cols-[72px_minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
       <div className="flex items-center gap-2 md:block">
         <p className="font-mono text-sm font-bold text-ink">{unit.id}</p>
-        <p className="font-mono text-[11px] text-ink-mute">{unit.kind === "sfx" ? "sfx" : unit.role ?? "bubble"}</p>
-        <p className="font-mono text-[11px] text-ink-mute">budget {unit.char_budget}</p>
+        <p className="font-mono text-[11px] text-ink-mute">{unit.kind === "sfx" ? "sound effect" : unit.role ?? "bubble"}</p>
+        <p className="font-mono text-[11px] text-ink-mute">limit {unit.char_budget} chars</p>
       </div>
       <div className="min-w-0">
         <p className="label mb-1 md:hidden">Korean</p>
@@ -346,11 +349,11 @@ function UnitRow({ unit, glossary }: { unit: EpisodeUnit; glossary: Record<strin
         <OutputCell out={unit.base} />
       </div>
       <div className="min-w-0">
-        <p className="label mb-1 text-fit-ink md:hidden">Trained</p>
+        <p className="label mb-1 text-fit-ink md:hidden">ComicLoc-4B</p>
         <OutputCell out={unit.trained} />
       </div>
       <div className="min-w-0">
-        <p className="label mb-1 text-teal md:hidden">Gold</p>
+        <p className="label mb-1 text-teal md:hidden">Official translation</p>
         <p className="font-comic text-[15px] font-bold leading-5 text-teal">{unit.reference_en ?? "—"}</p>
       </div>
     </div>
@@ -386,8 +389,8 @@ function DialogueInspector({ page, open, onToggle }: { page: EpisodePage; open: 
             <p className="label">Unit</p>
             <p className="label">Korean source</p>
             <p className="label text-over-ink">Base output</p>
-            <p className="label text-fit-ink">Trained output</p>
-            <p className="label text-teal">Gold reference</p>
+            <p className="label text-fit-ink">ComicLoc-4B output</p>
+            <p className="label text-teal">Official translation</p>
           </div>
           {page.units.map((u) => (
             <UnitRow key={u.id} unit={u} glossary={glossary} />
@@ -437,9 +440,9 @@ function ContinuityLedger({ episode, pageNum, onJump }: { episode: EpisodeReader
         <p className="label">Cross-Page Continuity Ledger</p>
         <h3 className="font-display text-2xl font-black text-ink">Does every name stay the same from page 1 to page {pageNums.length}?</h3>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-ink-soft">
-          Each row is a frozen glossary term or character name from the episode&apos;s scene files. A cell counts the bubbles on that page whose Korean
-          contains the term, and how many of them each model rendered with the locked English form, the same rule the eval harness scores. Click a cell
-          to open that page; hover for the exact renderings.
+          Each row is a locked name or term from the episode. A cell counts the bubbles on that page whose Korean contains the term, and how many of
+          them each model rendered with the required English form, the same rule the scoring checks. Click a cell to open that page; hover for the
+          exact renderings.
         </p>
       </div>
       <div className="overflow-x-auto">
@@ -483,9 +486,9 @@ function ContinuityLedger({ episode, pageNum, onJump }: { episode: EpisodeReader
         </div>
       </div>
       <p className="border-t border-ink/10 px-4 py-3 text-xs leading-5 text-ink-mute">
-        Named terms only in the scorecard: {episode.stats.base.glossary_hits}/{episode.stats.glossary_occurrences} Base vs{" "}
-        {episode.stats.trained.glossary_hits}/{episode.stats.glossary_occurrences} Trained. The interjection 아 → Ah is a seed term too, but it also
-        matches inside unrelated Korean words, so it is shown faded and left out of that count.
+        Locked-term totals (Base vs ComicLoc-4B): {episode.stats.base.glossary_hits}/{episode.stats.glossary_occurrences} vs{" "}
+        {episode.stats.trained.glossary_hits}/{episode.stats.glossary_occurrences}. The 아 → Ah pair is shown faded and left out of the totals
+        because it can match inside unrelated Korean words.
       </p>
     </div>
   );
@@ -510,7 +513,7 @@ function ProvenanceBanner({ episode, championLabel }: { episode: EpisodeReaderBu
   const current = epRound !== null && champRound !== null && epRound === champRound;
   return (
     <div className={cx("mb-3 flex flex-wrap items-start gap-x-2 gap-y-1 rounded-[4px] border-l-4 bg-white px-3 py-2 text-[13px] leading-5 text-ink-soft", current ? "border-fit" : "border-miss")}>
-      <span className="caption">Saved output · seed {episode.seed}</span>
+      <span className="caption">Saved output · run {episode.seed}</span>
       {current ? (
         <span>
           Right half: <b className="text-ink">{shortModel(trained.label)}</b>, the model shown on every other page of this site. Left half: untrained base.
@@ -598,7 +601,7 @@ export function EpisodeReaderTab({ championLabel }: { championLabel?: string } =
           </h2>
         </div>
         <p className="max-w-md text-[13px] leading-5 text-ink-soft">
-          Every page re-lettered twice by the same fixed renderer. No line is retouched; where a model returned nothing, the balloon is left blank and marked.
+          Every page re-lettered twice by the same fixed lettering script. No line is retouched; where a model returned nothing, the bubble is left blank and marked.
         </p>
       </div>
       {state.status === "loading" ? <div className="panel halftone h-96 animate-pulse" /> : null}

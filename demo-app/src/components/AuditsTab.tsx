@@ -87,18 +87,18 @@ function DriftNote({ audit, study, registerMix }: { audit: WcAudit; study: Round
         {audit.models.map((m) => `${pct(m.per_language[worst].flag_rate, 0)} (${reportArmLabel(m.report, m.label)})`).join(" → ")}
         {steady.length ? `, while ${steady.map((l) => `${LANG_LABEL[l]} moves at most 5 pts (${pct(first.per_language[l].flag_rate, 0)} → ${pct(last.per_language[l].flag_rate, 0)})`).join(" and ")}` : ""}.
         {worst === "zh" && wuxia !== undefined && zhMix
-          ? ` In the Round 3 synthetic corpus, ${pct(wuxia)} of the ${zhMix.bubbles.toLocaleString("en-US")} Chinese bubbles are written in the wuxia register, the largest single share (${Object.entries(zhMix.share)
+          ? ` In the Round 3 synthetic corpus, ${pct(wuxia)} of the ${zhMix.bubbles.toLocaleString("en-US")} Chinese bubbles are written in the martial-arts (wuxia) voice, the largest single share (${Object.entries(zhMix.share)
               .slice(0, 3)
               .map(([k, v]) => `${k} ${pct(v, 0)}`)
-              .join(", ")}). Our reading, not a measured attribution: training on that mix pulls a wuxia voice onto Pepper&Carrot's plain fantasy Chinese, more so the longer GRPO runs, and the multilingual register policy flags it.`
+              .join(", ")}). Our reading, not a measured attribution: training on that mix pulls a martial-arts voice onto Pepper&Carrot's plain fantasy Chinese, more so the longer training runs, and the White Circle grader flags it.`
           : ""}
       </p>
       <p className="mt-2">
         {mix?.synthetic_share !== null && mix?.synthetic_share !== undefined
-          ? `Round 3 trained on ${pct(mix.synthetic_share, 0)} synthetic / ${pct(mix.peppercarrot_share ?? 0, 0)} Pepper&Carrot scenes. `
+          ? `Round 3 trained on ${pct(mix.synthetic_share, 0)} AI-written / ${pct(mix.peppercarrot_share ?? 0, 0)} Pepper&Carrot scenes. `
           : ""}
-        {best ? `The deterministic held-out composite barely moves (${best.label.split(" · ")[0]} ${best.value?.toFixed(4)} vs champion ${study?.champion.held.toFixed(4)}), so this register drift is invisible to the verifiable reward and only the live policy catches it. ` : ""}
-        That is why {reportArmLabel(first.report, first.label)} stayed the champion at the end of that round.
+        {best ? `The automatic score barely moves (${best.label.split(" · ")[0]} ${best.value?.toFixed(4)} vs the Round 2 best ${study?.champion.held.toFixed(4)}), so this voice drift is invisible to the automatic checks and only the White Circle grader catches it. ` : ""}
+        That is why {reportArmLabel(first.report, first.label)} stayed the best at the end of that round.
       </p>
     </div>
   );
@@ -114,17 +114,17 @@ function Round4Note({ audit, r4 }: { audit: WcAudit; r4: Round4 }) {
       <p className="label text-fit-ink">what round 4 changed on the live policy</p>
       <p className="mt-2">
         <strong className="text-ink">
-          {wa.order.slice(1).every((k) => wa.pass_rate[k] > wa.pass_rate[wa.order[0]]) ? "Every Round 4 arm passes more often than" : "Compared with"} the {wa.order[0]} anchor ({pct(wa.pass_rate[wa.order[0]])}).
+          {wa.order.slice(1).every((k) => wa.pass_rate[k] > wa.pass_rate[wa.order[0]]) ? "Every Round 4 version passes more often than" : "Compared with"} the {wa.order[0]} anchor ({pct(wa.pass_rate[wa.order[0]])}).
         </strong>{" "}
         {bestModel
-          ? `${wa.best}${wa.best.includes("ReST-EM") ? ", whose training data was filtered through this same policy," : ""} is the cleanest at ${pct(wa.pass_rate[wa.best])}. `
+          ? `${wa.best}${wa.best.includes("ReST-EM") ? ", whose training data was filtered through this same grader," : ""} posts the highest pass rate at ${pct(wa.pass_rate[wa.best])}. `
           : ""}
-        Round 4 arms in training order: {wa.order.slice(1).map((k) => `${k} ${pct(wa.pass_rate[k])}`).join(", ")}. The DPO steps and the soup chase the
-        deterministic composite too, and give back part of the policy margin.
+        Round 4 versions in training order: {wa.order.slice(1).map((k) => `${k} ${pct(wa.pass_rate[k])}`).join(", ")}. The DPO rounds and the blend optimize
+        for the same automatic score too, and give back part of the quality margin.
       </p>
       <p className="mt-2">
         Japanese improves most: its flag rate falls from {pct(wa.ja_flag.from.value, 0)} ({wa.ja_flag.from.label}) to {pct(wa.ja_flag.to.value, 0)} ({wa.ja_flag.to.label})
-        {champ ? `, while Korean sits at ${pct(champ.per_language.ko.flag_rate, 0)} and Chinese at ${pct(champ.per_language.zh.flag_rate, 0)} for the champion` : ""}.
+        {champ ? `, while Korean sits at ${pct(champ.per_language.ko.flag_rate, 0)} and Chinese at ${pct(champ.per_language.zh.flag_rate, 0)} for the Round 4 best` : ""}.
         {` ${wa.checks} checks / ${wa.events} events at ${wa.events_per_sec.toFixed(3)} ev/s, ${wa.retries} retries, ${pct(wa.coverage, 0)} coverage.`}
       </p>
     </div>
@@ -147,10 +147,10 @@ function WhiteCircleAudit({ audit, study, registerMix, r4, picker }: { audit: Wc
       <div className="border-b border-ink/10 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="label">white circle · live held-out policy audit · {audit.round}</p>
+            <p className="label">white circle · live check of unseen-page answers · {audit.round}</p>
             <h3 className="font-display text-2xl font-black text-ink sm:text-3xl">
               {allBeatAnchor && peak !== last
-                ? `Every later arm beats ${reportArmLabel(first.report, first.label)} (${pct(first.pass_rate_counting_empty_as_fail)}); ${peak.label} peaks at ${pct(peak.pass_rate_counting_empty_as_fail)}.`
+                ? `Every later version beats ${reportArmLabel(first.report, first.label)} (${pct(first.pass_rate_counting_empty_as_fail)}); ${peak.label} peaks at ${pct(peak.pass_rate_counting_empty_as_fail)}.`
                 : climbs
                 ? `Pass rate climbs ${pct(first.pass_rate_counting_empty_as_fail)} → ${pct(last.pass_rate_counting_empty_as_fail)} across the ladder.`
                 : `${reportArmLabel(first.report, first.label)} still leads: pass rate ${audit.models.map((m) => pct(m.pass_rate_counting_empty_as_fail)).join(" vs ")}.`}
@@ -158,13 +158,13 @@ function WhiteCircleAudit({ audit, study, registerMix, r4, picker }: { audit: Wc
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {picker}
-            <TonePill tone="warn">diagnostic, not the official eval</TonePill>
+            <TonePill tone="warn">side check · not the official score</TonePill>
             <TonePill tone="good">coverage {pct(audit.coverage.min_observed, 0)}</TonePill>
           </div>
         </div>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-ink-soft">
-          Saved answers from the frozen held-out eval (seed {audit.sample.eval_seed}) on {audit.sample.n_scenes} stratified scenes ({audit.sample.per_language} each ko / zh / ja)
-          were sent to policy <span className="font-mono">{audit.policy.policy_id_prefix}</span> (view: {audit.policy.view}). The official benchmark stays keyless; this is a side audit.
+          Saved answers from the unseen-page evaluation (run {audit.sample.eval_seed}) on {audit.sample.n_scenes} scenes ({audit.sample.per_language} each Korean, Chinese, Japanese)
+          were sent to grader <span className="font-mono">{audit.policy.policy_id_prefix}</span> (view: {audit.policy.view}). The official benchmark needs no API key; this is a separate check.
         </p>
       </div>
 
@@ -232,7 +232,7 @@ function WhiteCircleAudit({ audit, study, registerMix, r4, picker }: { audit: Wc
               {`Base returned no answer on ${base.empty_answers}/${base.n} scenes, so its ${pct(base.flag_rate)} flag rate covers only ${base.verdicts} answered scenes. Counting empty answers as failures, it passes ${pct(base.pass_rate_counting_empty_as_fail)}.`}{" "}
             </>
           ) : null}
-          Among the trained arms (all {audit.sample.n_scenes}/{audit.sample.n_scenes} answered) the flag rate {flagTrend}{" "}
+          Among the trained versions (all {audit.sample.n_scenes}/{audit.sample.n_scenes} answered) the flag rate {flagTrend}{" "}
           {trained.map((m) => pct(m.flag_rate)).join(" → ")}; Chinese goes{" "}
           {trained.map((m) => pct(m.per_language.zh.flag_rate, 0)).join(" → ")}.
           {prev && notImproved.length
@@ -261,7 +261,7 @@ function AuditLadder({ audits }: { audits: WcAudit[] }) {
   if (audits.length < 2) return null;
   return (
     <div className="card mb-5 p-5">
-      <p className="label">white circle pass rate · every audited arm, every round</p>
+      <p className="label">white circle pass rate · every audited version, every round</p>
       <div className={cx("mt-3 grid gap-5 md:grid-cols-2", audits.length > 2 && "xl:grid-cols-3")}>
         {audits.map((a) => (
           <div key={a.round} className="space-y-2">
@@ -283,7 +283,7 @@ function AuditLadder({ audits }: { audits: WcAudit[] }) {
         ))}
       </div>
       <p className="mt-3 text-xs leading-5 text-ink-mute">
-        Same policy ({audits.map((a) => a.policy.policy_id_prefix).filter((v, i, xs) => xs.indexOf(v) === i).join(", ")}), same stratified scene sample. The R2 champion is re-audited in R3 and R4 as the anchor; empty answers count as failures.
+        Same grader ({audits.map((a) => a.policy.policy_id_prefix).filter((v, i, xs) => xs.indexOf(v) === i).join(", ")}), same scene sample. The Round 2 best is re-checked in R3 and R4 as the anchor; empty answers count as failures.
       </p>
     </div>
   );
@@ -383,7 +383,7 @@ function PairCard({ pair, index }: { pair: JuryPair; index: number }) {
           </div>
         ) : Math.abs(all.a_win_rate - all.b_win_rate) < 0.1 ? (
           <div className="rounded-2xl border border-fit/25 bg-fit/10 p-3 text-sm leading-6 text-ink-soft">
-            <strong className="text-ink">No literary tax.</strong> Adding the White Circle policy term to the reward leaves blind judges at a near coin flip
+            <strong className="text-ink">No fluency trade-off.</strong> Training against the White Circle grader leaves blind judges at a near coin flip
             ({all.b_wins}–{all.ties}–{all.a_wins}); mean overall scores per judge differ by at most{" "}
             {Math.max(...pair.per_judge.map((j) => Math.abs(j.mean_overall.a - j.mean_overall.b))).toFixed(3)} on a 1–5 scale.
             {otherStatuses.length ? ` (${otherStatuses.join("; ")}.)` : ""}
@@ -436,9 +436,9 @@ function JuryPanel({ jury, picker }: { jury: Jury; picker?: ReactNode }) {
             <p className="font-mono text-[11px] text-paper/60">{jury.usage.malformed_replies} malformed · {jury.usage.failed_judgments} failed</p>
           </div>
           <div className="rounded-[4px] bg-white/5 p-3">
-            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">Fleiss&apos; κ</p>
+            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">judge agreement (Fleiss&apos; κ)</p>
             <p className="font-display text-3xl font-black">{jury.pairs.map((p) => p.agreement.all_scenes.fleiss_kappa.toFixed(2)).join(" / ")}</p>
-            <p className="font-mono text-[11px] text-paper/60">pair 1 / pair 2, all scenes</p>
+            <p className="font-mono text-[11px] text-paper/60">pair 1 / pair 2 · 0 = chance, 1 = unanimous</p>
           </div>
           <div className="rounded-[4px] bg-white/5 p-3">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">OpenRouter spend</p>
@@ -455,9 +455,8 @@ function JuryPanel({ jury, picker }: { jury: Jury; picker?: ReactNode }) {
           </div>
         </div>
         <p className="mt-4 max-w-4xl text-sm leading-6 text-paper/70">
-          Prompts contain the source scene and two anonymous candidates; candidate order is flipped per scene and judge by a hash, and verdicts map back after.
-          Each judge scores {jury.protocol.criteria.map((c) => c.replace(/_/g, " ")).join(", ")} (1–5) at temperature {jury.protocol.temperature}, reference-free.
-          Diagnostic side study on saved held-out answers; the official eval stays keyless.
+          Each judge sees the source scene and two anonymous translations in an order randomized per scene, then scores {jury.protocol.criteria.map((c) => c.replace(/_/g, " ")).join(", ")} (1–5)
+          without seeing the official translation. A separate check on saved unseen-page answers; the official score needs no API key.
         </p>
       </div>
 
@@ -489,11 +488,11 @@ function R4AuditFallback({ audit }: { audit: WcAuditCompact }) {
   return (
     <div className="card mb-5 overflow-hidden">
       <div className="border-b border-ink/10 p-5">
-        <p className="label">white circle · live held-out policy audit · R4 (compact replay)</p>
+        <p className="label">white circle · live check of unseen-page answers · R4</p>
         <p className="mt-1 text-sm leading-6 text-ink-soft">
-          The main bundle has no R4 audit entry; this card replays <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">{audit.source}</code>{" "}
-          ({audit.n_scenes} scenes, seed {audit.eval_seed}, policy {audit.policy_id_prefix}) via rounds.json. Pass = answered and unflagged; empty answers
-          count as failures.
+          This replays the saved answers from <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">{audit.source}</code>{" "}
+          ({audit.n_scenes} scenes, run {audit.eval_seed}, grader {audit.policy_id_prefix}). A scene passes if the model answered and no rule flagged it;
+          empty answers count as failures.
         </p>
       </div>
       <div className="space-y-2.5 p-5">
@@ -526,10 +525,10 @@ function LateAuditNote({ data, hasR4Audit }: { data: RoundsData; hasR4Audit: boo
     <div className="card mt-5 border-dashed border-miss/40 bg-miss/5 p-5 text-sm leading-6 text-ink-soft">
       <p className="label text-miss-ink">audit coverage</p>
       <p className="mt-2">
-        <strong className="text-ink">No Round 5 or Round 6 arm has a live White Circle audit</strong> - all {late.length} late arms are unaudited.
-        {hasR4Audit ? " The R4 audit above" : " The R4 audit"}
-        {data.wc_audit_r4 ? ` (${data.wc_audit_r4.source})` : ""} covers R4 arms only
-        {champ?.pass_rate != null ? `; the champion's ${pct(champ.pass_rate)} pass rate there is not an R5/R6 result.` : "."}
+        <strong className="text-ink">No Round 5 or Round 6 version has a White Circle check</strong> - all {late.length} follow-up versions are unchecked.
+        {hasR4Audit ? " The R4 check above" : " The R4 check"}
+        {data.wc_audit_r4 ? ` (${data.wc_audit_r4.source})` : ""} covers R4 versions only
+        {champ?.pass_rate != null ? `; ComicLoc-4B's ${pct(champ.pass_rate)} pass rate there is not an R5/R6 result.` : "."}
       </p>
     </div>
   );
@@ -556,9 +555,9 @@ export function AuditsTab({ meta, rounds }: { meta: BundleMeta; rounds: RoundsDa
   const hasR4Audit = audits.some((a) => a.round === "R4");
   return (
     <section>
-      <SectionHeader eyebrow="Partner audits" title="Two outside checks on the same 60 held-out scenes.">
+      <SectionHeader eyebrow="Partner audits" title="Two outside checks on the same 60 unseen test scenes.">
         <p>
-          Both read the saved answers from the frozen held-out eval and never touch the official metric.
+          Both read the saved answers from the frozen unseen-page evaluation and never touch the official score.
         </p>
         <details className="mt-2 text-xs">
           <summary className="cursor-pointer font-mono text-ink-mute">Sources</summary>

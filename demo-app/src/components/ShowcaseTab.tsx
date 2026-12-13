@@ -16,7 +16,7 @@ const statusColor: Record<FitStatus, string> = {
 const statusText: Record<FitStatus, string> = {
   fit: "fits",
   overflow: "too long",
-  residual: "source script left",
+  residual: "untranslated text",
   missing: "no line",
 };
 
@@ -297,7 +297,7 @@ function Stage({
       {mode === "compare" ? (
         <>
           <span className="caption pointer-events-none absolute bottom-2 left-2 z-10">Base</span>
-          <span className="caption pointer-events-none absolute bottom-2 right-2 z-10">Trained</span>
+          <span className="caption pointer-events-none absolute bottom-2 right-2 z-10">{DISPLAY_NAME}</span>
         </>
       ) : null}
     </div>
@@ -341,7 +341,7 @@ function OutputBlock({ who, tone, out, page }: { who: string; tone: "base" | "tr
         </>
       ) : (
         <p className="rounded-[4px] border-2 border-dashed border-miss/60 bg-miss/5 px-2 py-1.5 text-[13px] leading-5 text-ink-soft">
-          {noAnswer ? "Blank. The model returned no final answer for this page on this seed, so the balloon stays empty." : "Blank. The answer had no line for this balloon."}
+          {noAnswer ? "Blank. The model returned no final answer for this page on this run, so the bubble stays empty." : "Blank. The answer had no line for this bubble."}
         </p>
       )}
     </div>
@@ -375,7 +375,7 @@ function Inspector({ page, source, trainedName }: { page: Page; source: SourceBu
         <OutputBlock who={trainedName} tone="trained" out={trained} page={page} />
         <div className="rounded-[4px] bg-teal/10 px-3 py-2">
           <p className="mb-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-teal">Official English reference</p>
-          <p className="font-comic text-[15px] font-bold leading-5 text-ink">{source.reference_en ?? "No reference for this balloon."}</p>
+          <p className="font-comic text-[15px] font-bold leading-5 text-ink">{source.reference_en ?? "No reference for this bubble."}</p>
         </div>
       </div>
     </aside>
@@ -427,7 +427,7 @@ function BubbleStrip({ page, selectedId, onSelect }: { page: Page; selectedId: s
             type="button"
             onClick={() => onSelect(b.id)}
             aria-pressed={active}
-            title={`base: ${statusText[base]} · trained: ${statusText[trained]}`}
+            title={`base: ${statusText[base]} · ${DISPLAY_NAME}: ${statusText[trained]}`}
             className={cx(
               "press flex shrink-0 items-center gap-1.5 rounded-[4px] px-2 py-1 font-mono text-xs font-semibold",
               active ? "bg-ink text-paper" : "text-ink-soft hover:bg-paper-deep",
@@ -447,8 +447,8 @@ function BubbleStrip({ page, selectedId, onSelect }: { page: Page; selectedId: s
 
 /* ---------------------------------------------------------------------------------------------- tab */
 
-function ProvenanceLine({ page, mode, trainedName, trainedKey }: { page: Page; mode: Mode; trainedName: string; trainedKey: string }) {
-  const seed = page.seed ? `seed ${page.seed}` : "saved seed";
+function ProvenanceLine({ page, mode, trainedName }: { page: Page; mode: Mode; trainedName: string }) {
+  const seed = page.seed ? `run ${page.seed}` : "saved run";
   const s = page.variants;
   const n = page.source_bubbles.length;
   if (mode === "original") {
@@ -470,7 +470,7 @@ function ProvenanceLine({ page, mode, trainedName, trainedKey }: { page: Page; m
             {label} fits <b className="text-ink">{s[v].summary.fit}/{n}</b>
           </span>
         ))}
-        . Re-lettered from the evaluation&apos;s saved JSON ({mode === "base" ? "base" : trainedKey}) by the fixed renderer.
+        . Typeset from the evaluation&apos;s saved answers by a fixed lettering script.
       </span>
     </>
   );
@@ -533,9 +533,9 @@ export function ShowcaseTab({ pages, meta }: { pages: Page[]; meta: BundleMeta }
               <BubbleStrip page={page} selectedId={source.id} onSelect={select} />
             </div>
             <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-5 text-ink-soft">
-              <ProvenanceLine page={page} mode={mode} trainedName={shortName} trainedKey={meta.showcase.trained_key} />
+              <ProvenanceLine page={page} mode={mode} trainedName={shortName} />
             </p>
-            <p className="mt-1 hidden font-mono text-[11px] text-ink-mute sm:block">Double-click to zoom · drag to pan · click a balloon to inspect it</p>
+            <p className="mt-1 hidden font-mono text-[11px] text-ink-mute sm:block">Double-click to zoom · drag to pan · click a bubble to inspect it</p>
           </div>
         </div>
 
@@ -545,16 +545,16 @@ export function ShowcaseTab({ pages, meta }: { pages: Page[]; meta: BundleMeta }
           {blankBase ? (
             <p className="rounded-[4px] border-l-4 border-miss bg-white px-3 py-2 text-[12.5px] leading-5 text-ink-soft">
               <b className="text-ink">Selected examples.</b> These {pages.length} pages were picked for the demo. On {blankBase === pages.length ? "all of them" : `${blankBase} of them`} the base
-              model returned no final answer on the saved seed, so its balloons are blank. That is a real recorded failure, but it is worse than base does on
-              average. See{" "}
-              <a href="#results" className="font-semibold text-ink underline decoration-2 underline-offset-2">Results</a> for scores across {held ? `all ${held.n_scenes}` : "all"} held-out scenes{held?.seeds ? ` and ${held.seeds.length} seeds` : ""}.
+              model returned no final answer on this saved run, so its bubbles are blank. That is a real recorded failure, though worse than the
+              untrained model&apos;s average. See{" "}
+              <a href="#results" className="font-semibold text-ink underline decoration-2 underline-offset-2">Results</a> for scores across {held ? `all ${held.n_scenes}` : "all"} unseen scenes{held?.seeds ? ` (${held.seeds.length} runs each)` : ""}.
             </p>
           ) : null}
           <div className="flex flex-wrap gap-x-3 gap-y-1 px-1 text-[11px] text-ink-mute">
             <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-fit" />fits the limit</span>
             <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-over" />too long</span>
             <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-miss" />no line</span>
-            <span>Strip dots: base, then trained.</span>
+            <span>Dots under each bubble: left = Base, right = {DISPLAY_NAME}.</span>
           </div>
         </div>
       </div>
