@@ -415,10 +415,16 @@ function BubbleStrip({ page, selectedId, onSelect }: { page: Page; selectedId: s
   }, [page.scene_id]);
 
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    ref.current
-      ?.querySelector(`[data-bubble="${selectedId}"]`)
-      ?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
+    const el = ref.current;
+    const chip = el?.querySelector<HTMLElement>(`[data-bubble="${selectedId}"]`);
+    if (!el || !chip) return;
+    const c = chip.getBoundingClientRect();
+    const s = el.getBoundingClientRect();
+    const dx = c.left < s.left ? c.left - s.left - 8 : c.right > s.right ? c.right - s.right + 8 : 0;
+    if (dx) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollBy({ left: dx, behavior: reduce ? "auto" : "smooth" });
+    }
   }, [selectedId, page.scene_id]);
 
   const nudge = (dir: 1 | -1) => {

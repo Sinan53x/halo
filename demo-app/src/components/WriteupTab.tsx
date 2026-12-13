@@ -14,6 +14,7 @@ const links = [
   { label: "Reproduction · docs/REPRODUCE.md", href: "https://github.com/Sinan53x/halo/blob/work/docs/REPRODUCE.md" },
   { label: `Model · ${MODEL_ID}`, href: `https://huggingface.co/${MODEL_ID}` },
   { label: "Eval data · Sinanxv/comicloc-scenes", href: "https://huggingface.co/datasets/Sinanxv/comicloc-scenes" },
+  { label: "Replay data · Sinanxv/comicloc-r4-replay", href: "https://huggingface.co/datasets/Sinanxv/comicloc-r4-replay" },
   { label: "Space · Sinanxv/comicloc-agent", href: "https://huggingface.co/spaces/Sinanxv/comicloc-agent" },
 ];
 
@@ -38,7 +39,7 @@ const rounds = [
   {
     round: "R4 · judged",
     where: "Modal, one H200, halo:hopper-1.3.0",
-    body: "Trained on GPT-4.1's best answers, self-trained on 11,408 practice runs filtered by the live White Circle grader, two rounds of preference tuning (DPO), then an equal weight blend of both rounds. SFT and merges used Halo, DPO used TRL's trainer inside the Halo image. The evaluation ran with no API key.",
+    body: "Two branches from Round 2: DPO on White Circle preference pairs (iteration 1), and ReST-EM on 11,408 filtered rollouts followed by DPO (iteration 2). The judged model is an equal weight blend of the two. A GPT-4.1-distilled SFT model supplied some of the rollouts. Merges used Halo, DPO used TRL's trainer inside the Halo image. The evaluation ran with no API key.",
   },
   {
     round: "R5–R6",
@@ -210,7 +211,7 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
                 head={["check", "base", DISPLAY_NAME, "R6 blend"]}
                 rows={[
                   ["Overall score, unseen pages, 3 runs", "0.2047", r4Held, "0.6375"],
-                  ["25 newer Korean, Chinese & Japanese scenes", "0.6455", f4(champ?.fresh?.mean ?? 0.8405), "0.8456"],
+                  ["25 newer Korean & Chinese scenes", "0.6455", f4(champ?.fresh?.mean ?? 0.8405), "0.8456"],
                   ["Complete outputs within every limit", "67/405", "166/405", "193/405"],
                   ["General capability, 24 items", "0.9861", formatNumber(champ?.gencap?.mean ?? 1, 4), "1.0000"],
                 ]}

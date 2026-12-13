@@ -83,7 +83,7 @@ replay built around the real final answer. The app labels it as a reconstruction
 |---|---|---|
 | R1–R2 | LoRA SFT, then Halo's environmental GRPO on a custom `comicloc` environment. The reward combines deterministic checks (JSON, coverage, fit, glossary, leftover source script, SFX, injected-instruction isolation) with one White Circle policy term over the whole trajectory. | Halo on Hugging Face Jobs (RTX 6000 PRO) |
 | R3 | Scaling study: 120 more synthetic episodes and 9 arms. No arm beat R2 on the composite. | Halo on Hugging Face Jobs |
-| R4 | SFT on GPT-4.1 best-of-N answers, ReST-EM on 11,408 on-policy rollouts filtered by the live White Circle policy, two DPO iterations, then an equal blend of DPO iteration 1 and iteration 2. SFT and merges used Halo. DPO used TRL's `DPOTrainer` inside the Halo image. | Modal, one H200, `halo:hopper-1.3.0`; eval on `halo:vllm-0.32.0-1.3.0` |
+| R4 | Two branches from Round 2: DPO on White Circle preference pairs (iteration 1), and ReST-EM on 11,408 filtered rollouts followed by DPO (iteration 2), then an equal blend of the two. A GPT-4.1-distilled SFT model supplied some rollouts. Merges used Halo. DPO used TRL's `DPOTrainer` inside the Halo image. | Modal, one H200, `halo:hopper-1.3.0`; eval on `halo:vllm-0.32.0-1.3.0` |
 | R5–R6 | Follow-up DPO on Modal: R5 with 1,173 pairs including Claude Sonnet 5.5 teacher answers aimed at SFX; R6 with 558 bubble-fit pairs. The R6 blend averages R5-A checkpoint 280 and R6-B checkpoint 136. | Modal |
 
 **Why R4 and not R6.** The R6 blend scores 0.6375 held-out and 0.8456 on the 25 newer scenes, with 193/405 complete
@@ -141,6 +141,7 @@ The full recipe, including data revisions, seeds, images, training commands and 
 - Code: [github.com/Sinan53x/halo](https://github.com/Sinan53x/halo), branch `work`
 - Model: [Sinanxv/comicloc-qwen3-4b-r4-champion](https://huggingface.co/Sinanxv/comicloc-qwen3-4b-r4-champion)
 - Evaluation data: [Sinanxv/comicloc-scenes](https://huggingface.co/datasets/Sinanxv/comicloc-scenes)
+- Replay data: [Sinanxv/comicloc-r4-replay](https://huggingface.co/datasets/Sinanxv/comicloc-r4-replay)
 - This Space: [Sinanxv/comicloc-agent](https://huggingface.co/spaces/Sinanxv/comicloc-agent)
 
 ## Platforms used

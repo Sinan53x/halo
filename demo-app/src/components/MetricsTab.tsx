@@ -663,7 +663,7 @@ function CeilingTable({ ceiling }: { ceiling: FrontierCeiling }) {
           <p className="mt-1 text-sm leading-6 text-ink-soft">
             {split === "heldout60"
               ? `${splitInfo.n_scenes} unseen Pepper&Carrot scenes (${Object.entries(ceiling.splits.heldout60.languages).map(([l, n]) => `${n} ${l}`).join(" / ")}), the same sample as the White Circle audit.`
-              : `${splitInfo.n_scenes} newer Korean, Chinese & Japanese scenes collected after training finished.`}{" "}
+              : `${splitInfo.n_scenes} newer Korean & Chinese synthetic scenes generated after training finished.`}{" "}
             Same pipeline, tools and generation settings (temperature {ceiling.protocol.temperature}, top-p {ceiling.protocol.top_p}, {ceiling.protocol.max_turns} turns max).
             {champion ? ` ${short(champion.label.replace("ComicLoc 4B · ", ""))} reaches ${Object.entries(ratios).map(([name, r]) => `${formatPercent(r)} of ${name.replace(" (OpenRouter)", "")}`).join(", ")} here.` : ""}
           </p>

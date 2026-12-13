@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import type { EpisodeLedgerTerm, EpisodePage, EpisodeReaderBundle, EpisodeUnit, EpisodeUnitOutput, VariantKey } from "../types";
 import { asset } from "../useBundle";
 import { cx, FitPill, TonePill } from "./ui";
@@ -226,19 +227,23 @@ function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: ()
     window.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const root = document.getElementById("root");
+    root?.setAttribute("inert", "");
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
+      root?.removeAttribute("inert");
       previous?.focus();
     };
   }, [onClose]);
-  return (
+  return createPortal(
     <div role="dialog" aria-modal="true" aria-label={alt} className="fixed inset-0 z-[60] overflow-auto bg-ink/95" onClick={onClose}>
       <button ref={closeRef} type="button" onClick={onClose} className="press fixed right-3 top-3 z-10 rounded-[4px] border-2 border-paper bg-ink px-3 py-1.5 text-sm font-bold text-paper">
         Close · Esc
       </button>
       <img src={src} alt={alt} className="mx-auto block w-full max-w-none sm:w-[1360px]" onClick={(e) => e.stopPropagation()} />
-    </div>
+    </div>,
+    document.body,
   );
 }
 

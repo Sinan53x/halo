@@ -224,7 +224,7 @@ function WhiteCircleAudit({ audit, study, registerMix, r4, picker }: { audit: Wc
         </div>
       </div>
 
-      <div className="grid gap-0 border-t border-ink/10 bg-paper-deep/60 text-sm leading-6 text-ink-soft md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-0 border-t border-ink/10 bg-paper-deep/60 text-sm leading-6 text-ink-soft md:grid-cols-2 [&>*]:min-w-0">
         <p className="p-4">
           {base ? (
             <>
@@ -241,7 +241,7 @@ function WhiteCircleAudit({ audit, study, registerMix, r4, picker }: { audit: Wc
                 .join(", ")}.`
             : null}
         </p>
-        <p className="border-t border-ink/10 p-4 font-mono text-xs leading-5 md:border-l md:border-t-0">
+        <p className="border-t border-ink/10 p-4 font-mono text-xs leading-5 [overflow-wrap:anywhere] md:border-l md:border-t-0">
           {audit.rate_limit.events_sent} events · {audit.rate_limit.requests} requests · {audit.rate_limit.observed_events_per_sec.toFixed(2)} ev/s observed (cap{" "}
           {audit.rate_limit.configured_events_per_sec}) · max {audit.rate_limit.max_events_in_any_1s_window} in any 1 s · {audit.rate_limit.retries} retries ·{" "}
           {audit.rate_limit.wall_seconds.toFixed(0)} s wall

@@ -3332,7 +3332,7 @@
         },
         {
           "key": "fresh_unseen",
-          "label": "Fresh Unseen KR/CN/JA",
+          "label": "Fresh Unseen KR/CN",
           "n_scenes": 25,
           "eval_file": "hf://datasets/Sinanxv/comicloc-scenes/fresh_eval.jsonl",
           "eval_sha256": "53b4ab08cf529345aeadd813d06b706f074ded7a825052e202eae9f25cbf986f",
@@ -15024,7 +15024,7 @@
         },
         {
           "key": "fresh_unseen",
-          "label": "Fresh Unseen KR/CN/JA",
+          "label": "Fresh Unseen KR/CN",
           "n_scenes": 25,
           "eval_file": "hf://datasets/Sinanxv/comicloc-scenes/fresh_eval.jsonl",
           "eval_sha256": "53b4ab08cf529345aeadd813d06b706f074ded7a825052e202eae9f25cbf986f",

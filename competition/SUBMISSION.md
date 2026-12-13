@@ -13,7 +13,7 @@ Halo SFT and environmental GRPO produced the R2 checkpoint. R4 starts two branch
 
 We scored 135 language variants from 51 held-out Pepper&Carrot pages with seeds 42, 43 and 44. R4 ran on one Modal H200.
 
-| Model | Held-out composite | Earlier synthetic set | General capability |
+| Model | Held-out composite | Fresh synthetic set (25 scenes) | General capability |
 |---|---:|---:|---:|
 | Base | 0.2047 | 0.6455 | 0.9861 |
 | R4 selected | 0.6360 ± 0.0073 | 0.8405 | 1.0000 |

@@ -96,7 +96,7 @@ export function FrontierCard({ meta, compact = false }: { meta: BundleMeta; comp
   const champion = meta.metrics.eval_sets.find((s) => s.key === splitKey)?.runs.find((r) => r.key === split.champion_key);
   const seedIx = champion?.seeds?.indexOf(ref.seeds?.[0] ?? -1) ?? -1;
   const championSeed = seedIx >= 0 ? champion?.metrics?.comicloc_score?.values?.[seedIx] : undefined;
-  const splitName = splitKey === "held_out" ? `${split.reference.n_scenes}-scene unseen Pepper&Carrot test set` : `${split.reference.n_scenes} newer Korean, Chinese & Japanese scenes`;
+  const splitName = splitKey === "held_out" ? `${split.reference.n_scenes}-scene unseen Pepper&Carrot test set` : `${split.reference.n_scenes} newer Korean & Chinese scenes`;
   const otherKey = available.find((k) => k !== splitKey);
   const otherSplit = otherKey ? (ref.splits[otherKey] as FrontierSplit) : undefined;
   const otherComp = otherSplit?.head_to_head.find((r) => r.metric === "comicloc_score");
@@ -165,7 +165,7 @@ export function FrontierCard({ meta, compact = false }: { meta: BundleMeta; comp
           </div>
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
-          <TonePill tone="warn">cloud-model reference · not the official no-key benchmark</TonePill>
+          <TonePill tone="warn">cloud-model reference · not the official score</TonePill>
           <span className="chip border border-white/15 bg-white/5 text-paper/80">
             sha {split.reference.eval_sha256?.slice(0, 8)} · same scenes as the 3-run table
           </span>
