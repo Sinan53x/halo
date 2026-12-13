@@ -4,12 +4,13 @@ The judged checkpoint is the 50/50 R4 blend. The selection set was reused across
 
 ## Keyless inference on one H200
 
-The second run used the staged R4 model and staged scenes on Modal. The scorer received no API credentials. Anonymous loading of the public model and data is verified as the last publish step; while the repositories are private the staging copies need a token. The comparison used the same harness and seeds 42, 43 and 44 for both models.
+We repeated the original evaluation twice on Modal, first with staged files and then from a clean checkout of `b4734e65` with an empty Hugging Face cache. The second repeat downloaded both models and the frozen scenes from the public Hub. Neither run gave the scorer API credentials. Both used seeds 42, 43 and 44 for each model.
 
 | Test | Base | R4 | Elapsed for both |
 |---|---:|---:|---:|
 | Original 135 scenes | 0.2047 | 0.6360 ± 0.0073 | Original report |
-| Same 135 scenes again | 0.2034 ± 0.0022 | 0.6391 ± 0.0093 | 370 s |
+| Same 135 scenes, staged files | 0.2034 ± 0.0022 | 0.6391 ± 0.0093 | 370 s |
+| Same 135 scenes, public downloads | 0.2024 ± 0.0041 | 0.6383 ± 0.0054 | 419 s |
 | 100 additional synthetic scenes | 0.7380 ± 0.0027 | 0.8458 ± 0.0041 | 198 s |
 
 Spreads are standard deviations across three decoding seeds. Rerunning the same prompts tests repeatability. It adds no independent scenes.

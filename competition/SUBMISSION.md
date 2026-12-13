@@ -21,7 +21,7 @@ We scored 135 language variants from 51 held-out Pepper&Carrot pages with seeds 
 
 R6 produced more complete answers within all character limits, 193/405 against R4’s 166/405. Its composite advantage was small. The paired page bootstrap gave a 95% interval of −0.00674 to +0.00960. A blind comparison yielded 22 R4 wins, 21 R6 wins and 17 ties. We kept R4. The reports include regressions and all later trials.
 
-On a second H200 run with staged weights, base scored 0.2034 and R4 scored 0.6391 on the same 135 scenes. We then checked 100 new synthetic scenes frozen before scoring. Base scored 0.7380 and R4 scored 0.8458. R4 passed all 75 instruction-injection trials across the three seeds, compared with 51 for base. The 100 scenes share a generator with earlier tests and repeat some lines. They give a narrower check than a new comic series would. See [the rerun and local benchmark](../docs/EXPERIMENTS.md).
+We repeated the 135 scenes on H200 with staged weights (base 0.2034, R4 0.6391) and with public downloads and no credentials (base 0.2024, R4 0.6383). On 100 new synthetic scenes frozen before scoring, base scored 0.7380 and R4 scored 0.8458. R4 passed all 75 instruction-injection trials across the three seeds, compared with 51 for base. The 100 scenes share a generator with earlier tests and repeat some lines. They give a narrower check than a new comic series would. See [the reruns and local benchmark](../docs/EXPERIMENTS.md).
 
 ## Reproduce
 
