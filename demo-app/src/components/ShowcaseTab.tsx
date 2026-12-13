@@ -244,7 +244,9 @@ function Stage({
         }}
       >
         <Layers page={page} mode={mode} split={split} />
-        {ids.map((id) => {
+        {mode === "original"
+          ? null
+          : ids.map((id) => {
           const box = boxFor(page, mode, id);
           if (!box) return null;
           const [x, y, bw, bh] = box;
@@ -381,8 +383,40 @@ function Inspector({ page, source, trainedName }: { page: Page; source: SourceBu
 }
 
 function BubbleStrip({ page, selectedId, onSelect }: { page: Page; selectedId: string; onSelect: (id: string) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [moreRight, setMoreRight] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => setMoreRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const next = clamp(el.scrollLeft + e.deltaY, 0, el.scrollWidth - el.clientWidth);
+      if (next !== el.scrollLeft) {
+        e.preventDefault();
+        el.scrollLeft = next;
+      }
+    };
+    update();
+    el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("scroll", update);
+      ro.disconnect();
+    };
+  }, [page.scene_id]);
+
   return (
-    <div className="no-scrollbar flex gap-1 overflow-x-auto border-t-2 border-ink bg-white p-1.5" role="group" aria-label="Balloons on this page">
+    <div
+      ref={ref}
+      className={cx("no-scrollbar flex gap-1 overflow-x-auto border-t-2 border-ink bg-white p-1.5", moreRight && "[mask-image:linear-gradient(to_right,#000_92%,transparent)]")}
+      role="group"
+      aria-label="Balloons on this page"
+    >
       {page.source_bubbles.map((b) => {
         const base = outputFor(page, "base", b.id)?.status ?? "missing";
         const trained = outputFor(page, "trained", b.id)?.status ?? "missing";
