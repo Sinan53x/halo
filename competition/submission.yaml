@@ -1,10 +1,4 @@
-# Halo Competition submission: competition/submission.yaml. You fill it in your private copy and hand it in
-# with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
-# of your submission.
-#
-# ComicLoc-Agent submission. Keys and value types match Halo's template at base_commit exactly (checked by
-# scripts/verify_submission.py). Lovable was not used, so it is not claimed. finetune.post is pending the X
-# post URL, filled in the hand-in commit together with final_review: true.
+# ComicLoc-Agent, White Circle Halo Competition. See competition/SUBMISSION.md.
 
 schema: 1
 
@@ -150,7 +144,7 @@ finetune:
   generated_with: ["OpenAI: gpt-4.1-mini", "OpenAI: gpt-4.1", "OpenRouter: qwen/qwen3-235b-a22b-2507", "OpenRouter: google/gemini-2.5-flash-lite", "OpenRouter: google/gemini-3.8-flash", "OpenRouter: deepseek/deepseek-chat-v3"]
   eval_command: "bash scripts/run_full_eval.sh --eval-file hf://datasets/Sinanxv/comicloc-scenes/eval.jsonl --trained Sinanxv/comicloc-qwen3-4b-r4-champion"
   eval_data: "https://huggingface.co/datasets/Sinanxv/comicloc-scenes (eval.jsonl, whole held-out episodes)"
-  post: "TODO: X post URL (pending publication; required before final_review: true)"
+  post: "https://x.com/sinanturna_/status/2132257261573570840"
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
@@ -163,7 +157,7 @@ partner:
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
 # ------------------------------------------------------------------------------------------------------------
-final_review: false
+final_review: true
 trajectories: []
 builds_on: ["White Circle Halo, https://github.com/whitecircle/halo", "Qwen/Qwen3-4B-Instruct-2507, Apache-2.0", "Hugging Face TRL DPOTrainer and PEFT", "Pepper&Carrot by David Revoy and contributors, CC BY 4.0, https://www.peppercarrot.com"]
 writeup: "https://huggingface.co/spaces/Sinanxv/comicloc-agent"
@@ -174,6 +168,7 @@ agents:
   - {name: "Antigravity (T3 Code)", model: "gemini-4-neon"}
   - {name: "Devin", model: "swe-2-1-medium"}
   - {name: "Devin", model: "gpt-6-2-sol-medium"}
+  - {name: "Devin", model: "gpt-6.3-astra"}
   - {name: "Codex", model: "gpt-6.3-astra"}
 notes: "White Circle and the generation services (OpenAI and OpenRouter) are used only to build data, filters and preference labels at training time; retraining reads the frozen published datasets, and the eval needs no key. Round 4 lineage, all on one Modal H200: (1) comicloc-sft-v4, 1,103 train rows of GPT-4.1 Best-of-N distilled trajectories (USD 18.49 OpenAI) -> r4_sft_ep1, held-out 0.5418, a regression below every R2 arm, but the best R4 fresh score (0.8512); (2) on-policy ReST-EM from pooled R2/R4 rollouts, deterministic gate only (comicloc-rest-em-v4-det, 1,025 rows) -> 0.6152, the ablation; (3) the same gate plus the live White Circle v2 filter (comicloc-rest-em-v4-wc, 1,022 rows; 425 candidates, 1,275 events, 0 retries, 65 rejected) -> 0.6246, +0.0094 over the deterministic ablation with 12x tighter seed std (0.0007 vs 0.0079); (4) on-policy WC-DPO iter-1 from the R2 champion (comicloc-dpo-v4-wc, 456 multi-turn pairs, configs/dpo_qwen3_4b_wc_r4.yaml, TRL DPOTrainer inside the Halo image) -> 0.6308; (5) SFX+WC DPO iter-2 from the WC-ReST-EM checkpoint (comicloc-dpo-v4-iter2-wc, 746 pairs incl. 229 SFX-gap pairs), checkpoint 83 of 166 -> 0.6340; (6) a 50/50 bf16 weight soup of (4) and (5) -> 0.6360 +/- 0.0073, the judged run. The soup has the lowest seed std of the two DPO parents (0.0073 vs 0.0102 and 0.0181) and keeps general capability at 1.0000 where iter-2 alone dropped to 0.9861. Round 5 follow-up (measured, not judged): anthropic/claude-sonnet-5.5 teacher rollouts via OpenRouter (160 scenes, USD 3.44) plus SFX-gap and lexicon drills became comicloc-dpo-v5-sonnet-sfx-wc (1,173 pairs, 630 scenes); LoRA and full RPO arms from the R4 soup and the WC-ReST-EM checkpoint plus three soups peaked at 0.6335 held-out, below R4. Round 6 follow-up (measured, not judged): bubble-fit 'tightfit' DPO pairs comicloc-dpo-v6-tightfit-wc (558 pairs, 366 scenes) trained from R4 and R5-A, then blended; the best blend r6_soup_r5a_50_r6b_50 (equal parts R5-A checkpoint 280 and R6-B checkpoint 136 per Modal merge records) scored 0.6375 +/- 0.0063 held-out and 0.8456 fresh, and passed the strict all-lines-fit check on 193/405 answers vs R4's 166/405, but a paired bootstrap over the 51 held-out pages (10,000 resamples, NumPy seed 1213) put R6 minus R4 at +0.00153 with an approximate 95% interval of -0.00674 to +0.00960, so the gain is within noise and R4 stays the judged checkpoint. A Qwen/Qwen3-8B scaling probe trained on comicloc-rest-em-v4-wc scored 0.000 valid JSON and 0.4583 general capability because Qwen3-8B emits <think> blocks by default and the frozen harness requires bare JSON; it is a negative result, not a submitted arm. The GPT-4.1 reference, the live White Circle audits, the OpenRouter jury and the matched frontier ceiling are keyed diagnostic side studies over saved or matched eval answers; none of them changes the keyless headline metric. Coding-agent sessions are omitted. Restore the evaluation reports with python3 scripts/restore_reports.py. R4 and R6 blind comparison at seed 42 on 60 scenes yielded 22 R4 wins, 21 R6 wins and 17 ties."
 limitations: "Korean, Chinese, and Japanese to English only; evaluated on Pepper&Carrot-style fantasy pages and synthetic KR/CN manhwa episodes, not on scanned commercial comics. Text extraction and re-lettering are frozen pipeline steps, not learned. The diagnostic comparison uses our 3-seed mean (0.6360 +/- 0.0073) with one GPT-4.1 seed (0.6328), a gap inside one seed-std; on seed 42 alone it is 0.6347 vs 0.6328. On the matched 60-scene seed-42 frontier ceiling the soup scores 0.6231 against GPT-4.1 0.6375 and Claude Sonnet 5.5 0.6719, and on the 25-scene fresh split 0.8453 against 0.9014, 0.9175 and Gemini 4 Hydrogen 0.9137. GPT-4.1 still leads held-out SFX (27.3% vs 22.0%), glossary (64.2% vs 61.7%), bubble fit (67.3% vs 64.6%) and chrF++ (35.96 vs 33.66). SFX coverage remains the weakest sub-metric (0.22 held-out, 0.41 fresh). On the fresh split the soup (0.8405) trails the R4 distilled SFT (0.8512), the det ReST-EM ablation (0.8486) and the R2 champion (0.8411), so the R4 preference stages bought held-out gains, not fresh ones. R5/R6 did not change that: the best R6 blend (0.6375) is within noise of R4 (paired bootstrap CI includes 0) and was not promoted, and its fit gains (193/405 vs 166/405 strict complete answers) are not the judged metric. In the live White Circle audit the soup passes 78.3% of answers, above R2 WC-GRPO (75.0%) but below its own WC-ReST-EM (88.3%), WC-DPO-I2 (83.3%) and WC-DPO-I1 (80.0%) ancestors; souping traded some policy pass rate for held-out score. The Qwen3-8B probe failed on <think> output under the frozen harness, so scaling past 4B is untested. The jury's 86.7% win over base (R2) is driven by base's 47/60 empty answers. The Tavily/Firecrawl lexicon is built but not used in training. White Circle filtering and preference labels need a White Circle account at training time; the eval does not."

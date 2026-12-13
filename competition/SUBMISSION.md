@@ -1,7 +1,7 @@
 # ComicLoc-Agent
 
 **ft-hf · Qwen/Qwen3-4B-Instruct-2507 · @Sinan53x**
-Submission branch [Sinan53x/halo, work](https://github.com/Sinan53x/halo/tree/work) · [Demo and writeup](https://huggingface.co/spaces/Sinanxv/comicloc-agent)
+Submission branch [Sinan53x/halo, work](https://github.com/Sinan53x/halo/tree/work) · [Demo and writeup](https://huggingface.co/spaces/Sinanxv/comicloc-agent) · [X post](https://x.com/sinanturna_/status/2132257261573570840)
 
 ## What changed
 
