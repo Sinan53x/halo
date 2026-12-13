@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { BundleMeta } from "../types";
-import { formatNumber, formatPercent, SectionHeader, TonePill } from "./ui";
+import { DISPLAY_NAME } from "../links";
+import { cx, formatNumber, formatPercent, SectionHeader, TonePill } from "./ui";
 
 // Numbers not carried by the bundle come from the frozen evaluation record for the R4 decision
 // (docs/HALO_FINISH_PLAN.md, data/wc_audit_report_r4.json, data/built-r5|r6 manifests, frontier ceiling summary).
@@ -56,13 +57,17 @@ const platforms = [
   { name: "Firecrawl, Tavily", use: "SFX and register lexicon shown in this app, not used in training", qty: "47 pages scraped; 15 queries" },
 ];
 
-const frontier = [
-  { label: "Claude Sonnet 5.5", held: 0.6719, fresh: 0.9175 },
-  { label: "GPT-4.1", held: 0.6375, fresh: 0.9014 },
-  { label: "ComicLoc R4 (4B)", held: 0.6231, fresh: 0.8453, ours: true },
-  { label: "Gemini 4 Hydrogen", held: 0.5607, fresh: 0.9137 },
-  { label: "Base Qwen3-4B", held: 0.2032, fresh: 0.6143 },
-];
+function frontierRows(ceiling: BundleMeta["metrics"]["frontier_ceiling"]) {
+  return (ceiling?.models ?? [])
+    .slice()
+    .sort((x, y) => (y.heldout60.comicloc_score ?? 0) - (x.heldout60.comicloc_score ?? 0))
+    .map((mo) => ({
+      label: mo.champion ? DISPLAY_NAME : mo.label.replace(/ \(OpenRouter\)$/, ""),
+      held: mo.heldout60.comicloc_score ?? 0,
+      fresh: mo.fresh25.comicloc_score ?? 0,
+      ours: mo.champion,
+    }));
+}
 
 function H({ children }: { children: ReactNode }) {
   return <h4 className="font-display text-2xl font-black text-ink">{children}</h4>;
@@ -72,17 +77,18 @@ function P({ children }: { children: ReactNode }) {
   return <p className="mt-3 leading-7 text-ink-soft">{children}</p>;
 }
 
-function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
+function Table({ head, rows, align }: { head: string[]; rows: ReactNode[][]; align?: Array<"left" | "right"> }) {
+  const isRight = (i: number) => (align ? align[i] === "right" : i > 0);
   return (
     <div className="mt-4 overflow-x-auto rounded-xl border border-ink/10">
       <table className="w-full min-w-[32rem] text-left text-sm">
         <thead className="bg-paper-deep font-mono text-[11px] uppercase tracking-wide text-ink-soft">
-          <tr>{head.map((h, i) => <th key={h} className={i === 0 ? "px-3 py-2" : "px-3 py-2 text-right"}>{h}</th>)}</tr>
+          <tr>{head.map((h, i) => <th key={h} className={cx("px-3 py-2", isRight(i) && "text-right")}>{h}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((row, r) => (
             <tr key={r} className="border-t border-ink/10">
-              {row.map((cell, i) => <td key={i} className={i === 0 ? "px-3 py-2 text-ink" : "px-3 py-2 text-right font-mono text-ink"}>{cell}</td>)}
+              {row.map((cell, i) => <td key={i} className={cx("px-3 py-2 text-ink", isRight(i) && "text-right font-mono tabular-nums")}>{cell}</td>)}
             </tr>
           ))}
         </tbody>
@@ -107,19 +113,19 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
         <p>
           ComicLoc-Agent translates the Korean, Chinese and Japanese text on a comic page into English that fits each bubble. It checks its own
           lines with four tools and returns strict JSON, one line per bubble ID, which a fixed renderer letters back onto the art. Team lead:{" "}
-          <a className="font-semibold text-accent underline" href="https://github.com/Sinan53x">@Sinan53x</a>.
+          <a className="font-semibold text-accent-ink underline" href="https://github.com/Sinan53x">@Sinan53x</a>.
         </p>
       </SectionHeader>
 
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         {[
           { k: "held-out composite", v: `${f4(m(base, "comicloc_score"))} → ${f4(champ?.held.mean ?? m(r4, "comicloc_score"))}`, n: "135 scenes, 51 pages, seeds 42/43/44" },
-          { k: "valid JSON answers", v: `${formatPercent(m(base, "json_valid_rate"))} → ${formatPercent(m(r4, "json_valid_rate"))}`, n: "base vs judged R4" },
+          { k: "valid JSON answers", v: `${formatPercent(m(base, "json_valid_rate"))} → ${formatPercent(m(r4, "json_valid_rate"))}`, n: `base vs ${DISPLAY_NAME}` },
           { k: "complete, within limit", v: "67 → 166 of 405", n: "every line nonempty and within its limit" },
         ].map((s) => (
           <div key={s.k} className="card p-4">
             <p className="label">{s.k}</p>
-            <p className="mt-1 font-display text-2xl font-black text-ink">{s.v}</p>
+            <p className="mt-1 font-display text-2xl font-black tabular-nums text-ink">{s.v}</p>
             <p className="mt-1 text-xs text-ink-soft">{s.n}</p>
           </div>
         ))}
@@ -140,16 +146,17 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
             <section>
               <H>One page, before and after</H>
               <P>
-                Pepper&amp;Carrot episode 24, page 6, Korean, eval seed 44. The base model returned no parseable JSON, so all 15 slots are blank. The
-                judged R4 model filled all 15, and 14 fit their limits. This page was chosen because the base model failed it.
+                Pepper&amp;Carrot episode 24, page 6, Korean, eval seed 44. The base model returned no parseable JSON, so all 15 slots are blank.
+                {DISPLAY_NAME} filled all 15, and 14 fit their limits. This page was chosen because the base model failed it.
               </P>
               <Table
-                head={["ID · source", "reference", "limit", "R4 output"]}
+                head={["ID · source", "reference", "limit", `${DISPLAY_NAME} output`]}
+                align={["left", "left", "right", "left"]}
                 rows={pageExample.map((r) => [
-                  <span key="s"><span className="font-mono text-xs text-ink-soft">{r.id}</span> {r.src}</span>,
+                  <span key="s"><span className="font-mono text-xs text-ink-soft">{r.id}</span> <span className="korean">{r.src}</span></span>,
                   <span key="r" className="font-sans">{r.ref}</span>,
                   r.limit,
-                  <span key="o" className="font-sans">{r.out} {r.ok ? null : <TonePill tone="bad">overflow</TonePill>}</span>,
+                  <span key="o" className="font-sans">{r.out} {r.ok ? null : <TonePill tone="bad">box overflow</TonePill>}</span>,
                 ])}
               />
               <P>
@@ -161,7 +168,7 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
             <section>
               <H>How the agent checks its work</H>
               <P>
-                The tools are <code>lookup_glossary</code>, <code>update_glossary</code>, <code>check_bubble_fit</code> and <code>check_continuity</code>.
+                The tools are <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">lookup_glossary</code>, <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">update_glossary</code>, <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">check_bubble_fit</code> and <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">check_continuity</code>.
                 On episode 16, page 4, the agent tries &ldquo;I recommend you engage in bold conversation.&rdquo; for bubble b02. The fit tool reports 44
                 characters against a 32-character limit. The agent revises to &ldquo;I recommend boldness.&rdquo; (21 characters), records 현자 &rarr;
                 &ldquo;the Sage&rdquo; in the glossary and returns JSON.
@@ -234,15 +241,15 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
               </P>
               <Table
                 head={["model", "60 held-out", "25 newer"]}
-                rows={frontier.map((r) => [r.ours ? <strong key="l">{r.label}</strong> : r.label, r.held.toFixed(4), r.fresh.toFixed(4)])}
+                rows={frontierRows(meta.metrics.frontier_ceiling).map((r) => [r.ours ? <strong key="l">{r.label}</strong> : r.label, r.held.toFixed(4), r.fresh.toFixed(4)])}
               />
             </section>
 
             <section>
               <H>Episode 37</H>
               <P>
-                The Episode reader tab shows all eight pages of <em>The Tears of the Phoenix</em> (81 bubbles, 6 SFX), every one from the held-out split,
-                with R4 outputs from eval seed 42.
+                The Episode 37 tab shows all eight pages of <em>The Tears of the Phoenix</em> (81 bubbles, 6 SFX), every one from the held-out split,
+                with {DISPLAY_NAME} outputs from eval seed 42.
               </P>
             </section>
 
@@ -266,13 +273,13 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
             <section>
               <H>Reproduce</H>
               <P>
-                One GPU, no API key. From the project files on the <code>work</code> branch of the public fork (setup in <code>docs/REPRODUCE.md</code>),
+                One GPU, no API key. From the project files on the <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">work</code> branch of the public fork (setup in <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">docs/REPRODUCE.md</code>),
                 this scores base and trained on seeds 42, 43 and 44:
               </P>
               <pre className="mt-3 overflow-x-auto rounded-xl bg-ink p-4 font-mono text-xs leading-5 text-paper">{REPRO_CMD}</pre>
               <P>
-                <code>docs/REPRODUCE.md</code> lists the data revisions, seeds, images, training commands and merges. Rebuild this Space with{" "}
-                <code>bash hf_space/sync_from_demo.sh</code>.
+                <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">docs/REPRODUCE.md</code> lists the data revisions, seeds, images, training commands and merges. Rebuild this Space with{" "}
+                <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">bash hf_space/sync_from_demo.sh</code>.
               </P>
             </section>
           </div>
@@ -283,14 +290,14 @@ export function WriteupTab({ meta }: { meta: BundleMeta }) {
             <p className="label">links</p>
             <ul className="mt-3 space-y-2 text-sm">
               {links.map((l) => (
-                <li key={l.href}><a className="break-words font-semibold text-accent underline" href={l.href} target="_blank" rel="noreferrer">{l.label}</a></li>
+                <li key={l.href}><a className="break-words font-semibold text-accent-ink underline transition-colors hover:text-ink" href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a></li>
               ))}
             </ul>
           </div>
 
           <div className="card overflow-hidden">
-            <div className="bg-teal p-5 text-white">
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-white/70">credits</p>
+            <div className="bg-ink p-5 text-paper">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-paper/60">credits</p>
               <h3 className="mt-2 font-display text-3xl font-black">Pepper&amp;Carrot</h3>
             </div>
             <div className="space-y-3 p-5 text-sm leading-6 text-ink-soft">

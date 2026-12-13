@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { EpisodeLedgerTerm, EpisodePage, EpisodeReaderBundle, EpisodeUnit, EpisodeUnitOutput, VariantKey } from "../types";
 import { asset } from "../useBundle";
 import { cx, FitPill, TonePill } from "./ui";
@@ -31,11 +31,11 @@ function ratioTone(hits: number, total: number): "good" | "bad" | "warn" | "neut
   return hits === 0 ? "bad" : "warn";
 }
 
-const toneText = { good: "text-fit", bad: "text-over", warn: "text-miss", neutral: "text-ink-mute" } as const;
+const toneText = { good: "text-fit-ink", bad: "text-over-ink", warn: "text-miss-ink", neutral: "text-ink-mute" } as const;
 const toneCell = {
-  good: "border-fit/30 bg-fit/10 text-fit",
-  bad: "border-over/30 bg-over/10 text-over",
-  warn: "border-miss/30 bg-miss/10 text-miss",
+  good: "border-fit/30 bg-fit/10 text-fit-ink",
+  bad: "border-over/30 bg-over/10 text-over-ink",
+  warn: "border-miss/30 bg-miss/10 text-miss-ink",
   neutral: "border-ink/10 bg-ink/5 text-ink-mute",
 } as const;
 
@@ -88,7 +88,7 @@ function EpisodeHeader({ episode }: { episode: EpisodeReaderBundle }) {
   const s = episode.stats;
   return (
     <div className="card mb-5 overflow-hidden">
-      <div className="h-1.5 bg-gradient-to-r from-accent via-gold to-teal" />
+      <div className="h-1.5 border-b-2 border-ink bg-caption" />
       <div className="grid gap-6 p-5 lg:grid-cols-[minmax(0,1fr)_420px] lg:p-6">
         <div>
           <div className="mb-3 flex flex-wrap gap-2">
@@ -109,7 +109,7 @@ function EpisodeHeader({ episode }: { episode: EpisodeReaderBundle }) {
               [s.glossary_terms_tracked, "locked terms"],
             ].map(([value, label]) => (
               <div key={label} className="rounded-xl border border-ink/10 bg-paper/60 px-3 py-2">
-                <p className="font-display text-2xl font-black text-ink">{value}</p>
+                <p className="font-display text-2xl font-black tabular-nums text-ink">{value}</p>
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-mute">{label}</p>
               </div>
             ))}
@@ -123,8 +123,8 @@ function EpisodeHeader({ episode }: { episode: EpisodeReaderBundle }) {
         <div className="rounded-2xl border border-ink/10 bg-paper/50 p-4">
           <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-4 pb-2">
             <p className="label">Episode scorecard</p>
-            <p className="label w-16 text-right text-over">Base</p>
-            <p className="label w-16 text-right text-fit">Trained</p>
+            <p className="label w-16 text-right text-over-ink">Base</p>
+            <p className="label w-16 text-right text-fit-ink">Trained</p>
           </div>
           <ScoreRow label="Units that fit" base={s.base.fit} trained={s.trained.fit} total={s.units} hint="bubbles + SFX inside char budget, no leftover script" />
           <ScoreRow label="Valid pages" base={s.base.valid_pages} trained={s.trained.valid_pages} total={s.pages} hint="answer passes the harness JSON + adequacy checks" />
@@ -160,13 +160,13 @@ function PageStrip({ pages, index, onSelect }: { pages: EpisodePage[]; index: nu
               aria-pressed={active}
               aria-label={`Page ${p.page_num}: base fit ${p.variants.base.fit} of ${units}, trained fit ${p.variants.trained.fit} of ${units}`}
               className={cx(
-                "rounded-xl border px-2 py-2 text-left transition",
+                "press rounded-xl border px-2 py-2 text-left",
                 active ? "border-ink bg-ink text-paper shadow-[3px_3px_0_rgba(26,23,20,0.18)]" : "border-ink/10 bg-paper/40 text-ink hover:border-ink/30 hover:bg-paper-deep",
               )}
             >
               <span className="block font-display text-base font-black leading-5">Page {p.page_num}</span>
               <span className="mt-1 flex flex-wrap gap-x-2 font-mono text-[11px] font-semibold tabular-nums">
-                <span className={active ? "text-[#ff8a95]" : "text-over"}>B {p.variants.base.fit}/{units}</span>
+                <span className={active ? "text-paper/60" : "text-ink-mute"}>B {p.variants.base.fit}/{units}</span>
                 <span className={active ? "text-[#6fe0a1]" : "text-fit"}>T {p.variants.trained.fit}/{units}</span>
               </span>
             </button>
@@ -178,7 +178,7 @@ function PageStrip({ pages, index, onSelect }: { pages: EpisodePage[]; index: nu
           type="button"
           onClick={() => onSelect(index - 1)}
           disabled={index === 0}
-          className="flex-1 rounded-xl border border-ink/10 bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:bg-paper-deep disabled:opacity-35 sm:w-24"
+          className="press flex-1 rounded-xl border border-ink/10 bg-white px-4 py-2 text-sm font-semibold text-ink enabled:hover:bg-paper-deep disabled:opacity-35 sm:w-24"
         >
           ← Prev
         </button>
@@ -186,7 +186,7 @@ function PageStrip({ pages, index, onSelect }: { pages: EpisodePage[]; index: nu
           type="button"
           onClick={() => onSelect(index + 1)}
           disabled={index === pages.length - 1}
-          className="flex-1 rounded-xl border border-ink/10 bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:bg-paper-deep disabled:opacity-35 sm:w-24"
+          className="press flex-1 rounded-xl border border-ink/10 bg-white px-4 py-2 text-sm font-semibold text-ink enabled:hover:bg-paper-deep disabled:opacity-35 sm:w-24"
         >
           Next →
         </button>
@@ -215,7 +215,10 @@ function halfStyle(half: Half, w: number): { aspect: number; img: CSSProperties 
 }
 
 function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
@@ -223,14 +226,15 @@ function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: ()
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
+      previous?.focus();
     };
   }, [onClose]);
   return (
     <div role="dialog" aria-modal="true" aria-label={alt} className="fixed inset-0 z-[60] overflow-auto bg-ink/95" onClick={onClose}>
-      <button type="button" onClick={onClose} className="press fixed right-3 top-3 z-10 rounded-[4px] border-2 border-paper bg-ink px-3 py-1.5 text-sm font-bold text-paper">
+      <button ref={closeRef} type="button" onClick={onClose} className="press fixed right-3 top-3 z-10 rounded-[4px] border-2 border-paper bg-ink px-3 py-1.5 text-sm font-bold text-paper">
         Close · Esc
       </button>
-      <img src={src} alt={alt} className="mx-auto block w-[1360px] max-w-none" onClick={(e) => e.stopPropagation()} />
+      <img src={src} alt={alt} className="mx-auto block w-full max-w-none sm:w-[1360px]" onClick={(e) => e.stopPropagation()} />
     </div>
   );
 }
@@ -270,8 +274,11 @@ function PageViewer({ page, total, labels }: { page: EpisodePage; total: number;
         type="button"
         onClick={() => setZoomed(true)}
         aria-label={`Open page ${page.page_num} at full size`}
-        className="relative block w-full cursor-zoom-in overflow-hidden bg-paper-deep"
-        style={{ aspectRatio: `${half === "both" ? w : crop.aspect} / ${h}`, maxHeight: half === "both" ? undefined : "calc(100svh - 160px)" }}
+        className="relative mx-auto block w-full cursor-zoom-in overflow-hidden bg-paper-deep"
+        style={{
+          aspectRatio: `${half === "both" ? w : crop.aspect} / ${h}`,
+          maxWidth: half === "both" ? undefined : `calc((100svh - 160px) * ${crop.aspect / h})`,
+        }}
       >
         <img key={page.scene_id} src={src} alt={alt} className="absolute max-w-none" style={crop.img} />
       </button>
@@ -335,11 +342,11 @@ function UnitRow({ unit, glossary }: { unit: EpisodeUnit; glossary: Record<strin
         ) : null}
       </div>
       <div className="min-w-0">
-        <p className="label mb-1 text-over md:hidden">Base</p>
+        <p className="label mb-1 text-over-ink md:hidden">Base</p>
         <OutputCell out={unit.base} />
       </div>
       <div className="min-w-0">
-        <p className="label mb-1 text-fit md:hidden">Trained</p>
+        <p className="label mb-1 text-fit-ink md:hidden">Trained</p>
         <OutputCell out={unit.trained} />
       </div>
       <div className="min-w-0">
@@ -360,7 +367,7 @@ function DialogueInspector({ page, open, onToggle }: { page: EpisodePage; open: 
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex w-full flex-wrap items-center justify-between gap-3 p-4 text-left transition hover:bg-paper/50"
+        className="flex w-full flex-wrap items-center justify-between gap-3 p-4 text-left transition-colors hover:bg-paper/50"
       >
         <div>
           <p className="label">Dialogue &amp; Glossary Inspector · page {page.page_num}</p>
@@ -378,8 +385,8 @@ function DialogueInspector({ page, open, onToggle }: { page: EpisodePage; open: 
           <div className="hidden grid-cols-[72px_minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] gap-3 bg-paper-deep/60 px-4 py-2 md:grid">
             <p className="label">Unit</p>
             <p className="label">Korean source</p>
-            <p className="label text-over">Base output</p>
-            <p className="label text-fit">Trained output</p>
+            <p className="label text-over-ink">Base output</p>
+            <p className="label text-fit-ink">Trained output</p>
             <p className="label text-teal">Gold reference</p>
           </div>
           {page.units.map((u) => (
@@ -407,7 +414,7 @@ function LedgerCell({ term, pageNum, active, onJump }: { term: EpisodeLedgerTerm
       type="button"
       onClick={onJump}
       title={title}
-      className={cx("flex w-full flex-col gap-0.5 rounded-lg p-1 transition hover:bg-paper-deep", active && "bg-ink/5 ring-1 ring-ink/20")}
+      className={cx("press flex w-full flex-col gap-0.5 rounded-lg p-1 hover:bg-paper-deep", active && "bg-ink/5 ring-1 ring-ink/20")}
     >
       <span className={cx("rounded border px-1 font-mono text-[10px] font-bold tabular-nums", toneCell[ratioTone(entry.base_hits, n)])}>
         B {entry.base_hits}/{n}
@@ -558,6 +565,8 @@ function Reader({ episode, championLabel }: { episode: EpisodeReaderBundle; cham
     }
   };
 
+  if (!page) return <p className="card p-6 text-sm text-ink-soft">This episode bundle has no pages.</p>;
+
   return (
     <>
       <ProvenanceBanner episode={episode} championLabel={championLabel} />
@@ -595,9 +604,9 @@ export function EpisodeReaderTab({ championLabel }: { championLabel?: string } =
       {state.status === "loading" ? <div className="panel halftone h-96 animate-pulse" /> : null}
       {state.status === "error" ? (
         <div className="panel p-8 text-center">
-          <p className="font-serif text-2xl font-black text-over">Could not load the episode.</p>
+          <p className="font-serif text-2xl font-black text-over-ink">Could not load the episode.</p>
           <p className="mt-2 font-mono text-sm text-ink-soft">{state.message}</p>
-          <p className="mt-2 text-sm text-ink-mute">Build it with: uv run --offline python demo_artifacts/build_episode_reader.py</p>
+          <p className="mt-2 text-sm text-ink-mute">Expected data/episode_ep37/episode.json next to index.html.</p>
         </div>
       ) : null}
       {ep ? <Reader episode={ep} championLabel={championLabel} /> : null}

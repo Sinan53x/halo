@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { BundleMeta, CeilingMetrics, CeilingSplit, EvalSet, FrontierCeiling, Round3, Round3Study, Round4, RunSummary, Stat } from "../types";
-import { asset } from "../useBundle";
 import { FrontierCard } from "./FrontierCard";
 import { cx, formatNumber, formatPercent, modelName, ProgressBar, SectionHeader, TonePill } from "./ui";
 
@@ -64,21 +63,6 @@ export interface RoundsData {
   wc_audit_r4: WcAuditCompact | null;
   best_late_arm: { key: string; label: string; held: RoundStat; fresh: RoundStat; strict: RoundStrict } | null;
   notes: string[];
-}
-
-export function useRounds(): RoundsData | null {
-  const [data, setData] = useState<RoundsData | null>(null);
-  useEffect(() => {
-    let alive = true;
-    fetch(asset("rounds.json"))
-      .then((r) => (r.ok ? (r.json() as Promise<RoundsData>) : null))
-      .then((d) => alive && setData(d))
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-  }, []);
-  return data;
 }
 
 type MetricKind = "ratio" | "points" | "raw";
@@ -198,12 +182,12 @@ function OverviewCard({ run, champion }: { run: RunSummary; champion: boolean })
         <div className="mt-5 grid grid-cols-2 gap-3">
           <div className="rounded-2xl bg-paper-deep p-3">
             <p className="label">composite</p>
-            <p className="font-display text-3xl font-black text-ink">{displayStat(composite, { kind: "ratio" })}</p>
+            <p className="font-display text-3xl font-black tabular-nums text-ink">{displayStat(composite, { kind: "ratio" })}</p>
             <p className="font-mono text-xs text-ink-mute">{displayStd(composite, { kind: "ratio" })}</p>
           </div>
           <div className="rounded-2xl bg-paper-deep p-3">
             <p className="label">bubble fit</p>
-            <p className="font-display text-3xl font-black text-ink">{displayStat(fit, { kind: "ratio" })}</p>
+            <p className="font-display text-3xl font-black tabular-nums text-ink">{displayStat(fit, { kind: "ratio" })}</p>
             <p className="font-mono text-xs text-ink-mute">{displayStd(fit, { kind: "ratio" })}</p>
           </div>
         </div>
@@ -220,7 +204,6 @@ function OverviewCard({ run, champion }: { run: RunSummary; champion: boolean })
 }
 
 function MetricComparison({ evalSet }: { evalSet: EvalSet }) {
-  const cols = `repeat(${evalSet.runs.length},minmax(112px,1fr))`;
   return (
     <div className="card mt-6 overflow-hidden">
       <div className="border-b border-ink/10 p-5">
@@ -230,39 +213,50 @@ function MetricComparison({ evalSet }: { evalSet: EvalSet }) {
         </h3>
         {evalSet.note ? <p className="mt-2 max-w-3xl text-sm leading-6 text-ink-soft">{evalSet.note}</p> : null}
       </div>
-      <div className="divide-y divide-ink/10">
-        {evalSet.metric_keys.map((key) => {
-          const meta = metricMeta[key] ?? { label: key.replace(/_/g, " "), kind: "ratio" as MetricKind };
-          return (
-            <div key={key} className="grid gap-3 p-4 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-center">
-              <div>
-                <h4 className="font-display text-lg font-black text-ink">{meta.label}</h4>
-                <p className="font-mono text-[11px] text-ink-mute">{key}</p>
-              </div>
-              <div className="grid gap-3 overflow-x-auto pb-1" style={{ gridTemplateColumns: cols }}>
-                {evalSet.runs.map((run) => {
-                  const value = stat(run, key);
-                  return (
-                    <div key={`${key}-${run.key}`} className="rounded-xl bg-paper-deep p-3">
-                      <div className="mb-2 flex items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-bold uppercase text-ink-soft">{run.key.replace(/_/g, " ")}</span>
-                        <span className="font-mono text-xs font-bold text-ink">{displayStat(value, meta)}</span>
-                      </div>
-                      {value && value.mean !== null && value.mean !== undefined ? (
-                        <>
-                          <ErrorBar value={value} kind={meta.kind} color={colorFor(run.key)} />
-                          <p className="mt-1 text-right font-mono text-[11px] text-ink-mute">{displayStd(value, meta)}</p>
-                        </>
-                      ) : (
-                        <p className="flex h-6 items-center text-xs text-ink-mute">not measured on this split</p>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
+      <div className="overflow-x-auto">
+        <table className="w-full border-separate border-spacing-0">
+          <thead>
+            <tr>
+              <th className="sticky left-0 z-10 min-w-[168px] border-b border-ink/15 bg-white p-3 text-left">
+                <span className="label">metric</span>
+              </th>
+              {evalSet.runs.map((run) => (
+                <th key={run.key} className="min-w-[112px] border-b border-l border-ink/10 bg-paper-deep/60 p-3 text-left align-top">
+                  <span className="font-mono text-[11px] font-bold uppercase text-ink-soft">{run.key.replace(/_/g, " ")}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {evalSet.metric_keys.map((key) => {
+              const meta = metricMeta[key] ?? { label: key.replace(/_/g, " "), kind: "ratio" as MetricKind };
+              return (
+                <tr key={key}>
+                  <th scope="row" className="sticky left-0 z-10 border-b border-ink/10 bg-white p-3 text-left align-top">
+                    <span className="block font-display text-[15px] font-black leading-5 text-ink">{meta.label}</span>
+                    <span className="block font-mono text-[10px] text-ink-mute">{key}</span>
+                  </th>
+                  {evalSet.runs.map((run) => {
+                    const value = stat(run, key);
+                    return (
+                      <td key={run.key} className="border-b border-l border-ink/10 bg-white p-3 align-top">
+                        <p className="mb-2 text-right font-mono text-xs font-bold tabular-nums text-ink">{displayStat(value, meta)}</p>
+                        {value && value.mean !== null && value.mean !== undefined ? (
+                          <>
+                            <ErrorBar value={value} kind={meta.kind} color={colorFor(run.key)} />
+                            <p className="mt-1 text-right font-mono text-[11px] tabular-nums text-ink-mute">{displayStd(value, meta)}</p>
+                          </>
+                        ) : (
+                          <p className="flex h-6 items-center text-xs text-ink-mute">not measured on this split</p>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
       {evalSet.wc_verdicts ? (
         <div className="border-t border-ink/10 bg-fit/5 p-4 font-mono text-xs leading-5 text-ink-soft">
@@ -320,24 +314,24 @@ function Round4Card({ r4 }: { r4: Round4 }) {
           {r4.champion.frontier?.ratio != null ? ` and ${formatPercent(r4.champion.frontier.ratio)} of ${modelName(r4.champion.frontier.model ?? "")}` : ""}.
         </h3>
         <div className="mt-5 grid gap-3 sm:grid-cols-4">
-          <div className="rounded-2xl bg-white/5 p-4">
+          <div className="rounded-[4px] bg-white/5 p-4">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">held-out · {r4.champion.held.values?.length ?? 3} seeds</p>
-            <p className="font-display text-3xl font-black" style={{ color: "#5fd08f" }}>{f4(r4.champion.held.mean)}</p>
+            <p className="font-display text-3xl font-black tabular-nums" style={{ color: "#5fd08f" }}>{f4(r4.champion.held.mean)}</p>
             <p className="font-mono text-[11px] text-paper/60">±{f4(r4.champion.held.std)} · seeds {Object.entries(r4.champion.seed_values).map(([s, v]) => `${s}: ${v.toFixed(4)}`).join(", ")}</p>
           </div>
-          <div className="rounded-2xl bg-white/5 p-4">
+          <div className="rounded-[4px] bg-white/5 p-4">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">fresh unseen</p>
-            <p className="font-display text-3xl font-black">{f4(r4.champion.fresh?.mean)}</p>
+            <p className="font-display text-3xl font-black tabular-nums">{f4(r4.champion.fresh?.mean)}</p>
             <p className="font-mono text-[11px] text-paper/60">±{f4(r4.champion.fresh?.std)} · 25 post-freeze scenes</p>
           </div>
-          <div className="rounded-2xl bg-white/5 p-4">
+          <div className="rounded-[4px] bg-white/5 p-4">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">general capability</p>
-            <p className="font-display text-3xl font-black">{formatPercent(r4.champion.gencap?.mean ?? null)}</p>
+            <p className="font-display text-3xl font-black tabular-nums">{formatPercent(r4.champion.gencap?.mean ?? null)}</p>
             <p className="font-mono text-[11px] text-paper/60">±{formatNumber(r4.champion.gencap?.std ?? 0, 4)} · {r4.champion.gencap?.n_items} items x 3 seeds</p>
           </div>
-          <div className="rounded-2xl bg-white/5 p-4">
+          <div className="rounded-[4px] bg-white/5 p-4">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">vs Round 2 champion</p>
-            <p className="font-display text-3xl font-black text-gold">
+            <p className="font-display text-3xl font-black tabular-nums text-gold">
               {r4.champion.vs_r2.delta !== null ? `${r4.champion.vs_r2.delta >= 0 ? "+" : ""}${r4.champion.vs_r2.delta.toFixed(4)}` : "n/a"}
             </p>
             <p className="font-mono text-[11px] text-paper/60">over R2 WC-GRPO-40 ({f4(r4.champion.vs_r2.r2_held)})</p>
@@ -381,7 +375,7 @@ function Round4Card({ r4 }: { r4: Round4 }) {
           {wcDet ? (
             <div className="rounded-2xl border border-ink/10 bg-white p-4 text-sm leading-6 text-ink-soft">
               <p className="label">White Circle vs deterministic filtering</p>
-              <p className="mt-1 font-display text-3xl font-black text-fit">{wcDet.held_delta >= 0 ? "+" : ""}{wcDet.held_delta.toFixed(4)}</p>
+              <p className="mt-1 font-display text-3xl font-black tabular-nums text-fit-ink">{wcDet.held_delta >= 0 ? "+" : ""}{wcDet.held_delta.toFixed(4)}</p>
               <p>
                 Same on-policy rollouts, same gate. Filtering ReST-EM data through the live White Circle v2 policy lifts held-out from{" "}
                 {f4(wcDet.det_held.mean)} (±{f4(wcDet.det_held.std)}) to {f4(wcDet.wc_held.mean)} (±{f4(wcDet.wc_held.std)}), ahead on{" "}
@@ -393,7 +387,7 @@ function Round4Card({ r4 }: { r4: Round4 }) {
           ) : null}
           <div className="rounded-2xl border border-ink/10 bg-white p-4 text-sm leading-6 text-ink-soft">
             <p className="label">model soup</p>
-            <p className="mt-1 font-display text-3xl font-black text-fit">+{r4.soup.gain_over_best_parent.toFixed(4)}</p>
+            <p className="mt-1 font-display text-3xl font-black tabular-nums text-fit-ink">+{r4.soup.gain_over_best_parent.toFixed(4)}</p>
             <p>
               Averaging the weights of {r4.soup.parents.map((p) => `${short(p.label)} (${f4(p.held)})`).join(" and ")}
               {r4.soup.alpha !== null ? ` at ${Math.round(r4.soup.alpha * 100)}/${Math.round((1 - r4.soup.alpha) * 100)}` : ""} beats the better parent with no extra
@@ -423,7 +417,7 @@ function Round4Card({ r4 }: { r4: Round4 }) {
 
         {r4.negative_results.length ? (
           <div className="mt-4 rounded-2xl border border-dashed border-miss/40 bg-miss/5 p-4 text-sm leading-6 text-ink-soft">
-            <p className="label text-miss">negative result</p>
+            <p className="label text-miss-ink">negative result</p>
             {r4.negative_results.map((n) => (
               <p key={n.title}>
                 <strong className="text-ink">{n.title}.</strong> {n.note}
@@ -512,24 +506,24 @@ function LateRoundsCard({ data }: { data: RoundsData }) {
             : "Rounds 5-6 brought no new champion."}
         </h3>
         <div className="mt-5 grid gap-3 sm:grid-cols-4">
-          <div className="rounded-2xl bg-white/5 p-4">
+          <div className="rounded-[4px] bg-white/5 p-4">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">R4 champion · held-out</p>
-            <p className="font-display text-3xl font-black" style={{ color: "#5fd08f" }}>{f4(anchorHeld)}</p>
+            <p className="font-display text-3xl font-black tabular-nums" style={{ color: "#5fd08f" }}>{f4(anchorHeld)}</p>
             <p className="font-mono text-[11px] text-paper/60">±{f4(anchor.held.std)} · judged model</p>
           </div>
-          <div className="rounded-2xl bg-white/5 p-4">
+          <div className="rounded-[4px] bg-white/5 p-4">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">best R5/R6 · held-out</p>
-            <p className="font-display text-3xl font-black">{f4(best?.held.mean)}</p>
+            <p className="font-display text-3xl font-black tabular-nums">{f4(best?.held.mean)}</p>
             <p className="font-mono text-[11px] text-paper/60">±{f4(best?.held.std)} · {best ? short(best.label) : "n/a"}</p>
           </div>
-          <div className="rounded-2xl bg-white/5 p-4">
+          <div className="rounded-[4px] bg-white/5 p-4">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">best R5/R6 · fresh unseen</p>
-            <p className="font-display text-3xl font-black">{f4(bestFresh?.fresh.mean)}</p>
+            <p className="font-display text-3xl font-black tabular-nums">{f4(bestFresh?.fresh.mean)}</p>
             <p className="font-mono text-[11px] text-paper/60">±{f4(bestFresh?.fresh.std)} · {bestFresh ? short(bestFresh.label) : "n/a"}</p>
           </div>
-          <div className="rounded-2xl bg-white/5 p-4">
+          <div className="rounded-[4px] bg-white/5 p-4">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">below the champion</p>
-            <p className="font-display text-3xl font-black text-gold">
+            <p className="font-display text-3xl font-black tabular-nums text-gold">
               {below}/{arms.length}
             </p>
             <p className="font-mono text-[11px] text-paper/60">late arms regress on held-out composite</p>
@@ -572,7 +566,7 @@ function LateRoundsCard({ data }: { data: RoundsData }) {
         <div className="mt-5 grid gap-4 lg:grid-cols-3">
           <div className="rounded-2xl border border-ink/10 bg-white p-4 text-sm leading-6 text-ink-soft">
             <p className="label">complete within-limit outputs</p>
-            <p className="mt-1 font-display text-3xl font-black text-ink">
+            <p className="mt-1 font-display text-3xl font-black tabular-nums text-ink">
               {anchor.strict.complete} <span className="text-ink-mute">-&gt;</span> {best?.strict.complete ?? "n/a"}
               <span className="text-lg text-ink-mute"> /{anchor.strict.total}</span>
             </p>
@@ -585,7 +579,7 @@ function LateRoundsCard({ data }: { data: RoundsData }) {
           </div>
           <div className="rounded-2xl border border-ink/10 bg-white p-4 text-sm leading-6 text-ink-soft">
             <p className="label">sound-effect slots</p>
-            <p className="mt-1 font-display text-3xl font-black text-ink">
+            <p className="mt-1 font-display text-3xl font-black tabular-nums text-ink">
               {best?.strict.sfx_filled ?? "n/a"}/{best?.strict.sfx_slots ?? "n/a"}
             </p>
             <p>
@@ -615,7 +609,7 @@ function LateRoundsCard({ data }: { data: RoundsData }) {
 
         {widest && (widest.held.std ?? 0) > 0.01 ? (
           <div className="mt-4 rounded-2xl border border-dashed border-miss/40 bg-miss/5 p-4 text-sm leading-6 text-ink-soft">
-            <p className="label text-miss">seed variation</p>
+            <p className="label text-miss-ink">seed variation</p>
             <p>
               <strong className="text-ink">{short(widest.label)} swings the most</strong>: held-out {f4(widest.held.mean)} ± {f4(widest.held.std)} across
               seeds {widest.seeds?.join("/") ?? "42/43/44"} ({(widest.held.values ?? []).map((v) => v.toFixed(4)).join(", ")}). Rank gaps smaller than a
@@ -625,7 +619,7 @@ function LateRoundsCard({ data }: { data: RoundsData }) {
         ) : null}
 
         {skipped.length ? (
-          <p className="mt-3 font-mono text-[11px] leading-5 text-over">
+          <p className="mt-3 font-mono text-[11px] leading-5 text-over-ink">
             incomplete dirs skipped: {skipped.map((s) => `${s.dir} (missing ${s.missing.join(", ")})`).join("; ")}
           </p>
         ) : null}
@@ -651,7 +645,7 @@ const CEILING_COLS: Array<{ key: keyof CeilingMetrics; label: string; kind: "sco
 function CeilingTable({ ceiling }: { ceiling: FrontierCeiling }) {
   const [split, setSplit] = useState<CeilingSplit>("heldout60");
   const byKey = new Map(ceiling.models.map((m) => [m.key, m]));
-  const rows = ceiling.leaderboard[split].map((r) => ({ ...r, model: byKey.get(r.key)! }));
+  const rows = ceiling.leaderboard[split].filter((r) => byKey.has(r.key)).map((r) => ({ ...r, model: byKey.get(r.key)! }));
   const champion = ceiling.models.find((m) => m.champion);
   const ratios = ceiling.champion_ratio[split];
   const splitInfo = ceiling.splits[split];
@@ -871,7 +865,7 @@ function Stat2({ label, value, note }: { label: string; value: string; note?: st
   return (
     <div className="rounded-2xl bg-paper-deep p-3">
       <p className="label">{label}</p>
-      <p className="font-display text-2xl font-black text-ink">{value}</p>
+      <p className="font-display text-2xl font-black tabular-nums text-ink">{value}</p>
       {note ? <p className="mt-0.5 font-mono text-[11px] leading-4 text-ink-mute">{note}</p> : null}
     </div>
   );
@@ -937,7 +931,7 @@ function Round3Panel({ round3 }: { round3: Round3 }) {
               <Stat2 label="GRPO v3 rows" value={p.built.counts.grpo.train.toLocaleString("en-US")} note={`+ ${p.built.counts.grpo.validation} validation`} />
             </div>
             <div className="rounded-2xl border border-fit/25 bg-fit/10 p-3 text-sm leading-6 text-ink-soft">
-              <strong className="text-fit">
+              <strong className="text-fit-ink">
                 {p.contamination.final.scene_n_exact + p.contamination.final.scene_n_near + p.contamination.final.bubble_n_exact + p.contamination.final.bubble_n_near} hits
               </strong>{" "}
               (exact + near, scene and bubble level) against both frozen evals:{" "}
@@ -962,7 +956,7 @@ function Round3Panel({ round3 }: { round3: Round3 }) {
           <>Ingested from {round3.eval.dir}/: {round3.eval.ingested.join(", ")}.</>
         )}
         {round3.eval.skipped.length ? (
-          <span className="block text-over">
+          <span className="block text-over-ink-ink">
             Skipped: {round3.eval.skipped.map((s) => `${s.file} (${s.reason})`).join("; ")}
           </span>
         ) : null}
@@ -985,7 +979,7 @@ function DotPlot({ rows, lo, hi, champion, reference }: {
     <div className="space-y-1.5" role="img" aria-label={all.map((r) => `${r.label} ${r.score.toFixed(4)}`).join(", ")}>
       {all.map((r) => (
         <div key={r.key} className="grid grid-cols-[132px_minmax(0,1fr)_56px] items-center gap-2 sm:grid-cols-[170px_minmax(0,1fr)_60px]" title={`${r.label}: ${r.score.toFixed(4)} ± ${r.std.toFixed(4)}`}>
-          <span className={cx("truncate text-xs", r.key === "champion" ? "font-bold text-fit" : "font-semibold text-ink-soft")}>{r.label}</span>
+          <span className={cx("truncate text-xs", r.key === "champion" ? "font-bold text-fit-ink" : "font-semibold text-ink-soft")}>{r.label}</span>
           <div className="relative h-5">
             <div className="absolute inset-x-0 top-1/2 h-px bg-ink/10" />
             <div className="absolute inset-y-0 w-px border-l border-dashed border-fit" style={{ left: x(champion.score) }} />
@@ -1040,7 +1034,7 @@ function Round3StudyCard({ study, meta }: { study: Round3Study; meta: BundleMeta
   const bullets: Array<{ tone: string; title: string; body: string }> = [
     {
       tone: "bg-fit",
-      title: `${short(study.champion.label)} stays the overall champion`,
+      title: `${short(study.champion.label)} stayed ahead of every Round 3 arm`,
       body: `${f4(study.champion.held)} ± ${f4(study.champion.held_std)} held-out composite; the best Round 3 arm, ${short(study.best_r3_held.label)}, reaches ${f4(study.best_r3_held.value)}.${
         auditBest ? ` It also has the highest live White Circle pass rate in the ${audit?.round} audit (${formatPercent(auditBest.pass_rate_counting_empty_as_fail)}, ${auditBest.label.replace(/_/g, " ")}).` : ""
       }`,
@@ -1048,16 +1042,16 @@ function Round3StudyCard({ study, meta }: { study: Round3Study; meta: BundleMeta
     {
       tone: "bg-accent",
       title: "More frontier data bought fluency",
-      body: `Held-out chrF++ ${formatNumber(study.chrf_held.from.value, 2)} -> ${formatNumber(study.chrf_held.to.value, 2)} (${short(study.chrf_held.to.label)})${
+      body: `Held-out chrF++ ${formatNumber(study.chrf_held.from.value, 2)} → ${formatNumber(study.chrf_held.to.value, 2)} (${short(study.chrf_held.to.label)})${
         study.chrf_fresh
-          ? `; fresh chrF++ ${formatNumber(study.chrf_fresh.from.value, 2)} -> ${formatNumber(study.chrf_fresh.to.value, 2)} (${short(study.chrf_fresh.to.label)}, whose fresh composite is ${f4(chrfFreshArmScore)}, so that fluency is not free)`
+          ? `; fresh chrF++ ${formatNumber(study.chrf_fresh.from.value, 2)} → ${formatNumber(study.chrf_fresh.to.value, 2)} (${short(study.chrf_fresh.to.label)}, whose fresh composite is ${f4(chrfFreshArmScore)}, so that fluency is not free)`
           : ""
       }.`,
     },
     {
       tone: "bg-teal",
       title: "Tool errors halved",
-      body: `Held-out tool error rate ${formatPercent(study.tool_error_held.from.value, 2)} -> ${formatPercent(study.tool_error_held.to.value, 2)} (${short(study.tool_error_held.to.label)}).`,
+      body: `Held-out tool error rate ${formatPercent(study.tool_error_held.from.value, 2)} → ${formatPercent(study.tool_error_held.to.value, 2)} (${short(study.tool_error_held.to.label)}).`,
     },
   ];
   if (final) {
@@ -1124,8 +1118,8 @@ function ContaminationPanel({ meta }: { meta: BundleMeta }) {
     <div className="overflow-hidden rounded-3xl border border-fit/25 bg-fit/10">
       <div className="flex flex-col items-start gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="label text-fit">contamination audit</p>
-          <h3 className="font-display text-4xl font-black text-fit">{formatPercent(contamination.contamination_rate, 1)}</h3>
+          <p className="label text-fit-ink">contamination audit</p>
+          <h3 className="font-display text-4xl font-black tabular-nums text-fit-ink">{formatPercent(contamination.contamination_rate, 1)}</h3>
           <p className="mt-1 text-sm text-ink-soft">exact and near-duplicate leakage against protected Pepper&amp;Carrot splits</p>
         </div>
         <TonePill tone="good">clean audit · exit {contamination.exit_code}</TonePill>
@@ -1151,45 +1145,32 @@ function ContaminationPanel({ meta }: { meta: BundleMeta }) {
   );
 }
 
-export function MetricsTab({ meta }: { meta: BundleMeta }) {
+export function MetricsTab({ meta, rounds }: { meta: BundleMeta; rounds: RoundsData | null }) {
   const evalSets = meta.metrics.eval_sets;
   const [setKey, setSetKey] = useState(evalSets[0]?.key ?? "held_out");
   const evalSet = evalSets.find((set) => set.key === setKey) ?? evalSets[0];
   const championKey = meta.metrics.champion_key ?? meta.showcase.trained_key;
-  const rounds = useRounds();
   const lateArms = rounds?.rounds.some((g) => g.id !== "R4" && g.arms.length) ?? false;
   return (
     <section>
       <SectionHeader
-        eyebrow="Tab 3 · Evaluation dashboard"
-        title={`Real 3-seed GPU evals: ${evalSets[0]?.runs.length ?? 0} arms across ${meta.round4 ? (lateArms ? "Rounds 1-6" : "Rounds 1-4") : meta.round3?.eval.status === "ingested" ? "Rounds 1-3" : "Round 1 and Round 2"}, three evaluation sets.`}
+        eyebrow="Evaluation dashboard"
+        title={`${evalSets[0]?.runs.length ?? 0} arms in Rounds 1‑4${lateArms ? `, plus ${rounds?.rounds.filter((g) => g.id !== "R4").reduce((n, g) => n + g.arms.length, 0) ?? 0} follow-up arms` : ""}, 3 seeds.`}
       >
         <p>
-          The dashboard reads only <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">/data/demo_bundle.json</code>, which is built
-          from the frozen eval reports in <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">eval_results/</code> and{" "}
-          <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">eval_results_r2/</code>
-          {meta.round3?.eval.status === "ingested" ? (
-            <>
-              {" "}plus <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">{meta.round3.eval.dir}/</code>
-            </>
-          ) : null}
-          {meta.round4 ? (
-            <>
-              {" "}and <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">{meta.round4.eval.dir}/</code>
-            </>
-          ) : null}{" "}
-          (seeds 42/43/44,
-          temperature 0.7). There are no preview or placeholder numbers anywhere in this bundle. The {meta.metrics.frontier_reference ? modelName(meta.metrics.frontier_reference.model) : "frontier"} card below is a
-          separate 1-seed diagnostic reference on the same frozen files and never enters the 3-seed tables.
-          {lateArms ? (
-            <>
-              {" "}The Rounds 5-6 card reads <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">/data/rounds.json</code>, built by{" "}
-              <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">{rounds?.generator ?? "demo_artifacts/build_rounds.py"}</code> from{" "}
-              <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">eval_results_r5/</code> and{" "}
-              <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">eval_results_r6/</code>.
-            </>
-          ) : null}
+          Every number is read at build time from the frozen evaluation reports (seeds 42/43/44, temperature 0.7).
+          The {meta.metrics.frontier_reference ? modelName(meta.metrics.frontier_reference.model) : "frontier"} card below is a
+          separate 1-seed diagnostic reference on the same frozen scenes and never enters the 3-seed tables.
         </p>
+        <details className="mt-2 text-xs">
+          <summary className="cursor-pointer font-mono text-ink-mute">Sources</summary>
+          <p className="mt-1 font-mono leading-5 text-ink-mute">
+            /data/demo_bundle.json · eval_results/ · eval_results_r2/
+            {meta.round3?.eval.status === "ingested" ? ` · ${meta.round3.eval.dir}/` : ""}
+            {meta.round4 ? ` · ${meta.round4.eval.dir}/` : ""}
+            {lateArms ? ` · /data/rounds.json (built by ${rounds?.generator ?? "demo_artifacts/build_rounds.py"} from eval_results_r5/ and eval_results_r6/)` : ""}
+          </p>
+        </details>
       </SectionHeader>
 
       {meta.metrics.frontier_reference ? (

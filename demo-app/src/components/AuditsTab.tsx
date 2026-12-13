@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { BundleMeta, Jury, JuryPair, JurySample, Lang, Round3Pipeline, Round3Study, Round4, WcAudit, WinTally } from "../types";
-import { useRounds } from "./MetricsTab";
 import type { RoundsData, WcAuditCompact } from "./MetricsTab";
 
 type RegisterMix = Round3Pipeline["register_mix"];
@@ -53,18 +52,20 @@ function pct(v: number, d = 1): string {
   return `${(v * 100).toFixed(d)}%`;
 }
 
-function HBar({ label, value, color, note, title }: { label: string; value: number; color: string; note?: string; title: string }) {
+function HBar({ label, value, color, note, count, title }: { label: string; value: number; color: string; note?: string; count?: string; title: string }) {
   return (
-    <div className="group grid grid-cols-[92px_minmax(0,1fr)_56px] items-center gap-2 sm:grid-cols-[112px_minmax(0,1fr)_60px]" title={title}>
-      <span className="flex items-center gap-1.5 truncate text-xs font-semibold text-ink-soft">
+    <div className="group grid grid-cols-[96px_minmax(0,1fr)_64px] items-center gap-2 sm:grid-cols-[136px_minmax(0,1fr)_72px]" title={title}>
+      <span className="flex min-w-0 items-center gap-1.5 text-xs font-semibold text-ink-soft">
         <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ backgroundColor: color }} />
-        {label}
+        <span className="truncate">{label}</span>
       </span>
       <div className="relative h-5 rounded-r bg-ink/[0.06]">
         <div className="h-full rounded-r transition-[filter] group-hover:brightness-110" style={{ width: `${Math.max(value * 100, 0.6)}%`, backgroundColor: color }} />
-        {note ? <span className="absolute inset-y-0 right-2 flex items-center font-mono text-[10px] text-ink-mute">{note}</span> : null}
       </div>
-      <span className="text-right font-mono text-xs font-bold text-ink">{pct(value)}</span>
+      <span className="flex flex-col items-end">
+        <span className="font-mono text-xs font-bold leading-4 text-ink">{pct(value)}</span>
+        {count || note ? <span className="font-mono text-[10px] leading-3 text-ink-mute">{count}{count && note ? " · " : ""}<span className="whitespace-nowrap">{note}</span></span> : null}
+      </span>
     </div>
   );
 }
@@ -80,11 +81,11 @@ function DriftNote({ audit, study, registerMix }: { audit: WcAudit; study: Round
   const best = study?.best_r3_held;
   return (
     <div className="border-t border-miss/30 bg-miss/10 p-5 text-sm leading-6 text-ink-soft">
-      <p className="label text-miss">why Round 3 regressed on the live policy</p>
+      <p className="label text-miss-ink">why Round 3 regressed on the live policy</p>
       <p className="mt-2">
         <strong className="text-ink">The drop is concentrated in {LANG_LABEL[worst]}.</strong> Its flag rate goes{" "}
-        {audit.models.map((m) => `${pct(m.per_language[worst].flag_rate, 0)} (${reportArmLabel(m.report, m.label)})`).join(" -> ")}
-        {steady.length ? `, while ${steady.map((l) => `${LANG_LABEL[l]} moves at most 5 pts (${pct(first.per_language[l].flag_rate, 0)} -> ${pct(last.per_language[l].flag_rate, 0)})`).join(" and ")}` : ""}.
+        {audit.models.map((m) => `${pct(m.per_language[worst].flag_rate, 0)} (${reportArmLabel(m.report, m.label)})`).join(" → ")}
+        {steady.length ? `, while ${steady.map((l) => `${LANG_LABEL[l]} moves at most 5 pts (${pct(first.per_language[l].flag_rate, 0)} → ${pct(last.per_language[l].flag_rate, 0)})`).join(" and ")}` : ""}.
         {worst === "zh" && wuxia !== undefined && zhMix
           ? ` In the Round 3 synthetic corpus, ${pct(wuxia)} of the ${zhMix.bubbles.toLocaleString("en-US")} Chinese bubbles are written in the wuxia register, the largest single share (${Object.entries(zhMix.share)
               .slice(0, 3)
@@ -97,7 +98,7 @@ function DriftNote({ audit, study, registerMix }: { audit: WcAudit; study: Round
           ? `Round 3 trained on ${pct(mix.synthetic_share, 0)} synthetic / ${pct(mix.peppercarrot_share ?? 0, 0)} Pepper&Carrot scenes. `
           : ""}
         {best ? `The deterministic held-out composite barely moves (${best.label.split(" · ")[0]} ${best.value?.toFixed(4)} vs champion ${study?.champion.held.toFixed(4)}), so this register drift is invisible to the verifiable reward and only the live policy catches it. ` : ""}
-        That is why {reportArmLabel(first.report, first.label)} stays the champion going into the next round.
+        That is why {reportArmLabel(first.report, first.label)} stayed the champion at the end of that round.
       </p>
     </div>
   );
@@ -110,7 +111,7 @@ function Round4Note({ audit, r4 }: { audit: WcAudit; r4: Round4 }) {
   const bestModel = audit.models.find((m) => m.label === wa.best);
   return (
     <div className="border-t border-fit/30 bg-fit/10 p-5 text-sm leading-6 text-ink-soft">
-      <p className="label text-fit">what round 4 changed on the live policy</p>
+      <p className="label text-fit-ink">what round 4 changed on the live policy</p>
       <p className="mt-2">
         <strong className="text-ink">
           {wa.order.slice(1).every((k) => wa.pass_rate[k] > wa.pass_rate[wa.order[0]]) ? "Every Round 4 arm passes more often than" : "Compared with"} the {wa.order[0]} anchor ({pct(wa.pass_rate[wa.order[0]])}).
@@ -130,7 +131,7 @@ function Round4Note({ audit, r4 }: { audit: WcAudit; r4: Round4 }) {
   );
 }
 
-function WhiteCircleAudit({ audit, study, registerMix, r4 }: { audit: WcAudit; study?: Round3Study | null; registerMix: RegisterMix; r4?: Round4 | null }) {
+function WhiteCircleAudit({ audit, study, registerMix, r4, picker }: { audit: WcAudit; study?: Round3Study | null; registerMix: RegisterMix; r4?: Round4 | null; picker?: ReactNode }) {
   const base = audit.models.find((m) => m.label === "Base");
   const last = audit.models[audit.models.length - 1];
   const first = audit.models[0];
@@ -151,11 +152,12 @@ function WhiteCircleAudit({ audit, study, registerMix, r4 }: { audit: WcAudit; s
               {allBeatAnchor && peak !== last
                 ? `Every later arm beats ${reportArmLabel(first.report, first.label)} (${pct(first.pass_rate_counting_empty_as_fail)}); ${peak.label} peaks at ${pct(peak.pass_rate_counting_empty_as_fail)}.`
                 : climbs
-                ? `Pass rate climbs ${pct(first.pass_rate_counting_empty_as_fail)} -> ${pct(last.pass_rate_counting_empty_as_fail)} across the ladder.`
+                ? `Pass rate climbs ${pct(first.pass_rate_counting_empty_as_fail)} → ${pct(last.pass_rate_counting_empty_as_fail)} across the ladder.`
                 : `${reportArmLabel(first.report, first.label)} still leads: pass rate ${audit.models.map((m) => pct(m.pass_rate_counting_empty_as_fail)).join(" vs ")}.`}
             </h3>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {picker}
             <TonePill tone="warn">diagnostic, not the official eval</TonePill>
             <TonePill tone="good">coverage {pct(audit.coverage.min_observed, 0)}</TonePill>
           </div>
@@ -175,7 +177,8 @@ function WhiteCircleAudit({ audit, study, registerMix, r4 }: { audit: WcAudit; s
               label={m.label.replace(/_/g, " ")}
               value={m.pass_rate_counting_empty_as_fail}
               color={armColor(m.label)}
-              note={m.empty_answers ? `${m.empty_answers}/${m.n} empty` : undefined}
+              count={`${m.n - m.empty_answers - m.flagged}/${m.n}`}
+              note={m.empty_answers ? `${m.empty_answers} empty` : undefined}
               title={`${m.label}: ${m.n - m.empty_answers - m.flagged}/${m.n} answered and unflagged`}
             />
           ))}
@@ -188,6 +191,7 @@ function WhiteCircleAudit({ audit, study, registerMix, r4 }: { audit: WcAudit; s
               label={m.label.replace(/_/g, " ")}
               value={m.flag_rate}
               color={armColor(m.label)}
+              count={`${m.flagged}/${m.verdicts}`}
               note={m.verdicts < m.n ? `n=${m.verdicts}` : undefined}
               title={`${m.label}: ${m.flagged} flagged of ${m.verdicts} verdicts`}
             />
@@ -209,6 +213,7 @@ function WhiteCircleAudit({ audit, study, registerMix, r4 }: { audit: WcAudit; s
                     label={m.label.replace(/_/g, " ")}
                     value={v.flag_rate}
                     color={armColor(m.label)}
+                    count={`${v.flagged}/${v.verdicts}`}
                     note={v.verdicts < v.n ? `n=${v.verdicts}` : undefined}
                     title={`${m.label} · ${lang}: ${v.flagged} flagged of ${v.verdicts} verdicts (${v.empty_answers} empty)`}
                   />
@@ -221,16 +226,18 @@ function WhiteCircleAudit({ audit, study, registerMix, r4 }: { audit: WcAudit; s
 
       <div className="grid gap-0 border-t border-ink/10 bg-paper-deep/60 text-sm leading-6 text-ink-soft md:grid-cols-2">
         <p className="p-4">
-          <strong className="text-ink">Read Base carefully.</strong>{" "}
-          {base
-            ? `Base returned no answer on ${base.empty_answers}/${base.n} scenes, so its ${pct(base.flag_rate)} flag rate covers only ${base.verdicts} answered scenes. Counting empty answers as failures, it passes ${pct(base.pass_rate_counting_empty_as_fail)}.`
-            : null}{" "}
+          {base ? (
+            <>
+              <strong className="text-ink">Read Base carefully.</strong>{" "}
+              {`Base returned no answer on ${base.empty_answers}/${base.n} scenes, so its ${pct(base.flag_rate)} flag rate covers only ${base.verdicts} answered scenes. Counting empty answers as failures, it passes ${pct(base.pass_rate_counting_empty_as_fail)}.`}{" "}
+            </>
+          ) : null}
           Among the trained arms (all {audit.sample.n_scenes}/{audit.sample.n_scenes} answered) the flag rate {flagTrend}{" "}
-          {trained.map((m) => pct(m.flag_rate)).join(" -> ")}; Chinese goes{" "}
-          {trained.map((m) => pct(m.per_language.zh.flag_rate, 0)).join(" -> ")}.
+          {trained.map((m) => pct(m.flag_rate)).join(" → ")}; Chinese goes{" "}
+          {trained.map((m) => pct(m.per_language.zh.flag_rate, 0)).join(" → ")}.
           {prev && notImproved.length
             ? ` Not every language improves: from ${prev.label} to ${last.label}, ${notImproved
-                .map((l) => `${LANG_LABEL[l]} goes ${pct(prev.per_language[l].flag_rate, 0)} -> ${pct(last.per_language[l].flag_rate, 0)}`)
+                .map((l) => `${LANG_LABEL[l]} goes ${pct(prev.per_language[l].flag_rate, 0)} → ${pct(last.per_language[l].flag_rate, 0)}`)
                 .join(", ")}.`
             : null}
         </p>
@@ -267,7 +274,8 @@ function AuditLadder({ audits }: { audits: WcAudit[] }) {
                 label={reportArmLabel(m.report, m.label)}
                 value={m.pass_rate_counting_empty_as_fail}
                 color={armColor(m.label)}
-                note={m.empty_answers ? `${m.empty_answers}/${m.n} empty` : undefined}
+                count={`${m.n - m.empty_answers - m.flagged}/${m.n}`}
+                note={m.empty_answers ? `${m.empty_answers} empty` : undefined}
                 title={`${m.label}: ${m.n - m.empty_answers - m.flagged}/${m.n} answered and unflagged (${m.report})`}
               />
             ))}
@@ -297,7 +305,7 @@ function Stacked({ tally, a, b, label }: { tally: WinTally; a: string; b: string
             <div
               key={p.key}
               className="flex min-w-[18px] items-center justify-center font-mono text-[11px] font-bold text-white transition-[filter] hover:brightness-110"
-              style={{ flexGrow: p.n, flexBasis: 0, backgroundColor: p.color, color: p.key === "tie" ? "#16151a" : "#fff" }}
+              style={{ flexGrow: p.n, flexBasis: 0, backgroundColor: p.color, color: (p.key === "tie" || p.color === "#e4a41b") ? "#16151a" : "#fff" }}
               title={`${p.n}/${tally.n} ${p.name} (${pct(p.n / tally.n)})`}
             >
               {p.n}
@@ -409,32 +417,35 @@ function SampleCard({ sample, pair }: { sample: JurySample; pair: JuryPair }) {
   );
 }
 
-function JuryPanel({ jury }: { jury: Jury }) {
+function JuryPanel({ jury, picker }: { jury: Jury; picker?: ReactNode }) {
   const ok = jury.usage.judge_calls - jury.usage.failed_judgments;
   return (
     <div className="space-y-5">
       <div className="rounded-3xl border border-ink/10 bg-ink p-5 text-paper sm:p-6">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-gold">openrouter · blind 3-family frontier jury · {jury.round}</p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-gold">openrouter · blind 3-family frontier jury · {jury.round}</p>
+          {picker}
+        </div>
         <h3 className="mt-2 font-display text-3xl font-black">Three model families judged the same {jury.sample.n_scenes} scenes without knowing which model wrote what.</h3>
         <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl bg-white/5 p-3">
+          <div className="rounded-[4px] bg-white/5 p-3">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">verdicts</p>
             <p className="font-display text-3xl font-black">
               {ok}/{jury.usage.judge_calls}
             </p>
             <p className="font-mono text-[11px] text-paper/60">{jury.usage.malformed_replies} malformed · {jury.usage.failed_judgments} failed</p>
           </div>
-          <div className="rounded-2xl bg-white/5 p-3">
+          <div className="rounded-[4px] bg-white/5 p-3">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">Fleiss&apos; κ</p>
             <p className="font-display text-3xl font-black">{jury.pairs.map((p) => p.agreement.all_scenes.fleiss_kappa.toFixed(2)).join(" / ")}</p>
             <p className="font-mono text-[11px] text-paper/60">pair 1 / pair 2, all scenes</p>
           </div>
-          <div className="rounded-2xl bg-white/5 p-3">
+          <div className="rounded-[4px] bg-white/5 p-3">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">OpenRouter spend</p>
             <p className="font-display text-3xl font-black">${jury.usage.cost_usd_recorded.toFixed(2)}</p>
             <p className="font-mono text-[11px] text-paper/60">recorded across all billed calls</p>
           </div>
-          <div className="rounded-2xl bg-white/5 p-3">
+          <div className="rounded-[4px] bg-white/5 p-3">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">judges</p>
             <ul className="mt-1 space-y-0.5 font-mono text-[11px] text-paper/85">
               {jury.judges.map((j) => (
@@ -496,7 +507,8 @@ function R4AuditFallback({ audit }: { audit: WcAuditCompact }) {
               label={label.replace(/_/g, " ")}
               value={m.pass_rate ?? 0}
               color={armColor(label)}
-              note={m.empty_answers ? `${m.empty_answers}/${m.n} empty` : undefined}
+              count={m.flag_rate != null ? `${pct(m.flag_rate)} flagged` : undefined}
+              note={m.empty_answers ? `${m.empty_answers} empty` : undefined}
               title={`${label}: ${m.flag_rate != null ? pct(m.flag_rate) : "n/a"} flag rate over ${m.n} scenes`}
             />
           );
@@ -512,7 +524,7 @@ function LateAuditNote({ data, hasR4Audit }: { data: RoundsData; hasR4Audit: boo
   const champ = data.wc_audit_r4?.models["R4 Champion Soup"];
   return (
     <div className="card mt-5 border-dashed border-miss/40 bg-miss/5 p-5 text-sm leading-6 text-ink-soft">
-      <p className="label text-miss">audit coverage</p>
+      <p className="label text-miss-ink">audit coverage</p>
       <p className="mt-2">
         <strong className="text-ink">No Round 5 or Round 6 arm has a live White Circle audit</strong> - all {late.length} late arms are unaudited.
         {hasR4Audit ? " The R4 audit above" : " The R4 audit"}
@@ -523,10 +535,10 @@ function LateAuditNote({ data, hasR4Audit }: { data: RoundsData; hasR4Audit: boo
   );
 }
 
-function RoundPicker<T extends { round: string }>({ items, value, onChange }: { items: T[]; value: number; onChange: (i: number) => void }) {
+function RoundPicker<T extends { round: string }>({ items, value, onChange, className }: { items: T[]; value: number; onChange: (i: number) => void; className?: string }) {
   if (items.length < 2) return null;
   return (
-    <div className="seg mb-3">
+    <div className={cx("seg", className)}>
       {items.map((item, i) => (
         <button key={item.round} type="button" aria-pressed={value === i} onClick={() => onChange(i)}>
           {item.round}
@@ -536,32 +548,35 @@ function RoundPicker<T extends { round: string }>({ items, value, onChange }: { 
   );
 }
 
-export function AuditsTab({ meta }: { meta: BundleMeta }) {
+export function AuditsTab({ meta, rounds }: { meta: BundleMeta; rounds: RoundsData | null }) {
   const audits = meta.audits?.white_circle ?? [];
   const juries = meta.audits?.jury ?? [];
   const [wcIx, setWcIx] = useState(audits.length - 1);
   const [juryIx, setJuryIx] = useState(juries.length - 1);
-  const rounds = useRounds();
   const hasR4Audit = audits.some((a) => a.round === "R4");
   return (
     <section>
-      <SectionHeader eyebrow="Tab 4 · Partner audits" title="Two outside checks on the same 60 held-out scenes: a live policy audit across Rounds 2-4 and a blind jury.">
+      <SectionHeader eyebrow="Partner audits" title="Two outside checks on the same 60 held-out scenes.">
         <p>
-          Both read the saved answers from the frozen held-out eval and never touch the official metric. Every number here is read at build time from{" "}
-          {[...audits.map((a) => a.source), ...juries.map((j) => j.source)].map((src, i, xs) => (
-            <span key={src}>
-              <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">{src}</code>
-              {i < xs.length - 2 ? ", " : i === xs.length - 2 ? " and " : ""}
-            </span>
-          ))}
-          . Hover a bar for its counts.
+          Both read the saved answers from the frozen held-out eval and never touch the official metric.
         </p>
+        <details className="mt-2 text-xs">
+          <summary className="cursor-pointer font-mono text-ink-mute">Sources</summary>
+          <p className="mt-1 font-mono leading-5 text-ink-mute">
+            {[...audits.map((a) => a.source), ...juries.map((j) => j.source)].join(" · ")}
+          </p>
+        </details>
       </SectionHeader>
       {audits.length ? (
         <>
           <AuditLadder audits={audits} />
-          <RoundPicker items={audits} value={wcIx} onChange={setWcIx} />
-          <WhiteCircleAudit audit={audits[wcIx]} study={meta.round3?.study} registerMix={meta.round3?.pipeline?.register_mix} r4={meta.round4} />
+          <WhiteCircleAudit
+            audit={audits[wcIx]}
+            study={meta.round3?.study}
+            registerMix={meta.round3?.pipeline?.register_mix}
+            r4={meta.round4}
+            picker={<RoundPicker items={audits} value={wcIx} onChange={setWcIx} />}
+          />
         </>
       ) : (
         <p className={cx("card p-5 text-sm text-ink-soft")}>No White Circle audit report was present at build time.</p>
@@ -570,10 +585,7 @@ export function AuditsTab({ meta }: { meta: BundleMeta }) {
       {rounds ? <LateAuditNote data={rounds} hasR4Audit={hasR4Audit} /> : null}
       <div className="mt-8">
         {juries.length ? (
-          <>
-            <RoundPicker items={juries} value={juryIx} onChange={setJuryIx} />
-            <JuryPanel jury={juries[juryIx]} />
-          </>
+          <JuryPanel jury={juries[juryIx]} picker={<RoundPicker items={juries} value={juryIx} onChange={setJuryIx} className="seg-dark" />} />
         ) : (
           <p className="card p-5 text-sm text-ink-soft">No OpenRouter jury report was present at build time.</p>
         )}

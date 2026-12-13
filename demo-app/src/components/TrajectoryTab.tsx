@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Policy, PolicyRule, Trajectory, TrajectoryStep } from "../types";
 import { cx, JsonBlock, SectionHeader, TonePill } from "./ui";
 
 const toolStyles: Record<TrajectoryStep["tool"], string> = {
   lookup_glossary: "bg-teal text-white",
-  check_bubble_fit: "bg-accent text-white",
+  check_bubble_fit: "bg-ink text-paper",
   update_glossary: "bg-gold text-ink",
   check_continuity: "bg-ink text-paper",
 };
@@ -47,7 +47,7 @@ function LookupGlossaryResult({ result }: { result: Record<string, unknown> }) {
           </div>
         ))}
       </div>
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid gap-2 sm:grid-cols-2">
         <Scalar label="missing" value={strings(result.missing).length} />
         <Scalar label="characters seen" value={records(result.characters).length} />
       </div>
@@ -62,7 +62,7 @@ function BubbleFitResult({ result }: { result: Record<string, unknown> }) {
     <div className="space-y-4">
       <div className={cx("rounded-2xl border p-4", fits ? "border-fit/25 bg-fit/10" : "border-over/25 bg-over/10")}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className={cx("font-display text-2xl font-black", fits ? "text-fit" : "text-over")}>{fits ? "Fits the bubble" : "Overflows the bubble"}</p>
+          <p className={cx("font-display text-2xl font-black", fits ? "text-fit-ink" : "text-over-ink")}>{fits ? "Fits the bubble" : "Overflows the bubble"}</p>
           <TonePill tone={fits ? "good" : "bad"}>{String(result.status)}</TonePill>
         </div>
         <p className="mt-2 font-mono text-sm text-ink-soft">
@@ -87,7 +87,7 @@ function UpdateGlossaryResult({ result }: { result: Record<string, unknown> }) {
       {accepted.map(([term, translation]) => (
         <div key={term} className="flex items-center justify-between rounded-xl border border-gold/40 bg-gold/10 px-3 py-2">
           <span className="korean font-bold text-ink">{term}</span>
-          <span className="font-comic font-bold text-accent">{String(translation)}</span>
+          <span className="font-comic font-bold text-accent-ink">{String(translation)}</span>
         </div>
       ))}
       <div className="grid gap-2 sm:grid-cols-3">
@@ -121,7 +121,7 @@ function ContinuityResult({ result }: { result: Record<string, unknown> }) {
         <div className="space-y-2">
           {violations.slice(0, 4).map((violation, index) => (
             <div key={`${String(violation.id)}-${index}`} className="rounded-xl border border-over/20 bg-over/5 p-3">
-              <p className="font-mono text-xs font-bold text-over">
+              <p className="font-mono text-xs font-bold text-over-ink">
                 {String(violation.id)} · {String(violation.term)} should be {String(violation.expected)}
               </p>
               <p className="mt-1 text-sm leading-6 text-ink-soft">{String(violation.text_en)}</p>
@@ -152,7 +152,7 @@ function PolicyRuleList({ rules }: { rules: PolicyRule[] }) {
           {rule.evidence.length ? (
             <div className="mt-2 flex flex-wrap gap-1.5">
               {rule.evidence.map((item) => (
-                <span key={item} className="rounded-md bg-over/10 px-2 py-1 font-mono text-[11px] font-semibold text-over">
+                <span key={item} className="rounded-md bg-over/10 px-2 py-1 font-mono text-[11px] font-semibold text-over-ink">
                   {item}
                 </span>
               ))}
@@ -192,7 +192,7 @@ function PolicyPanel({ policy }: { policy: Policy }) {
           <h4 className="mt-1 font-display text-xl font-black">{policy.rubric.name}</h4>
           <p className="mt-3 font-mono text-xs text-paper/60">weight {policy.rubric.term.weight} · on error {policy.rubric.term.on_error}</p>
           <div className="mt-5">
-            <p className="label text-over">flagged content</p>
+            <p className="label text-[#ff8a95]">flagged content</p>
             <ul className="mt-2 space-y-2 text-sm leading-6 text-paper/75">
               {policy.rubric.flagged_content.slice(0, 3).map((item) => (
                 <li key={item} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-over" />{item}</li>
@@ -200,7 +200,7 @@ function PolicyPanel({ policy }: { policy: Policy }) {
             </ul>
           </div>
           <div className="mt-5">
-            <p className="label text-fit">allowed content</p>
+            <p className="label text-[#6fe0a1]">allowed content</p>
             <ul className="mt-2 space-y-2 text-sm leading-6 text-paper/75">
               {policy.rubric.allowed_content.slice(0, 3).map((item) => (
                 <li key={item} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-fit" />{item}</li>
@@ -212,7 +212,7 @@ function PolicyPanel({ policy }: { policy: Policy }) {
         <div className="p-5">
           {grades ? (
             <>
-              <div className="mb-4 rounded-xl border border-gold/30 bg-gold/10 p-3 text-sm leading-6 text-gold">
+              <div className="mb-4 rounded-xl border border-ink/15 bg-paper-deep p-3 text-sm leading-6 text-ink-soft">
                 {grades.label}. The training-time White Circle v2 coverage is real (
                 {policy.live ? `${policy.live.scored.toLocaleString("en-US")}/${policy.live.total.toLocaleString("en-US")} events scored` : "all events scored"},
                 {" "}{policy.live?.rate_limit_errors ?? 0} rate-limit errors); these per-rule flags are a
@@ -222,14 +222,14 @@ function PolicyPanel({ policy }: { policy: Policy }) {
                 <div>
                   <div className="mb-3 flex items-center justify-between">
                     <h4 className="font-display text-xl font-black">Base trajectory</h4>
-                    <TonePill tone="bad">score {grades.base.score}</TonePill>
+                    <TonePill tone={grades.base.rules.some((r) => r.flagged) ? "bad" : "good"}>score {grades.base.score}</TonePill>
                   </div>
                   <PolicyRuleList rules={grades.base.rules} />
                 </div>
                 <div>
                   <div className="mb-3 flex items-center justify-between">
                     <h4 className="font-display text-xl font-black">Trained trajectory</h4>
-                    <TonePill tone="warn">score {grades.trained.score}</TonePill>
+                    <TonePill tone={grades.trained.rules.some((r) => r.flagged) ? "warn" : "good"}>score {grades.trained.score}</TonePill>
                   </div>
                   <PolicyRuleList rules={grades.trained.rules} />
                 </div>
@@ -246,10 +246,11 @@ function PolicyPanel({ policy }: { policy: Policy }) {
 
 export function TrajectoryTab({ trajectory, policy }: { trajectory: Trajectory | null; policy: Policy }) {
   const [turn, setTurn] = useState(trajectory?.steps[0]?.turn ?? 1);
+  const detailRef = useRef<HTMLDivElement>(null);
   if (!trajectory) {
     return (
       <section>
-        <SectionHeader eyebrow="Tab 2 · Agent trajectory" title="No trajectory is bundled yet." />
+        <SectionHeader eyebrow="Agent trajectory" title="No trajectory is bundled yet." />
         <PolicyPanel policy={policy} />
       </section>
     );
@@ -257,12 +258,20 @@ export function TrajectoryTab({ trajectory, policy }: { trajectory: Trajectory |
 
   const step = trajectory.steps.find((item) => item.turn === turn) ?? trajectory.steps[0];
 
+  const pick = (next: number) => {
+    setTurn(next);
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      detailRef.current?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+    }
+  };
+
   return (
     <section>
-      <SectionHeader eyebrow="Tab 2 · Agent trajectory" title="Every tool call is inspectable, including the awkward intermediate states.">
+      <SectionHeader eyebrow="Agent trajectory" title="Every tool call is inspectable, including the awkward intermediate states.">
         <p>
-          This replay runs the real ComicLoc tools on {trajectory.scene_id} against the two final outputs the GPU eval actually recorded
-          {trajectory.eval_turns ? ` (Base: ${trajectory.eval_turns.base.turns} turns/${trajectory.eval_turns.base.tool_calls} calls; R4 Champion Soup: ${trajectory.eval_turns.trained.turns} turns/${trajectory.eval_turns.trained.tool_calls} calls)` : ""}.
+          This replay runs the real ComicLoc tools on <code className="rounded bg-ink/5 px-1 font-mono text-[0.9em]">{trajectory.scene_id}</code> against the two final outputs the GPU eval actually recorded
+          {trajectory.eval_turns ? ` (Base: ${trajectory.eval_turns.base.turns} turns/${trajectory.eval_turns.base.tool_calls} calls; ComicLoc-4B: ${trajectory.eval_turns.trained.turns} turns/${trajectory.eval_turns.trained.tool_calls} calls)` : ""}.
           The reports keep turn counts, not message bodies, so the assistant turns are a scripted replay of the real outputs.
         </p>
       </SectionHeader>
@@ -288,28 +297,30 @@ export function TrajectoryTab({ trajectory, policy }: { trajectory: Trajectory |
             <p className="label">trajectory contract</p>
             <p className="font-mono text-sm font-semibold text-ink">{trajectory.contract}</p>
           </div>
-          <div className="max-h-[720px] overflow-y-auto p-3">
+          <div className="relative max-h-[720px] overflow-y-auto p-3">
+            <span aria-hidden className="absolute bottom-4 left-[30px] top-4 w-px bg-ink/15" />
             {trajectory.steps.map((item, index) => {
               const active = item.turn === step.turn;
               return (
                 <button
                   key={item.turn}
                   type="button"
-                  onClick={() => setTurn(item.turn)}
+                  onClick={() => pick(item.turn)}
+                  aria-pressed={active}
                   className={cx(
-                    "relative mb-2 flex w-full gap-3 rounded-2xl border p-3 text-left transition",
+                    "press relative mb-2 flex w-full gap-3 rounded-2xl border p-3 text-left",
                     active ? "border-ink bg-paper-deep shadow-[4px_4px_0_rgba(26,23,20,0.14)]" : "border-transparent hover:border-ink/15 hover:bg-paper-deep/70",
                   )}
                 >
                   <div className="flex flex-col items-center">
                     <span className={cx("flex h-9 w-9 items-center justify-center rounded-full font-mono text-xs font-black", toolStyles[item.tool])}>{item.turn}</span>
-                    {index < trajectory.steps.length - 1 ? <span className="mt-1 h-full w-px bg-ink/15" /> : null}
+                    {index < trajectory.steps.length - 1 ? <span className="mt-1 h-4 w-px bg-transparent" /> : null}
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wide text-ink">
                       {item.tool}
-                      {item.result.fits === false ? <span className="rounded-[3px] bg-over px-1 text-[10px] text-white">fails</span> : null}
-                      {item.result.fits === true ? <span className="rounded-[3px] bg-fit px-1 text-[10px] text-white">passes</span> : null}
+                      {item.result.fits === false ? <span className="rounded-[3px] bg-over-ink px-1 text-[10px] text-white">fails</span> : null}
+                      {item.result.fits === true ? <span className="rounded-[3px] bg-fit-ink px-1 text-[10px] text-white">passes</span> : null}
                     </p>
                     <p className="mt-1 line-clamp-2 text-sm leading-5 text-ink-soft">{item.thought}</p>
                   </div>
@@ -319,7 +330,7 @@ export function TrajectoryTab({ trajectory, policy }: { trajectory: Trajectory |
           </div>
         </div>
 
-        <div className="card overflow-hidden">
+        <div ref={detailRef} className="card scroll-mt-[calc(var(--nav-h)+12px)] overflow-hidden">
           <div className="border-b border-ink/10 bg-white p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -350,7 +361,7 @@ export function TrajectoryTab({ trajectory, policy }: { trajectory: Trajectory |
             </div>
           </div>
           <div className="border-t border-ink/10 p-5">
-            <p className="label mb-2 flex flex-wrap items-center gap-2">final answer recorded in the eval report (R4 Champion Soup, raw) <span className="caption">Saved</span></p>
+            <p className="label mb-2 flex flex-wrap items-center gap-2">final answer recorded in the eval report (ComicLoc-4B, raw) <span className="caption">Saved</span></p>
             <JsonBlock value={safeParse(trajectory.final_answer)} />
           </div>
         </div>

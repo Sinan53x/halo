@@ -7,7 +7,7 @@ export function cx(...parts: Array<string | false | null | undefined>): string {
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
+    <p className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-accent-ink">
       <span className="h-1.5 w-1.5 rounded-full bg-accent" />
       {children}
     </p>
@@ -33,10 +33,10 @@ export function SectionHeader({
 }
 
 const fitStyles: Record<FitStatus, string> = {
-  fit: "border-fit/25 bg-fit/10 text-fit",
-  overflow: "border-over/25 bg-over/10 text-over",
-  residual: "border-over/25 bg-over/10 text-over",
-  missing: "border-miss/30 bg-miss/10 text-miss",
+  fit: "border-fit/25 bg-fit/10 text-fit-ink",
+  overflow: "border-over/25 bg-over/10 text-over-ink",
+  residual: "border-over/25 bg-over/10 text-over-ink",
+  missing: "border-miss/30 bg-miss/10 text-miss-ink",
 };
 
 export function FitPill({ status }: { status: FitStatus }) {
@@ -45,11 +45,11 @@ export function FitPill({ status }: { status: FitStatus }) {
 
 export function TonePill({ tone, children }: { tone: "good" | "bad" | "warn" | "neutral" | "accent"; children: ReactNode }) {
   const styles = {
-    good: "border-fit/25 bg-fit/10 text-fit",
-    bad: "border-over/25 bg-over/10 text-over",
-    warn: "border-miss/30 bg-miss/10 text-miss",
+    good: "border-fit/25 bg-fit/10 text-fit-ink",
+    bad: "border-over/25 bg-over/10 text-over-ink",
+    warn: "border-miss/30 bg-miss/10 text-miss-ink",
     neutral: "border-ink/10 bg-ink/5 text-ink-soft",
-    accent: "border-accent/25 bg-accent/10 text-accent",
+    accent: "border-accent/25 bg-accent/10 text-accent-ink",
   } satisfies Record<string, string>;
   return <span className={cx("chip border", styles[tone])}>{children}</span>;
 }
@@ -71,8 +71,8 @@ export function ProgressBar({ value, tone = "accent" }: { value: number; tone?: 
     warn: "bg-miss",
   }[tone];
   return (
-    <div className="h-2 overflow-hidden rounded-full bg-ink/10">
-      <div className={cx("h-full rounded-full transition-all", color)} style={{ width }} />
+    <div className="h-2 w-full min-w-0 flex-1 overflow-hidden rounded-full bg-ink/10">
+      <div className={cx("h-full rounded-full transition-[width] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]", color)} style={{ width }} />
     </div>
   );
 }
@@ -83,8 +83,9 @@ export function formatPercent(value: number | null | undefined, digits = 1): str
 }
 
 // "gpt-4.1" -> "GPT-4.1" for display; report files keep the provider's lowercase id.
+// The non-breaking hyphen (‑) stops "GPT-" / "4.1" wrapping at narrow widths.
 export function modelName(id: string): string {
-  return id.replace(/^gpt-/i, "GPT-");
+  return id.replace(/^gpt-/i, "GPT‑");
 }
 
 export function formatNumber(value: number | null | undefined, digits = 1): string {

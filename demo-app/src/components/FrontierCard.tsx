@@ -75,7 +75,10 @@ function Row({ row }: { row: HeadToHead }) {
 }
 
 function names(rows: HeadToHead[]): string {
-  return rows.map((r) => (LABEL[r.metric] ?? r.metric).toLowerCase()).join(", ");
+  return rows.map((r) => {
+    const label = LABEL[r.metric] ?? r.metric;
+    return label.charAt(0).toLowerCase() + label.slice(1);
+  }).join(", ");
 }
 
 export function FrontierCard({ meta, compact = false }: { meta: BundleMeta; compact?: boolean }) {
@@ -94,20 +97,35 @@ export function FrontierCard({ meta, compact = false }: { meta: BundleMeta; comp
   const seedIx = champion?.seeds?.indexOf(ref.seeds?.[0] ?? -1) ?? -1;
   const championSeed = seedIx >= 0 ? champion?.metrics?.comicloc_score?.values?.[seedIx] : undefined;
   const splitName = splitKey === "held_out" ? `${split.reference.n_scenes}-scene held-out Pepper&Carrot` : `${split.reference.n_scenes}-scene fresh unseen KR/CN/JA`;
+  const otherKey = available.find((k) => k !== splitKey);
+  const otherSplit = otherKey ? (ref.splits[otherKey] as FrontierSplit) : undefined;
+  const otherComp = otherSplit?.head_to_head.find((r) => r.metric === "comicloc_score");
+  const otherName = otherKey === "held_out" ? "held-out" : "fresh unseen";
+  const d = comp ? comp.a - comp.b : 0;
+  const sd = split.champion_std ?? 0;
+  const verb = sd > 0 && Math.abs(d) <= 2 * sd ? "matches" : d > 0 ? "edges" : "trails";
   return (
     <div className="card overflow-hidden">
       <div className="bg-ink p-5 text-paper sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-gold">4B local vs frontier cloud {model}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-gold sm:tracking-[0.22em]">4B local vs frontier cloud {model}</p>
             <h3 className="mt-2 max-w-3xl font-display text-3xl font-black leading-tight sm:text-4xl">
               {comp && split.ratio !== null
-                ? `A local 4B ${split.ratio >= 1 ? "edges" : "trails"} ${model} on the ${splitName} split: ${formatNumber(comp.a, 4)} vs ${formatNumber(comp.b, 4)}.`
+                ? verb === "matches"
+                  ? `A local 4B matches ${model} within seed noise on the ${splitName} split: ${formatNumber(comp.a, 3)} vs ${formatNumber(comp.b, 3)}.`
+                  : `A local 4B ${verb} ${model} on the ${splitName} split: ${formatNumber(comp.a, 3)} vs ${formatNumber(comp.b, 3)}.`
                 : `A local 4B model reaches ${split.ratio !== null ? formatPercent(split.ratio) : "n/a"} of ${model} on the ${splitName} split.`}
             </h3>
+            {otherComp ? (
+              <p className="mt-2 font-mono text-xs text-paper/60">
+                {otherName}: {formatNumber(otherComp.a, 3)} vs {formatNumber(otherComp.b, 3)} ·{" "}
+                {otherComp.a >= otherComp.b ? "the 4B leads" : `${model} leads`}
+              </p>
+            ) : null}
           </div>
           {available.length > 1 ? (
-            <div className="seg">
+            <div className="seg seg-dark">
               {available.map((k) => (
                 <button key={k} type="button" aria-pressed={splitKey === k} onClick={() => setSplitKey(k)}>
                   {k === "held_out" ? "Held-out" : "Fresh unseen"}
@@ -116,27 +134,34 @@ export function FrontierCard({ meta, compact = false }: { meta: BundleMeta; comp
             </div>
           ) : null}
         </div>
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl bg-white/5 p-4">
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-[4px] bg-white/5 p-4">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">ComicLoc 4B · local champion</p>
-            <p className="font-display text-4xl font-black" style={{ color: "#5fd08f" }}>{comp ? formatNumber(comp.a, 4) : "n/a"}</p>
+            <p className="font-display text-4xl font-black tabular-nums" style={{ color: "#5fd08f" }}>{comp ? formatNumber(comp.a, 3) : "n/a"}</p>
             <p className="font-mono text-[11px] text-paper/60">
-              {split.champion_label.split(" · ")[0]} · {champion?.seeds?.length ?? 3} seeds{split.champion_std !== null ? ` · ±${formatNumber(split.champion_std, 4)}` : ""}
+              {split.champion_label.split(" · ")[0]} · {champion?.seeds?.length ?? 3} seeds{split.champion_std !== null ? ` · σ ${formatNumber(split.champion_std, 3)}` : ""}
             </p>
           </div>
-          <div className="rounded-2xl bg-white/5 p-4">
+          <div className="rounded-[4px] bg-white/5 p-4">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">{model} · frontier cloud</p>
-            <p className="font-display text-4xl font-black">{comp ? formatNumber(comp.b, 4) : "n/a"}</p>
+            <p className="font-display text-4xl font-black tabular-nums">{comp ? formatNumber(comp.b, 3) : "n/a"}</p>
             <p className="font-mono text-[11px] text-paper/60">
-              {ref.seeds?.length ?? 1} seed ({ref.seeds?.join(", ")}) · keyless: {String(ref.keyless)}
+              {ref.seeds?.length ?? 1} seed ({ref.seeds?.join(", ")}) · {ref.keyless ? "keyless" : "uses API key"}
             </p>
           </div>
-          <div className="rounded-2xl bg-white/5 p-4">
+          <div className="rounded-[4px] bg-white/5 p-4">
             <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">4B wins</p>
-            <p className="font-display text-4xl font-black text-gold">
+            <p className="font-display text-4xl font-black tabular-nums text-paper">
               {wins.length}/{rows.length}
             </p>
-            <p className="font-mono text-[11px] text-paper/60">sub-metrics, same frozen eval file</p>
+            <p className="font-mono text-[11px] text-paper/60">format &amp; robustness sub-metrics</p>
+          </div>
+          <div className="rounded-[4px] bg-white/5 p-4">
+            <p className="font-mono text-[11px] uppercase tracking-wide text-paper/60">{model} leads</p>
+            <p className="font-display text-4xl font-black tabular-nums text-paper">
+              {losses.length}/{rows.length}
+            </p>
+            <p className="font-mono text-[11px] text-paper/60">quality sub-metrics{ties.length ? ` · ${ties.length} tied` : ""}</p>
           </div>
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -170,12 +195,12 @@ export function FrontierCard({ meta, compact = false }: { meta: BundleMeta; comp
               {ties.length ? ` Tied on ${names(ties)}.` : ""}
             </p>
             <p>
-              <strong className="text-ink">Where {model} leads:</strong> {losses.length ? names(losses) : "nothing"}. Those are the quality gaps the next round has to close.
+              <strong className="text-ink">Where {model} leads:</strong> {losses.length ? names(losses) : "nothing"}. Those remain the open quality gaps.
             </p>
             <p>
               <strong className="text-ink">How to read it.</strong> {model} ran once (seed {ref.seeds?.join(", ")}) through the same harness, tools and generation settings
-              {ref.generation ? ` (temperature ${ref.generation.temperature}, top-p ${ref.generation.top_p}, ${ref.generation.max_turns} turns max)` : ""}, with an API key
-              (keyless: {String(ref.keyless)}). It is a ceiling reference, not a leaderboard entry. The champion&apos;s seed-{ref.seeds?.[0]} run alone scores{" "}
+              {ref.generation ? ` (temperature ${ref.generation.temperature}, top-p ${ref.generation.top_p}, ${ref.generation.max_turns} turns max)` : ""}
+              {ref.keyless ? ", keyless" : ", using an API key"}. It is a ceiling reference, not a leaderboard entry. The champion&apos;s seed-{ref.seeds?.[0]} run alone scores{" "}
               {championSeed !== undefined ? formatNumber(championSeed, 4) : "n/a"}.
             </p>
             <p>

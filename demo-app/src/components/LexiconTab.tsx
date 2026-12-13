@@ -42,7 +42,7 @@ function haystack(e: LexiconEntry): string {
 function Tile({ value, label, tone }: { value: string; label: string; tone: string }) {
   return (
     <div className="rounded-2xl border border-ink/10 bg-white p-4 shadow-sm">
-      <p className={cx("font-display text-3xl font-black", tone)}>{value}</p>
+      <p className={cx("font-display text-3xl font-black tabular-nums", tone)}>{value}</p>
       <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-ink-mute">{label}</p>
     </div>
   );
@@ -88,7 +88,7 @@ function EntryRow({ entry, url }: { entry: LexiconEntry; url: string | null }) {
       <div className="flex flex-wrap items-center gap-1.5 sm:flex-col sm:items-end">
         <span className="flex gap-1">
           <TonePill tone="neutral">{entry.lang}</TonePill>
-          {entry.cat ? <TonePill tone="accent">{entry.cat.replace(/_/g, " ")}</TonePill> : null}
+          {entry.cat ? <TonePill tone="neutral">{entry.cat.replace(/_/g, " ")}</TonePill> : null}
         </span>
         <span className="font-mono text-[11px] text-ink-mute">
           {entry.n_src} source{entry.n_src === 1 ? "" : "s"}
@@ -161,7 +161,7 @@ function Explorer({ lexicon }: { lexicon: Lexicon }) {
       )}
       {matches.length > limit ? (
         <div className="border-t border-ink/10 p-3 text-center">
-          <button type="button" onClick={() => setLimit((n) => n + PAGE)} className="rounded-xl bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-ink-soft">
+          <button type="button" onClick={() => setLimit((n) => n + PAGE)} className="press rounded-xl bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-ink-soft">
             Show {Math.min(PAGE, matches.length - limit)} more
           </button>
         </div>
@@ -191,9 +191,12 @@ function Provenance({ lexicon }: { lexicon: Lexicon }) {
         </p>
       </div>
       <details className="card group p-5">
-        <summary className="cursor-pointer list-none">
-          <p className="label">tavily · {tavily.n_ok}/{tavily.n_queries} queries</p>
-          <p className="font-display text-lg font-black text-ink">Discovery queries (search_depth: {tavily.search_depth})</p>
+        <summary className="flex cursor-pointer list-none items-start justify-between gap-3">
+          <span>
+            <span className="label block">tavily · {tavily.n_ok}/{tavily.n_queries} queries</span>
+            <span className="block font-display text-lg font-black text-ink">Discovery queries (search_depth: {tavily.search_depth})</span>
+          </span>
+          <span aria-hidden className="mt-1 text-ink-mute transition-transform duration-150 ease-[var(--ease-out)] group-open:rotate-180">▾</span>
         </summary>
         <ul className="mt-3 space-y-2">
           {tavily.queries.map((q) => (
@@ -207,10 +210,13 @@ function Provenance({ lexicon }: { lexicon: Lexicon }) {
           ))}
         </ul>
       </details>
-      <details className="card p-5">
-        <summary className="cursor-pointer list-none">
-          <p className="label">firecrawl · {firecrawl.n_ok}/{firecrawl.n_pages} pages · {firecrawl.credits_used} credits</p>
-          <p className="font-display text-lg font-black text-ink">Scraped reference pages</p>
+      <details className="card group p-5">
+        <summary className="flex cursor-pointer list-none items-start justify-between gap-3">
+          <span>
+            <span className="label block">firecrawl · {firecrawl.n_ok}/{firecrawl.n_pages} pages · {firecrawl.credits_used} credits</span>
+            <span className="block font-display text-lg font-black text-ink">Scraped reference pages</span>
+          </span>
+          <span aria-hidden className="mt-1 text-ink-mute transition-transform duration-150 ease-[var(--ease-out)] group-open:rotate-180">▾</span>
         </summary>
         <ul className="mt-3 max-h-96 space-y-2 overflow-auto pr-1">
           {firecrawl.pages.map((p) => (
@@ -235,7 +241,7 @@ export function LexiconTab({ knowledge }: { knowledge: KnowledgeSummary }) {
   const c = knowledge.counts;
   return (
     <section>
-      <SectionHeader eyebrow="Tab 5 · Knowledge base" title="A cited SFX and register lexicon, discovered with Tavily and scraped with Firecrawl.">
+      <SectionHeader eyebrow="Knowledge base" title="A cited SFX and register lexicon, discovered with Tavily and scraped with Firecrawl.">
         <p>
           {knowledge.tavily_queries} advanced Tavily searches found public reference pages on comic onomatopoeia, murim / wuxia vocabulary and politeness
           registers; Firecrawl scraped {knowledge.firecrawl_pages} of them ({knowledge.firecrawl_credits} credits) and an offline distiller kept only entries
@@ -244,18 +250,18 @@ export function LexiconTab({ knowledge }: { knowledge: KnowledgeSummary }) {
       </SectionHeader>
 
       <div className="mb-6 grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
-        <Tile value={`${knowledge.tavily_queries}`} label="Tavily queries" tone="text-accent" />
-        <Tile value={`${knowledge.firecrawl_pages}`} label="pages scraped" tone="text-teal" />
+        <Tile value={`${knowledge.tavily_queries}`} label="Tavily queries" tone="text-ink" />
+        <Tile value={`${knowledge.firecrawl_pages}`} label="pages scraped" tone="text-ink" />
         <Tile value={`${knowledge.firecrawl_credits}`} label="Firecrawl credits" tone="text-ink" />
-        <Tile value={`${c.verified_sfx}`} label={`verified SFX · ${c.sfx.ko} ko / ${c.sfx.ja} ja / ${c.sfx.zh} zh`} tone="text-fit" />
-        <Tile value={`${c.wuxia_total}`} label={`murim / wuxia terms · ${c.wuxia_terms.ko ?? 0} ko / ${c.wuxia_terms.zh ?? 0} zh`} tone="text-gold" />
-        <Tile value={`${c.register_total}`} label="register rules" tone="text-over" />
+        <Tile value={`${c.verified_sfx}`} label={`verified SFX · ${c.sfx.ko} ko / ${c.sfx.ja} ja / ${c.sfx.zh} zh`} tone="text-fit-ink" />
+        <Tile value={`${c.wuxia_total}`} label={`murim / wuxia terms · ${c.wuxia_terms.ko ?? 0} ko / ${c.wuxia_terms.zh ?? 0} zh`} tone="text-ink" />
+        <Tile value={`${c.register_total}`} label="register rules" tone="text-ink" />
       </div>
 
       {state.status === "loading" ? <div className="card h-64 animate-pulse bg-ink/5" /> : null}
       {state.status === "error" ? (
         <div className="card p-6 text-center">
-          <p className="font-display text-2xl font-black text-over">Could not load the lexicon.</p>
+          <p className="font-display text-2xl font-black text-over-ink">Could not load the lexicon.</p>
           <p className="mt-2 font-mono text-sm text-ink-soft">{state.message}</p>
         </div>
       ) : null}

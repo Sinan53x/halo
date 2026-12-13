@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 import type { BundleMeta, FitStatus, Page, PlacedBubble, SourceBubble, VariantKey } from "../types";
 import { asset } from "../useBundle";
+import { DISPLAY_NAME } from "../links";
 import { cx } from "./ui";
 
 type Mode = "original" | VariantKey | "compare";
@@ -41,7 +42,7 @@ function baseAnswered(page: Page): boolean {
 
 function PagePicker({ pages, current, onPick }: { pages: Page[]; current: string; onPick: (id: string) => void }) {
   return (
-    <div className="no-scrollbar -mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:px-0">
+    <div className="no-scrollbar -mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-1 lg:overflow-visible">
       {pages.map((p) => {
         const active = p.scene_id === current;
         return (
@@ -51,7 +52,7 @@ function PagePicker({ pages, current, onPick }: { pages: Page[]; current: string
             onClick={() => onPick(p.scene_id)}
             aria-pressed={active}
             className={cx(
-              "press flex shrink-0 items-center gap-2 rounded-[6px] border-2 bg-white p-1 pr-3 text-left transition-colors",
+              "press flex shrink-0 items-center gap-2 rounded-[6px] border-2 bg-white p-1 pr-3 text-left",
               active ? "border-ink shadow-panel-sm" : "border-ink/15 hover:border-ink/50",
             )}
           >
@@ -87,7 +88,7 @@ function ModeSwitch({ mode, onMode, trainedName }: { mode: Mode; onMode: (m: Mod
           aria-pressed={mode === m.key}
           onClick={() => onMode(m.key)}
           className={cx(
-            "press rounded-[3px] px-2.5 py-1.5 text-[13px] font-bold transition-colors sm:px-3",
+            "press rounded-[3px] px-2.5 py-1.5 text-[13px] font-bold sm:px-3",
             mode === m.key ? "bg-ink text-paper" : "text-ink-soft hover:bg-paper-deep hover:text-ink",
           )}
         >
@@ -99,7 +100,7 @@ function ModeSwitch({ mode, onMode, trainedName }: { mode: Mode; onMode: (m: Mod
 }
 
 function ZoomControls({ zoom, onZoom }: { zoom: number; onZoom: (z: number) => void }) {
-  const btn = "press flex h-8 w-8 items-center justify-center rounded-[3px] font-mono text-base font-bold text-ink hover:bg-paper-deep disabled:opacity-30";
+  const btn = "press flex h-8 w-8 items-center justify-center rounded-[3px] font-mono text-base font-bold text-ink enabled:hover:bg-paper-deep disabled:opacity-30";
   return (
     <div role="group" aria-label="Zoom" className="flex items-center rounded-[6px] border-2 border-ink bg-white p-0.5">
       <button type="button" className={btn} onClick={() => onZoom(zoom - 1)} disabled={zoom <= 1} aria-label="Zoom out">−</button>
@@ -216,6 +217,8 @@ function Stage({
     const step = e.shiftKey ? 0.1 : 0.03;
     if (e.key === "ArrowLeft") setSplit((s) => clamp(s - step, 0, 1));
     else if (e.key === "ArrowRight") setSplit((s) => clamp(s + step, 0, 1));
+    else if (e.key === "Home") setSplit(0);
+    else if (e.key === "End") setSplit(1);
     else return;
     e.preventDefault();
   };
@@ -237,7 +240,7 @@ function Stage({
         className="absolute inset-0 origin-top-left"
         style={{
           transform: `translate(${tx * 100}%, ${ty * 100}%) scale(${zoom})`,
-          transition: dragging ? "none" : "transform 320ms var(--ease-out)",
+          transition: dragging ? "none" : "transform 240ms var(--ease-out)",
         }}
       >
         <Layers page={page} mode={mode} split={split} />
@@ -280,11 +283,11 @@ function Stage({
           aria-valuetext={`${Math.round(split * 100)}% base`}
           onKeyDown={onSplitKey}
           onPointerDown={(e) => onPointerDown(e, "split")}
-          className="absolute inset-y-0 z-20 flex w-11 -translate-x-1/2 cursor-ew-resize touch-none justify-center"
+          className="group absolute inset-y-0 z-20 flex w-11 -translate-x-1/2 cursor-ew-resize touch-none justify-center"
           style={{ left: `${clamp(splitScreenX, 0, 1) * 100}%` }}
         >
           <span className="h-full w-[3px] bg-ink shadow-[0_0_0_1.5px_#ffe066]" />
-          <span className="absolute top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border-2 border-ink bg-caption font-mono text-xs font-bold text-ink shadow-panel-sm">
+          <span className="absolute top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border-2 border-ink bg-caption font-mono text-xs font-bold text-ink shadow-panel-sm group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-2">
             ⇆
           </span>
         </div>
@@ -392,7 +395,7 @@ function BubbleStrip({ page, selectedId, onSelect }: { page: Page; selectedId: s
             aria-pressed={active}
             title={`base: ${statusText[base]} · trained: ${statusText[trained]}`}
             className={cx(
-              "press flex shrink-0 items-center gap-1.5 rounded-[4px] px-2 py-1 font-mono text-xs font-semibold transition-colors",
+              "press flex shrink-0 items-center gap-1.5 rounded-[4px] px-2 py-1 font-mono text-xs font-semibold",
               active ? "bg-ink text-paper" : "text-ink-soft hover:bg-paper-deep",
             )}
           >
@@ -440,8 +443,7 @@ function ProvenanceLine({ page, mode, trainedName, trainedKey }: { page: Page; m
 }
 
 export function ShowcaseTab({ pages, meta }: { pages: Page[]; meta: BundleMeta }) {
-  const trainedName = meta.round4?.champion.label.split(" · ")[0] ?? "Trained";
-  const shortName = trainedName.replace(/ Champion Soup$/, "");
+  const shortName = DISPLAY_NAME;
   const [pageId, setPageId] = useState(pages[0]?.scene_id ?? "");
   const page = useMemo(() => pages.find((p) => p.scene_id === pageId) ?? pages[0], [pageId, pages]);
   const [mode, setMode] = useState<Mode>("trained");
@@ -479,6 +481,7 @@ export function ShowcaseTab({ pages, meta }: { pages: Page[]; meta: BundleMeta }
   if (!page) return <div className="panel p-8 text-ink-soft">No pages are present in the demo bundle.</div>;
 
   const source = page.source_bubbles.find((b) => b.id === selectedId) ?? page.source_bubbles[0];
+  if (!source) return <div className="panel p-8 text-ink-soft">This page has no bubbles in the demo bundle.</div>;
   const blankBase = pages.filter((p) => !baseAnswered(p)).length;
   const held = meta.metrics.eval_sets.find((e) => e.key === "held_out");
 
@@ -486,23 +489,25 @@ export function ShowcaseTab({ pages, meta }: { pages: Page[]; meta: BundleMeta }
     <section aria-label="Held-out pages">
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start xl:gap-6">
         <div className="min-w-0">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <ModeSwitch mode={mode} onMode={setMode} trainedName={shortName} />
-            <ZoomControls zoom={zoom} onZoom={setZoom} />
+          <div className="mx-auto w-full" style={{ maxWidth: `max(320px, calc((100svh - 190px) * ${page.page_size[0] / page.page_size[1]}))` }}>
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <ModeSwitch mode={mode} onMode={setMode} trainedName={shortName} />
+              <ZoomControls zoom={zoom} onZoom={setZoom} />
+            </div>
+            <div className="panel halftone overflow-hidden bg-paper-deep">
+              <Stage page={page} mode={mode} selectedId={source.id} onSelect={select} zoom={zoom} setZoom={setZoom} focus={focus} setFocus={setFocus} />
+              <BubbleStrip page={page} selectedId={source.id} onSelect={select} />
+            </div>
+            <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-5 text-ink-soft">
+              <ProvenanceLine page={page} mode={mode} trainedName={shortName} trainedKey={meta.showcase.trained_key} />
+            </p>
+            <p className="mt-1 hidden font-mono text-[11px] text-ink-mute sm:block">Double-click to zoom · drag to pan · click a balloon to inspect it</p>
           </div>
-          <div className="panel halftone overflow-hidden bg-paper-deep">
-            <Stage page={page} mode={mode} selectedId={source.id} onSelect={select} zoom={zoom} setZoom={setZoom} focus={focus} setFocus={setFocus} />
-            <BubbleStrip page={page} selectedId={source.id} onSelect={select} />
-          </div>
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-5 text-ink-soft">
-            <ProvenanceLine page={page} mode={mode} trainedName={shortName} trainedKey={meta.showcase.trained_key} />
-          </p>
-          <p className="mt-1 hidden font-mono text-[11px] text-ink-mute sm:block">Double-click to zoom · drag to pan · click a balloon to inspect it</p>
         </div>
 
         <div className="min-w-0 space-y-3 lg:sticky lg:top-[calc(var(--nav-h)+12px)]">
           <PagePicker pages={pages} current={page.scene_id} onPick={setPageId} />
-          <Inspector page={page} source={source} trainedName={trainedName} />
+          <Inspector page={page} source={source} trainedName={shortName} />
           {blankBase ? (
             <p className="rounded-[4px] border-l-4 border-miss bg-white px-3 py-2 text-[12.5px] leading-5 text-ink-soft">
               <b className="text-ink">Selected examples.</b> These {pages.length} pages were picked for the demo. On {blankBase === pages.length ? "all of them" : `${blankBase} of them`} the base

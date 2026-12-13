@@ -7,7 +7,7 @@ import { ShowcaseTab } from "./components/ShowcaseTab";
 import { TrajectoryTab } from "./components/TrajectoryTab";
 import { WriteupTab } from "./components/WriteupTab";
 import { cx, formatNumber } from "./components/ui";
-import { LINKS } from "./links";
+import { DISPLAY_NAME, LINKS } from "./links";
 import type { BundleMeta } from "./types";
 import { useBundle } from "./useBundle";
 
@@ -48,7 +48,7 @@ function useHashTab(): TabKey {
       const next = tabFromHash(window.location.hash);
       if (next) {
         setTab(next);
-        window.scrollTo({ top: 0 });
+        window.scrollTo({ top: 0, behavior: "instant" });
       } else if (!window.location.hash) {
         setTab("showcase");
       }
@@ -60,6 +60,9 @@ function useHashTab(): TabKey {
 }
 
 function TopBar({ tab }: { tab: TabKey }) {
+  useEffect(() => {
+    document.querySelector('[aria-current="page"]')?.scrollIntoView({ inline: "nearest", block: "nearest" });
+  }, [tab]);
   return (
     <header className="sticky top-0 z-50 border-b-2 border-ink bg-ink text-paper">
       <div className="mx-auto flex h-[var(--nav-h)] max-w-[1400px] items-center gap-3 px-3 sm:px-5">
@@ -70,7 +73,7 @@ function TopBar({ tab }: { tab: TabKey }) {
           </span>
           <span className="hidden font-display text-[17px] font-extrabold tracking-tight sm:inline">ComicLoc-Agent</span>
         </a>
-        <nav aria-label="Sections" className="no-scrollbar -mr-3 flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto pr-3 sm:mr-0 sm:justify-end sm:pr-0">
+        <nav aria-label="Sections" className="no-scrollbar -mr-3 flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto pr-3 [mask-image:linear-gradient(to_right,#000_88%,transparent)] sm:mr-0 sm:justify-end sm:pr-0 sm:[mask-image:none]">
           {tabs.map((item) => {
             const active = tab === item.key;
             return (
@@ -79,7 +82,7 @@ function TopBar({ tab }: { tab: TabKey }) {
                 href={`#${item.key}`}
                 aria-current={active ? "page" : undefined}
                 className={cx(
-                  "press shrink-0 rounded-[4px] px-2.5 py-1.5 text-[13px] font-semibold transition-colors sm:px-3 sm:text-sm",
+                  "press shrink-0 rounded-[4px] px-2.5 py-1.5 text-[13px] font-semibold sm:px-3 sm:text-sm",
                   active ? "bg-caption text-ink" : "text-paper/70 hover:bg-white/10 hover:text-paper",
                 )}
               >
@@ -96,12 +99,11 @@ function TopBar({ tab }: { tab: TabKey }) {
 
 function Masthead({ meta }: { meta: BundleMeta }) {
   const champ = meta.round4?.champion;
-  const name = champ?.label.split(" · ")[0] ?? "Trained";
   const stats: Array<{ value: string; label: string }> = champ
     ? [
-        { value: formatNumber(champ.held.mean, 3), label: `held-out composite · ${champ.held.values?.length ?? 3} seeds` },
-        { value: champ.x_base != null ? `${champ.x_base.toFixed(1)}×` : "n/a", label: `base Qwen3-4B (${formatNumber(champ.base_held, 3)})` },
-        { value: champ.gencap ? `${champ.gencap.n_items}/${champ.gencap.n_items}` : "n/a", label: "general checks retained" },
+        { value: formatNumber(champ.held.mean, 3), label: `held-out score (${champ.held.values?.length ?? 3} seeds)` },
+        { value: champ.x_base != null ? `${champ.x_base.toFixed(1)}×` : "n/a", label: `vs base (${formatNumber(champ.base_held, 3)})` },
+        { value: champ.gencap ? `${champ.gencap.n_items}/${champ.gencap.n_items}` : "n/a", label: "general checks kept" },
       ]
     : [];
   return (
@@ -109,7 +111,7 @@ function Masthead({ meta }: { meta: BundleMeta }) {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl">
           <div className="mb-2 flex flex-wrap items-center gap-1.5">
-            <span className="caption">{name} · Qwen3-4B</span>
+            <span className="caption">{DISPLAY_NAME} · Qwen3-4B</span>
             <span className="caption-muted">Korean → English · held-out pages</span>
           </div>
           <h1 className="font-serif text-[30px] font-black leading-[1.02] tracking-tight text-ink sm:text-[44px]">
@@ -123,10 +125,9 @@ function Masthead({ meta }: { meta: BundleMeta }) {
         {stats.length ? (
           <dl className="grid shrink-0 grid-cols-3 divide-x-2 divide-ink overflow-hidden rounded-[6px] border-2 border-ink bg-white shadow-panel-sm">
             {stats.map((s) => (
-              <div key={s.label} className="px-3 py-2 sm:px-4">
-                <dt className="sr-only">{s.label}</dt>
+              <div key={s.label} className="flex flex-col-reverse px-3 py-2 sm:px-4">
+                <dt className="max-w-[11rem] text-[11px] font-semibold leading-4 text-ink-mute">{s.label}</dt>
                 <dd className="font-serif text-2xl font-black tabular-nums leading-7 text-ink sm:text-[28px]">{s.value}</dd>
-                <dd className="max-w-[9rem] text-[11px] font-semibold leading-4 text-ink-mute">{s.label}</dd>
               </div>
             ))}
           </dl>
@@ -152,6 +153,7 @@ export default function App() {
   const bundleState = useBundle();
   const tab = useHashTab();
   const bundle = bundleState.status === "ready" ? bundleState.bundle : null;
+  const rounds = bundleState.status === "ready" ? bundleState.rounds : null;
   const championLabel = bundle?.meta.round4?.champion.label;
   const renderTab = useCallback(() => {
     if (!bundle) return null;
@@ -163,9 +165,9 @@ export default function App() {
       case "trace":
         return <TrajectoryTab trajectory={bundle.meta.trajectory} policy={bundle.meta.policy} />;
       case "results":
-        return <MetricsTab meta={bundle.meta} />;
+        return <MetricsTab meta={bundle.meta} rounds={rounds} />;
       case "audits":
-        return <AuditsTab meta={bundle.meta} />;
+        return <AuditsTab meta={bundle.meta} rounds={rounds} />;
       case "lexicon":
         return bundle.meta.knowledge ? (
           <LexiconTab knowledge={bundle.meta.knowledge} />
@@ -175,7 +177,7 @@ export default function App() {
       case "writeup":
         return <WriteupTab meta={bundle.meta} />;
     }
-  }, [bundle, championLabel, tab]);
+  }, [bundle, rounds, championLabel, tab]);
 
   return (
     <div className="min-h-screen overflow-x-clip bg-paper text-ink selection:bg-caption">
@@ -185,7 +187,7 @@ export default function App() {
       {bundleState.status === "error" ? (
         <div className="mx-auto max-w-3xl px-4 py-16">
           <div className="panel p-8 text-center">
-            <p className="font-serif text-3xl font-black text-over">Could not load the demo bundle.</p>
+            <p className="font-serif text-3xl font-black text-over-ink">Could not load the demo bundle.</p>
             <p className="mt-3 font-mono text-sm text-ink-soft">{bundleState.message}</p>
             <p className="mt-3 text-sm text-ink-mute">Expected data/demo_bundle.json next to index.html.</p>
           </div>
