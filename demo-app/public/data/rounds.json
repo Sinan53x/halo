@@ -1,0 +1,2337 @@
+{
+ "generated_at": "2026-12-13T12:18:34+00:00",
+ "generator": "demo_artifacts/build_rounds.py",
+ "anchor": {
+  "key": "r4_soup_dpo_i1_i2",
+  "label": "R4 Champion Soup \u00b7 50/50 DPO-I1 + DPO-I2",
+  "held": {
+   "mean": 0.6359962802636522,
+   "std": 0.007294712791007263,
+   "values": [
+    0.6347034877452723,
+    0.629434393070341,
+    0.6438509599753431
+   ]
+  },
+  "fresh": {
+   "mean": 0.8404536824177914,
+   "std": 0.013005563748358644,
+   "values": [
+    0.8452741404172801,
+    0.8503608020336785,
+    0.8257261048024158
+   ],
+   "n_scenes": 25
+  },
+  "strict": {
+   "complete": 166,
+   "total": 405,
+   "sfx_slots": 696,
+   "sfx_filled": 684,
+   "sfx_low_overlap": 513,
+   "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+  },
+  "gencap": {
+   "mean": 1.0,
+   "n_items": 24
+  }
+ },
+ "rounds": [
+  {
+   "id": "R4",
+   "arms": [
+    {
+     "key": "r4_soup_dpo_i1_i2",
+     "label": "R4 Champion Soup \u00b7 50/50 DPO-I1 + DPO-I2",
+     "parent": null,
+     "model": "/outputs/comicloc-r4-soup-dpo-i1-i2",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6359962802636522,
+      "std": 0.007294712791007263,
+      "values": [
+       0.6347034877452723,
+       0.629434393070341,
+       0.6438509599753431
+      ]
+     },
+     "fresh": {
+      "mean": 0.8404536824177914,
+      "std": 0.013005563748358644,
+      "values": [
+       0.8452741404172801,
+       0.8503608020336785,
+       0.8257261048024158
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8740740740740741,
+       "std": 0.01481481481481478
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7800751263031964,
+       "std": 0.00941674576502258
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.2196244855967078,
+       "std": 0.017863001512060175
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.6171507285084576,
+       "std": 0.01939490788209732
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8740740740740741,
+       "std": 0.01481481481481478
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6456097609076675,
+       "std": 0.0030968550413825666
+      },
+      "tool_error_rate": {
+       "mean": 0.001076571647800564,
+       "std": 0.0004656046015842149
+      },
+      "mean_tool_calls": {
+       "mean": 9.17283950617284,
+       "std": 0.008553337321327417
+      },
+      "chrf_pp": {
+       "mean": 33.6645517532288,
+       "std": 0.2714294601740495
+      }
+     },
+     "gencap": {
+      "mean": 1.0,
+      "n_items": 24
+     },
+     "dir": "eval_results_r4/r4_soup_dpo_i1_i2",
+     "strict": {
+      "complete": 166,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 684,
+      "sfx_low_overlap": 513,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     }
+    },
+    {
+     "key": "r4_dpo_iter2_from_restem_ep1",
+     "label": "R4 WC-DPO Iter-2 Ep1",
+     "parent": null,
+     "model": "/outputs/comicloc-r4-dpo-iter2-from-restem-ep1-merged",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6339869098693395,
+      "std": 0.01813661425272048,
+      "values": [
+       0.6242929236146645,
+       0.6227573128911038,
+       0.6549104931022501
+      ]
+     },
+     "fresh": {
+      "mean": 0.8307059880409925,
+      "std": 0.0066293415186431184,
+      "values": [
+       0.8382284619432754,
+       0.8281725372124752,
+       0.8257169649672266
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8765432098765432,
+       "std": 0.023811483360476404
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7833735580714137,
+       "std": 0.021972912345063263
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.21838991769547325,
+       "std": 0.03487059633737933
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.6238453884182203,
+       "std": 0.03562074498467665
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8765432098765432,
+       "std": 0.023811483360476404
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6210615499786192,
+       "std": 0.017698751829051715
+      },
+      "tool_error_rate": {
+       "mean": 0.0008086502256167659,
+       "std": 5.505102996886117e-06
+      },
+      "mean_tool_calls": {
+       "mean": 9.160493827160494,
+       "std": 0.0621222006193044
+      },
+      "chrf_pp": {
+       "mean": 33.741557739584515,
+       "std": 0.40685116639647045
+      }
+     },
+     "gencap": {
+      "mean": 0.9861111111111112,
+      "n_items": 24
+     },
+     "dir": "eval_results_r4/r4_dpo_iter2_from_restem_ep1",
+     "strict": {
+      "complete": 133,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 696,
+      "sfx_low_overlap": 534,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.002009,
+      "fresh": -0.009748,
+      "held_seeds": [
+       -0.010411,
+       -0.006677,
+       0.01106
+      ]
+     }
+    },
+    {
+     "key": "r4_dpo_wc_ep2",
+     "label": "R4 WC-DPO Iter-1 Ep2",
+     "parent": null,
+     "model": "/outputs/comicloc-r4-dpo-wc-ep2-merged",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.630772099316849,
+      "std": 0.010230080666146536,
+      "values": [
+       0.6425845390989988,
+       0.6249310732190253,
+       0.6248006856325229
+      ]
+     },
+     "fresh": {
+      "mean": 0.8419919713825355,
+      "std": 0.0019819965186804907,
+      "values": [
+       0.8412625634549902,
+       0.8404780366752256,
+       0.8442353140173908
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8716049382716049,
+       "std": 0.015419748144193536
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.771284736850039,
+       "std": 0.008226129331093124
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.19760802469135805,
+       "std": 0.010471392594660634
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.6164253517498954,
+       "std": 0.021480435704620857
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8716049382716049,
+       "std": 0.015419748144193536
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6474032916746282,
+       "std": 0.011462193512828024
+      },
+      "tool_error_rate": {
+       "mean": 0.0005486968449931413,
+       "std": 0.0009503708134808654
+      },
+      "mean_tool_calls": {
+       "mean": 9.059259259259258,
+       "std": 0.06328891663198208
+      },
+      "chrf_pp": {
+       "mean": 32.733757064502605,
+       "std": 0.47597877588014836
+      }
+     },
+     "gencap": {
+      "mean": 1.0,
+      "n_items": 24
+     },
+     "dir": "eval_results_r4/r4_dpo_wc_ep2",
+     "strict": {
+      "complete": 198,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 691,
+      "sfx_low_overlap": 518,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.005224,
+      "fresh": 0.001538,
+      "held_seeds": [
+       0.007881,
+       -0.004503,
+       -0.01905
+      ]
+     }
+    },
+    {
+     "key": "r4_rest_em_wc_ep2",
+     "label": "R4 WC-ReST-EM Ep2 \u00b7 live WC filter",
+     "parent": null,
+     "model": "/outputs/comicloc-r4-rest-em-wc-ep2-merged",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6245905079461869,
+      "std": 0.0006568405708649099,
+      "values": [
+       0.6251359272175281,
+       0.6247742278224581,
+       0.6238613687985746
+      ]
+     },
+     "fresh": {
+      "mean": 0.8428307966292193,
+      "std": 0.005254051689450819,
+      "values": [
+       0.8411799871360852,
+       0.8386003947963717,
+       0.8487120079552014
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8641975308641975,
+       "std": 0.004276668660663901
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7650704872342299,
+       "std": 0.002755312061621496
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.21502057613168724,
+       "std": 0.012933611808322247
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.5924493557112768,
+       "std": 0.00857775461673764
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8641975308641975,
+       "std": 0.004276668660663901
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6460855030339733,
+       "std": 0.004738712407398253
+      },
+      "tool_error_rate": {
+       "mean": 0.000529522119955897,
+       "std": 0.00045858134360364473
+      },
+      "mean_tool_calls": {
+       "mean": 9.333333333333334,
+       "std": 0.01959815785973719
+      },
+      "chrf_pp": {
+       "mean": 32.206355758788135,
+       "std": 0.21165060956909143
+      }
+     },
+     "gencap": {
+      "mean": 1.0,
+      "n_items": 24
+     },
+     "dir": "eval_results_r4/r4_rest_em_wc_ep2",
+     "strict": {
+      "complete": 212,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 689,
+      "sfx_low_overlap": 522,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.011406,
+      "fresh": 0.002377,
+      "held_seeds": [
+       -0.009568,
+       -0.00466,
+       -0.01999
+      ]
+     }
+    },
+    {
+     "key": "r4_rest_em_det_ep2",
+     "label": "R4 Det-ReST-EM Ep2 \u00b7 deterministic filter",
+     "parent": null,
+     "model": "/outputs/comicloc-r4-rest-em-det-ep2-merged",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.615218190490153,
+      "std": 0.00793797007116767,
+      "values": [
+       0.6101787254384632,
+       0.6111073715423004,
+       0.6243684744896953
+      ]
+     },
+     "fresh": {
+      "mean": 0.8486377620038198,
+      "std": 0.005419362789662006,
+      "values": [
+       0.8468122558894292,
+       0.8443668736174241,
+       0.8547341565046063
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8469135802469135,
+       "std": 0.011315001715940362
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7502894982427146,
+       "std": 0.009876960851520731
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.2154835390946502,
+       "std": 0.0034458301967826674
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.5769792438048016,
+       "std": 0.022219955270137478
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8469135802469135,
+       "std": 0.011315001715940362
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6401215918929285,
+       "std": 0.011207633542731427
+      },
+      "tool_error_rate": {
+       "mean": 0.0007860200690758846,
+       "std": 8.60250393322536e-06
+      },
+      "mean_tool_calls": {
+       "mean": 9.424691358024692,
+       "std": 0.10272910648254154
+      },
+      "chrf_pp": {
+       "mean": 32.46710576192506,
+       "std": 0.3526889521750431
+      }
+     },
+     "gencap": {
+      "mean": 1.0,
+      "n_items": 24
+     },
+     "dir": "eval_results_r4/r4_rest_em_det_ep2",
+     "strict": {
+      "complete": 210,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 680,
+      "sfx_low_overlap": 518,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.020778,
+      "fresh": 0.008184,
+      "held_seeds": [
+       -0.024525,
+       -0.018327,
+       -0.019482
+      ]
+     }
+    },
+    {
+     "key": "r4_sft_ep1",
+     "label": "R4 SFT Ep1 \u00b7 GPT-4.1 Best-of-N distilled",
+     "parent": null,
+     "model": "/outputs/comicloc-r4-sft-ep1-merged",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.5417743002930138,
+      "std": 0.016683150375539937,
+      "values": [
+       0.5514070391971688,
+       0.5514056040915383,
+       0.5225102575903342
+      ]
+     },
+     "fresh": {
+      "mean": 0.8512043227794021,
+      "std": 0.007569905527637845,
+      "values": [
+       0.8583401514768314,
+       0.8520082994743973,
+       0.8432645173869776
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 0.9407407407407407,
+       "std": 0.026707787225659172
+      },
+      "json_valid_rate": {
+       "mean": 0.7654320987654321,
+       "std": 0.021383343303319504
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.6484543944972795,
+       "std": 0.020806436159793044
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.14686213991769548,
+       "std": 0.008021846797196863
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.5093813153615503,
+       "std": 0.025747092217002877
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.762962962962963,
+       "std": 0.019598157859737737
+      },
+      "bubble_fit_rate": {
+       "mean": 0.5319436667584816,
+       "std": 0.01952748575691584
+      },
+      "tool_error_rate": {
+       "mean": 0.035018505487474184,
+       "std": 0.02219413869307011
+      },
+      "mean_tool_calls": {
+       "mean": 11.5679012345679,
+       "std": 0.7211229367416024
+      },
+      "chrf_pp": {
+       "mean": 30.572405716098633,
+       "std": 0.7762959128276582
+      }
+     },
+     "gencap": {
+      "mean": 0.9861111111111112,
+      "n_items": 24
+     },
+     "dir": "eval_results_r4/r4_sft_ep1",
+     "strict": {
+      "complete": 150,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 609,
+      "sfx_low_overlap": 491,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.094222,
+      "fresh": 0.010751,
+      "held_seeds": [
+       -0.083296,
+       -0.078029,
+       -0.121341
+      ]
+     }
+    }
+   ],
+   "skipped": []
+  },
+  {
+   "id": "R5",
+   "arms": [
+    {
+     "key": "r5_soup_ep1_5050",
+     "label": "R5 soup \u00b7 ep1 LoRA arms \u00b7 50/50",
+     "parent": null,
+     "model": "/outputs/comicloc-r5-soup-ep1-5050",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.633542725153477,
+      "std": 0.010109830157522266,
+      "values": [
+       0.6366869649556205,
+       0.622234385099599,
+       0.6417068254052114
+      ]
+     },
+     "fresh": {
+      "mean": 0.8384406274336308,
+      "std": 0.01774582609436179,
+      "values": [
+       0.8341690781252808,
+       0.8579323734997172,
+       0.8232204306758946
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8740740740740741,
+       "std": 0.012830005981991702
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.778503892324555,
+       "std": 0.011729383190278912
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.20928497942386834,
+       "std": 0.0031638938919098325
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.6185272946387858,
+       "std": 0.03401290813276496
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8740740740740741,
+       "std": 0.012830005981991702
+      },
+      "bubble_fit_rate": {
+       "mean": 0.633218690416758,
+       "std": 0.0068426664727349725
+      },
+      "tool_error_rate": {
+       "mean": 0.0018900052002929553,
+       "std": 0.0004652336391733061
+      },
+      "mean_tool_calls": {
+       "mean": 9.14320987654321,
+       "std": 0.028043991831112572
+      },
+      "chrf_pp": {
+       "mean": 33.79728413667089,
+       "std": 0.20299805635621984
+      }
+     },
+     "gencap": {
+      "mean": 0.9861111111111112,
+      "n_items": 24
+     },
+     "dir": "eval_results_r5/r5_soup_ep1_5050",
+     "strict": {
+      "complete": 157,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 693,
+      "sfx_low_overlap": 529,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.002454,
+      "fresh": -0.002013,
+      "held_seeds": [
+       0.001983,
+       -0.0072,
+       -0.002144
+      ]
+     }
+    },
+    {
+     "key": "r5_lora_rpo_from_soup_ep1",
+     "label": "R5 LoRA-RPO \u00b7 from R4 soup \u00b7 ep1",
+     "parent": "r4_soup_dpo_i1_i2",
+     "model": "/outputs/comicloc-r5-lora-rpo-from-soup-ep1-merged",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.633093062112917,
+      "std": 0.008420316471572134,
+      "values": [
+       0.6352978107525816,
+       0.623789709677131,
+       0.6401916659090384
+      ]
+     },
+     "fresh": {
+      "mean": 0.8373778576248797,
+      "std": 0.009577555665626312,
+      "values": [
+       0.8360671987374914,
+       0.828523129104037,
+       0.847543245033111
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8765432098765432,
+       "std": 0.008553337321327802
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7788613743487037,
+       "std": 0.0077421013769219
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.20789609053497946,
+       "std": 0.028912165054119487
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.6210819056304692,
+       "std": 0.017006954233717186
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8765432098765432,
+       "std": 0.008553337321327802
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6228028171506432,
+       "std": 0.009365152675776147
+      },
+      "tool_error_rate": {
+       "mean": 0.001353033643854115,
+       "std": 0.00046824777600253716
+      },
+      "mean_tool_calls": {
+       "mean": 9.123456790123457,
+       "std": 0.004276668660664221
+      },
+      "chrf_pp": {
+       "mean": 33.947664808895745,
+       "std": 0.22314566378358497
+      }
+     },
+     "gencap": {
+      "mean": 0.9861111111111112,
+      "n_items": 24
+     },
+     "dir": "eval_results_r5/r5_lora_rpo_from_soup_ep1",
+     "strict": {
+      "complete": 137,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 696,
+      "sfx_low_overlap": 534,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.002903,
+      "fresh": -0.003076,
+      "held_seeds": [
+       0.000594,
+       -0.005645,
+       -0.003659
+      ]
+     }
+    },
+    {
+     "key": "r5_lora_rpo_from_soup_ep2",
+     "label": "R5 LoRA-RPO \u00b7 from R4 soup \u00b7 ep2",
+     "parent": "r4_soup_dpo_i1_i2",
+     "model": "/outputs/comicloc-r5-lora-rpo-from-soup-ep2-merged",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6326276333566906,
+      "std": 0.013884110338140012,
+      "values": [
+       0.6343962265791875,
+       0.6179439679775727,
+       0.6455427055133115
+      ]
+     },
+     "fresh": {
+      "mean": 0.8514557229397176,
+      "std": 0.004921811414176249,
+      "values": [
+       0.8464903325067958,
+       0.8563327658717792,
+       0.8515440704405779
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8716049382716049,
+       "std": 0.01864156650684133
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7798971359302743,
+       "std": 0.018923405055725137
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.2010030864197531,
+       "std": 0.022921082835079393
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.6196933486929477,
+       "std": 0.02010177761973929
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8716049382716049,
+       "std": 0.01864156650684133
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6220365947942438,
+       "std": 0.015303616929632105
+      },
+      "tool_error_rate": {
+       "mean": 0.0016229406064443197,
+       "std": 2.7434821561342824e-06
+      },
+      "mean_tool_calls": {
+       "mean": 9.128395061728396,
+       "std": 0.015419748144193758
+      },
+      "chrf_pp": {
+       "mean": 34.57704332708004,
+       "std": 0.4552208408293597
+      }
+     },
+     "gencap": {
+      "mean": 0.9861111111111112,
+      "n_items": 24
+     },
+     "dir": "eval_results_r5/r5_lora_rpo_from_soup_ep2",
+     "strict": {
+      "complete": 135,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 696,
+      "sfx_low_overlap": 541,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.003369,
+      "fresh": 0.011002,
+      "held_seeds": [
+       -0.000307,
+       -0.01149,
+       0.001692
+      ]
+     }
+    },
+    {
+     "key": "r5_soup_ep2_3565",
+     "label": "R5 soup \u00b7 ep2 LoRA arms \u00b7 35/65",
+     "parent": null,
+     "model": "/outputs/comicloc-r5-soup-ep2-3565",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6309465260162958,
+      "std": 0.012206946161044232,
+      "values": [
+       0.6313916287045233,
+       0.6185231162074538,
+       0.6429248331369104
+      ]
+     },
+     "fresh": {
+      "mean": 0.8361512643256631,
+      "std": 0.01471694338832589,
+      "values": [
+       0.8404343066661731,
+       0.8482515858707043,
+       0.8197679004401117
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8691358024691359,
+       "std": 0.018641566506841324
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7790390336686633,
+       "std": 0.01189646936299052
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.1981352880658436,
+       "std": 0.021587995359057068
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.6098866665529261,
+       "std": 0.03179556256272974
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8691358024691359,
+       "std": 0.018641566506841324
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6386516544527816,
+       "std": 0.00829915417548103
+      },
+      "tool_error_rate": {
+       "mean": 0.0010807235477036103,
+       "std": 0.0004710962544357429
+      },
+      "mean_tool_calls": {
+       "mean": 9.14567901234568,
+       "std": 0.029936680624646838
+      },
+      "chrf_pp": {
+       "mean": 33.50944426029033,
+       "std": 0.4839619599070592
+      }
+     },
+     "gencap": {
+      "mean": 1.0,
+      "n_items": 24
+     },
+     "dir": "eval_results_r5/r5_soup_ep2_3565",
+     "strict": {
+      "complete": 166,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 693,
+      "sfx_low_overlap": 536,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.00505,
+      "fresh": -0.004302,
+      "held_seeds": [
+       -0.003312,
+       -0.010911,
+       -0.000926
+      ]
+     }
+    },
+    {
+     "key": "r5_full_rpo_from_soup_ep1",
+     "label": "R5 full-RPO \u00b7 from R4 soup \u00b7 ep1",
+     "parent": "r4_soup_dpo_i1_i2",
+     "model": "/outputs/comicloc-r5-full-rpo-from-soup/checkpoint-140",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6294778449911713,
+      "std": 0.01447686639316646,
+      "values": [
+       0.6351661293069174,
+       0.6130207594806276,
+       0.6402466461859689
+      ]
+     },
+     "fresh": {
+      "mean": 0.8371322654539219,
+      "std": 0.01671156263758354,
+      "values": [
+       0.8413904900080797,
+       0.8513027534334339,
+       0.8187035529202523
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8666666666666667,
+       "std": 0.019598157859737737
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7750627403064051,
+       "std": 0.0161760285995745
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.20808899176954732,
+       "std": 0.01592622935617887
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.6157006200412981,
+       "std": 0.031297265038454834
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8666666666666667,
+       "std": 0.019598157859737737
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6312345938191349,
+       "std": 0.008994899494821448
+      },
+      "tool_error_rate": {
+       "mean": 0.0010798429807473877,
+       "std": 0.0004695738409598677
+      },
+      "mean_tool_calls": {
+       "mean": 9.150617283950616,
+       "std": 0.015419748144193758
+      },
+      "chrf_pp": {
+       "mean": 33.47214105697464,
+       "std": 0.3845145371311124
+      }
+     },
+     "gencap": {
+      "mean": 0.9861111111111112,
+      "n_items": 24
+     },
+     "dir": "eval_results_r5/r5_full_rpo_from_soup_ep1",
+     "strict": {
+      "complete": 158,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 685,
+      "sfx_low_overlap": 525,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.006518,
+      "fresh": -0.003321,
+      "held_seeds": [
+       0.000463,
+       -0.016414,
+       -0.003604
+      ]
+     }
+    },
+    {
+     "key": "r5_full_rpo_from_soup_ep2",
+     "label": "R5 full-RPO \u00b7 from R4 soup \u00b7 ep2",
+     "parent": "r4_soup_dpo_i1_i2",
+     "model": "/outputs/comicloc-r5-full-rpo-from-soup/checkpoint-280",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6288630988857292,
+      "std": 0.015782540699833057,
+      "values": [
+       0.6195297114880215,
+       0.6199741848628644,
+       0.6470854003063018
+      ]
+     },
+     "fresh": {
+      "mean": 0.8371388530845345,
+      "std": 0.016556377990269388,
+      "values": [
+       0.8352035084311773,
+       0.8545778484595058,
+       0.8216352023629204
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8666666666666667,
+       "std": 0.019598157859737675
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7759329104943139,
+       "std": 0.017391292216338866
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.2019675925925926,
+       "std": 0.03499062500321164
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.6060320316757194,
+       "std": 0.029947357885201527
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8666666666666667,
+       "std": 0.019598157859737675
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6355206794458002,
+       "std": 0.015062785822051688
+      },
+      "tool_error_rate": {
+       "mean": 0.001080283965623086,
+       "std": 0.00047033488053187304
+      },
+      "mean_tool_calls": {
+       "mean": 9.148148148148147,
+       "std": 0.02670778722565851
+      },
+      "chrf_pp": {
+       "mean": 33.44525052113544,
+       "std": 0.5944415467223443
+      }
+     },
+     "gencap": {
+      "mean": 0.9861111111111112,
+      "n_items": 24
+     },
+     "dir": "eval_results_r5/r5_full_rpo_from_soup_ep2",
+     "strict": {
+      "complete": 165,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 693,
+      "sfx_low_overlap": 543,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.007133,
+      "fresh": -0.003315,
+      "held_seeds": [
+       -0.015174,
+       -0.00946,
+       0.003234
+      ]
+     }
+    },
+    {
+     "key": "r5_soup_ep2_5050",
+     "label": "R5 soup \u00b7 ep2 LoRA arms \u00b7 50/50",
+     "parent": null,
+     "model": "/outputs/comicloc-r5-soup-ep2-5050",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6286511480828939,
+      "std": 0.01055039647733498,
+      "values": [
+       0.6274108292820534,
+       0.6187757335217257,
+       0.6397668814449026
+      ]
+     },
+     "fresh": {
+      "mean": 0.8485120153644328,
+      "std": 0.0067051920506563546,
+      "values": [
+       0.8444934666341948,
+       0.8562526115677678,
+       0.8447899678913356
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8666666666666667,
+       "std": 0.014814814814814836
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7739394033156216,
+       "std": 0.010105970547653257
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.19266975308641976,
+       "std": 0.0023006252339314096
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.6100007362831081,
+       "std": 0.035154333657074203
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8666666666666667,
+       "std": 0.014814814814814836
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6298989264448202,
+       "std": 0.009440245565086904
+      },
+      "tool_error_rate": {
+       "mean": 0.0008108144779486112,
+       "std": 2.1104683286696425e-06
+      },
+      "mean_tool_calls": {
+       "mean": 9.135802469135802,
+       "std": 0.023811483360476223
+      },
+      "chrf_pp": {
+       "mean": 33.955027930619856,
+       "std": 0.31498898453792334
+      }
+     },
+     "gencap": {
+      "mean": 0.9861111111111112,
+      "n_items": 24
+     },
+     "dir": "eval_results_r5/r5_soup_ep2_5050",
+     "strict": {
+      "complete": 154,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 693,
+      "sfx_low_overlap": 545,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.007345,
+      "fresh": 0.008058,
+      "held_seeds": [
+       -0.007293,
+       -0.010659,
+       -0.004084
+      ]
+     }
+    },
+    {
+     "key": "r5_lora_rpo_from_restem_ep2",
+     "label": "R5 LoRA-RPO \u00b7 from WC-ReST-EM \u00b7 ep2",
+     "parent": "r4_rest_em_wc_ep2",
+     "model": "/outputs/comicloc-r5-lora-rpo-from-restem-ep2-merged",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6255131758699006,
+      "std": 0.004326244966618572,
+      "values": [
+       0.6301617383177472,
+       0.62477304927465,
+       0.6216047400173046
+      ]
+     },
+     "fresh": {
+      "mean": 0.8323145017480602,
+      "std": 0.013556359061797594,
+      "values": [
+       0.8378106250901518,
+       0.8168731606674697,
+       0.8422597194865589
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8641975308641975,
+       "std": 0.008553337321327802
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.769902066383548,
+       "std": 0.009001679901067388
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.20486111111111108,
+       "std": 0.007993097230605041
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.6068546763314205,
+       "std": 0.00445781287011555
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8592592592592593,
+       "std": 0.012830005981991702
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6284773920240908,
+       "std": 0.004514492226955428
+      },
+      "tool_error_rate": {
+       "mean": 0.0017174399080360384,
+       "std": 2.3228970282262727e-05
+      },
+      "mean_tool_calls": {
+       "mean": 8.62716049382716,
+       "std": 0.11719944974129284
+      },
+      "chrf_pp": {
+       "mean": 33.36043038875578,
+       "std": 0.5387638298344914
+      }
+     },
+     "gencap": {
+      "mean": 0.9861111111111112,
+      "n_items": 24
+     },
+     "dir": "eval_results_r5/r5_lora_rpo_from_restem_ep2",
+     "strict": {
+      "complete": 152,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 693,
+      "sfx_low_overlap": 528,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.010483,
+      "fresh": -0.008139,
+      "held_seeds": [
+       -0.004542,
+       -0.004661,
+       -0.022246
+      ]
+     }
+    },
+    {
+     "key": "r5_lora_rpo_from_restem_ep1",
+     "label": "R5 LoRA-RPO \u00b7 from WC-ReST-EM \u00b7 ep1",
+     "parent": "r4_rest_em_wc_ep2",
+     "model": "/outputs/comicloc-r5-lora-rpo-from-restem-ep1-merged",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6251928962743213,
+      "std": 0.0172910779864377,
+      "values": [
+       0.6204858956587802,
+       0.6107426920251483,
+       0.6443501011390352
+      ]
+     },
+     "fresh": {
+      "mean": 0.8262921716048135,
+      "std": 0.01344984795468585,
+      "values": [
+       0.839134174734724,
+       0.8274349407075012,
+       0.8123073993722154
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8666666666666667,
+       "std": 0.026707787225659158
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.771750256818483,
+       "std": 0.021193319796569406
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.21026234567901234,
+       "std": 0.0018566681196783787
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.6054910469935101,
+       "std": 0.033560890970844026
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8666666666666667,
+       "std": 0.026707787225659158
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6148041323202355,
+       "std": 0.017717715484208446
+      },
+      "tool_error_rate": {
+       "mean": 0.005836008409676991,
+       "std": 9.651996995628592e-05
+      },
+      "mean_tool_calls": {
+       "mean": 8.88641975308642,
+       "std": 0.14559528876845038
+      },
+      "chrf_pp": {
+       "mean": 33.48077981305649,
+       "std": 0.19769846663809987
+      }
+     },
+     "gencap": {
+      "mean": 1.0,
+      "n_items": 24
+     },
+     "dir": "eval_results_r5/r5_lora_rpo_from_restem_ep1",
+     "strict": {
+      "complete": 138,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 696,
+      "sfx_low_overlap": 539,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.010803,
+      "fresh": -0.014162,
+      "held_seeds": [
+       -0.014218,
+       -0.018692,
+       0.000499
+      ]
+     }
+    }
+   ],
+   "skipped": [],
+   "title": "Round 5 \u00b7 DPO(RPO) on 1,173 pairs incl. a Claude Sonnet 5.5 SFX teacher",
+   "summary": "Follow-up preference optimization on the R4 lineage: LoRA and full RPO arms trained from the R4 champion soup and from the WC-ReST-EM arm, plus weight soups of the ep1/ep2 pairs."
+  },
+  {
+   "id": "R6",
+   "arms": [
+    {
+     "key": "r6_soup_r5a_50_r6b_50",
+     "label": "R6 blend \u00b7 R5-A ckpt-280 + R6-B ckpt-136 \u00b7 50/50",
+     "parent": null,
+     "model": "/outputs/comicloc-r6-soup-r5a-50-r6b-50",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6375303091542345,
+      "std": 0.006310514665231168,
+      "values": [
+       0.6339945929301045,
+       0.6337803209086237,
+       0.6448160136239752
+      ]
+     },
+     "fresh": {
+      "mean": 0.8455775521356231,
+      "std": 0.004568730478635445,
+      "values": [
+       0.843675098656335,
+       0.8507900933738428,
+       0.8422674643766915
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8765432098765432,
+       "std": 0.011315001715940302
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7817565291541899,
+       "std": 0.007451327499091266
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.21270576131687244,
+       "std": 0.008762501864882736
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.6132671595770091,
+       "std": 0.013060779986284493
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8765432098765432,
+       "std": 0.011315001715940302
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6554212518262438,
+       "std": 0.004909753790017893
+      },
+      "tool_error_rate": {
+       "mean": 0.0016172509089133244,
+       "std": 7.552334167768051e-07
+      },
+      "mean_tool_calls": {
+       "mean": 9.160493827160494,
+       "std": 0.004276668660664221
+      },
+      "chrf_pp": {
+       "mean": 33.55140229953279,
+       "std": 0.5938006611595923
+      }
+     },
+     "gencap": {
+      "mean": 1.0,
+      "n_items": 24
+     },
+     "dir": "eval_results_r6/r6_soup_r5a_50_r6b_50",
+     "strict": {
+      "complete": 193,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 696,
+      "sfx_low_overlap": 534,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": 0.001534,
+      "fresh": 0.005124,
+      "held_seeds": [
+       -0.000709,
+       0.004346,
+       0.000965
+      ]
+     }
+    },
+    {
+     "key": "r6_soup_r4_50_r6a_50",
+     "label": "R6 soup \u00b7 R4 champion 50 + R6-A 50",
+     "parent": null,
+     "model": "/outputs/comicloc-r6-soup-r4-50-r6a-50",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.634328084411966,
+      "std": 0.008240748441111232,
+      "values": [
+       0.6250086117435204,
+       0.6373233368152811,
+       0.6406523046770963
+      ]
+     },
+     "fresh": {
+      "mean": 0.8474300265127189,
+      "std": 0.0062188675617154835,
+      "values": [
+       0.8465470246272007,
+       0.8540432002030228,
+       0.8416998547079335
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8740740740740741,
+       "std": 0.01481481481481478
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7813540506133099,
+       "std": 0.010890623682022697
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.20497685185185185,
+       "std": 0.011347512475447191
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.613422035480859,
+       "std": 0.017736215652673543
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8740740740740741,
+       "std": 0.01481481481481478
+      },
+      "bubble_fit_rate": {
+       "mean": 0.642471624516713,
+       "std": 0.009638950341262392
+      },
+      "tool_error_rate": {
+       "mean": 0.001889995611573557,
+       "std": 0.0004686278418086453
+      },
+      "mean_tool_calls": {
+       "mean": 9.14567901234568,
+       "std": 0.008553337321327417
+      },
+      "chrf_pp": {
+       "mean": 33.60593002103441,
+       "std": 0.5255789872339622
+      }
+     },
+     "gencap": {
+      "mean": 0.9861111111111112,
+      "n_items": 24
+     },
+     "dir": "eval_results_r6/r6_soup_r4_50_r6a_50",
+     "strict": {
+      "complete": 181,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 693,
+      "sfx_low_overlap": 537,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.001668,
+      "fresh": 0.006976,
+      "held_seeds": [
+       -0.009695,
+       0.007889,
+       -0.003199
+      ]
+     }
+    },
+    {
+     "key": "r6_tightfit_from_r5a_ep2",
+     "label": "R6 tight-fit DPO \u00b7 from R5-A \u00b7 ep2",
+     "parent": null,
+     "model": "/outputs/comicloc-r6-tightfit-from-r5a-ep2-merged",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6303347877135607,
+      "std": 0.0027969903198762224,
+      "values": [
+       0.6271708201283082,
+       0.631355401139063,
+       0.6324781418733109
+      ]
+     },
+     "fresh": {
+      "mean": 0.8487723460608719,
+      "std": 0.004553562937859212,
+      "values": [
+       0.8451685142671816,
+       0.8538900171855853,
+       0.847258506729849
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8666666666666667,
+       "std": 0.007407407407407418
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7756429766176355,
+       "std": 0.004020604577516146
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.18991769547325102,
+       "std": 0.028690045259148804
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.6074635536032594,
+       "std": 0.006818004923606145
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8666666666666667,
+       "std": 0.007407407407407418
+      },
+      "bubble_fit_rate": {
+       "mean": 0.645722929185087,
+       "std": 0.004172302785072568
+      },
+      "tool_error_rate": {
+       "mean": 0.001367537064845925,
+       "std": 0.00047809347490961344
+      },
+      "mean_tool_calls": {
+       "mean": 9.037037037037036,
+       "std": 0.07698003589194982
+      },
+      "chrf_pp": {
+       "mean": 33.593758135570475,
+       "std": 0.5051610352670922
+      }
+     },
+     "gencap": {
+      "mean": 0.9861111111111112,
+      "n_items": 24
+     },
+     "dir": "eval_results_r6/r6_tightfit_from_r5a_ep2",
+     "strict": {
+      "complete": 185,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 696,
+      "sfx_low_overlap": 550,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.005661,
+      "fresh": 0.008319,
+      "held_seeds": [
+       -0.007533,
+       0.001921,
+       -0.011373
+      ]
+     }
+    },
+    {
+     "key": "r6_soup_r4_65_r6b_35",
+     "label": "R6 soup \u00b7 R4 champion 65 + R6-B 35",
+     "parent": null,
+     "model": "/outputs/comicloc-r6-soup-r4-65-r6b-35",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6291751697953137,
+      "std": 0.005222623755175486,
+      "values": [
+       0.6234046812735755,
+       0.6335776139617618,
+       0.6305432141506039
+      ]
+     },
+     "fresh": {
+      "mean": 0.8368139441599437,
+      "std": 0.011008689509414131,
+      "values": [
+       0.8410005020069058,
+       0.8451151731497895,
+       0.8243261573231357
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8666666666666667,
+       "std": 0.007407407407407418
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7714846106171643,
+       "std": 0.008530166264017498
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.20542695473251027,
+       "std": 0.010922321602137115
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.609326442418721,
+       "std": 0.01264486188921298
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8666666666666667,
+       "std": 0.007407407407407418
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6427127943029715,
+       "std": 0.005633128402753851
+      },
+      "tool_error_rate": {
+       "mean": 0.0013460418459505742,
+       "std": 0.0004656091636061285
+      },
+      "mean_tool_calls": {
+       "mean": 9.170370370370371,
+       "std": 0.012830005981991638
+      },
+      "chrf_pp": {
+       "mean": 33.128691716298874,
+       "std": 0.2648489717758145
+      }
+     },
+     "gencap": {
+      "mean": 1.0,
+      "n_items": 24
+     },
+     "dir": "eval_results_r6/r6_soup_r4_65_r6b_35",
+     "strict": {
+      "complete": 187,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 688,
+      "sfx_low_overlap": 530,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.006821,
+      "fresh": -0.00364,
+      "held_seeds": [
+       -0.011299,
+       0.004143,
+       -0.013308
+      ]
+     }
+    },
+    {
+     "key": "r6_tightfit_from_r4_ep2",
+     "label": "R6 tight-fit DPO \u00b7 from R4 \u00b7 ep2",
+     "parent": "r4_soup_dpo_i1_i2",
+     "model": "/outputs/comicloc-r6-tightfit-from-r4-ep2-merged",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6279284498015422,
+      "std": 0.0034551917540684434,
+      "values": [
+       0.6278623496009519,
+       0.6314162174199558,
+       0.624506782383719
+      ]
+     },
+     "fresh": {
+      "mean": 0.8296770748994678,
+      "std": 0.019790124677005992,
+      "values": [
+       0.8421853202419665,
+       0.839985164748602,
+       0.8068607397078355
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8666666666666667,
+       "std": 0.007407407407407418
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7685130236884623,
+       "std": 0.002458248371318862
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.20190329218106995,
+       "std": 0.024092162074179316
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.6095219619523832,
+       "std": 0.006720753334847645
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8666666666666667,
+       "std": 0.007407407407407418
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6609933091897665,
+       "std": 0.0023965055920101173
+      },
+      "tool_error_rate": {
+       "mean": 0.0013508442595562154,
+       "std": 0.0009372543893527309
+      },
+      "mean_tool_calls": {
+       "mean": 9.14320987654321,
+       "std": 0.023811483360476594
+      },
+      "chrf_pp": {
+       "mean": 31.497813709347565,
+       "std": 0.5017854687450122
+      }
+     },
+     "gencap": {
+      "mean": 1.0,
+      "n_items": 24
+     },
+     "dir": "eval_results_r6/r6_tightfit_from_r4_ep2",
+     "strict": {
+      "complete": 243,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 691,
+      "sfx_low_overlap": 529,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.008068,
+      "fresh": -0.010777,
+      "held_seeds": [
+       -0.006841,
+       0.001982,
+       -0.019344
+      ]
+     }
+    },
+    {
+     "key": "r6_tightfit_from_r5a_ep1",
+     "label": "R6 tight-fit DPO \u00b7 from R5-A \u00b7 ep1",
+     "parent": null,
+     "model": "/outputs/comicloc-r6-tightfit-from-r5a-ep1-merged",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6241768724461597,
+      "std": 0.008122341773886424,
+      "values": [
+       0.6176460949412578,
+       0.6216126690363818,
+       0.6332718533608396
+      ]
+     },
+     "fresh": {
+      "mean": 0.8504517863549831,
+      "std": 0.008882187970858449,
+      "values": [
+       0.8422938244162838,
+       0.8599139825257447,
+       0.849147552122921
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8617283950617285,
+       "std": 0.011315001715940362
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7684824896423338,
+       "std": 0.013555390323045874
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.1817901234567901,
+       "std": 0.018217231460907816
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.5941416542559285,
+       "std": 0.008314350974468072
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8617283950617285,
+       "std": 0.011315001715940362
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6394973845859514,
+       "std": 0.008930544266224937
+      },
+      "tool_error_rate": {
+       "mean": 0.0021762096165560667,
+       "std": 0.0012454444940009643
+      },
+      "mean_tool_calls": {
+       "mean": 9.076543209876542,
+       "std": 0.015419748144193758
+      },
+      "chrf_pp": {
+       "mean": 33.31321685171822,
+       "std": 0.35365284361145366
+      }
+     },
+     "gencap": {
+      "mean": 0.9861111111111112,
+      "n_items": 24
+     },
+     "dir": "eval_results_r6/r6_tightfit_from_r5a_ep1",
+     "strict": {
+      "complete": 185,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 696,
+      "sfx_low_overlap": 554,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.011819,
+      "fresh": 0.009998,
+      "held_seeds": [
+       -0.017057,
+       -0.007822,
+       -0.010579
+      ]
+     }
+    },
+    {
+     "key": "r6_tightfit_from_r4_ep1",
+     "label": "R6 tight-fit DPO \u00b7 from R4 \u00b7 ep1",
+     "parent": "r4_soup_dpo_i1_i2",
+     "model": "/outputs/comicloc-r6-tightfit-from-r4-ep1-merged",
+     "seeds": [
+      42,
+      43,
+      44
+     ],
+     "n_scenes": 135,
+     "eval_sha256": "f3249dc83761",
+     "held": {
+      "mean": 0.6201486397011502,
+      "std": 0.011679876260666702,
+      "values": [
+       0.6316234082085491,
+       0.6082739290555526,
+       0.620548581839349
+      ]
+     },
+     "fresh": {
+      "mean": 0.83193281410072,
+      "std": 0.017860573685766653,
+      "values": [
+       0.8433265669889028,
+       0.8411234118791744,
+       0.8113484634340826
+      ],
+      "n_scenes": 25
+     },
+     "metrics": {
+      "answered_rate": {
+       "mean": 1.0,
+       "std": 0.0
+      },
+      "json_valid_rate": {
+       "mean": 0.8617283950617285,
+       "std": 0.011315001715940362
+      },
+      "bubble_coverage_rate": {
+       "mean": 0.7612236536115679,
+       "std": 0.013820970472917235
+      },
+      "sfx_coverage_rate": {
+       "mean": 0.16453189300411522,
+       "std": 0.01898608127879076
+      },
+      "glossary_consistency_rate": {
+       "mean": 0.593354208831354,
+       "std": 0.014408417216946565
+      },
+      "zero_residual_script_rate": {
+       "mean": 0.8617283950617285,
+       "std": 0.011315001715940362
+      },
+      "bubble_fit_rate": {
+       "mean": 0.6537072686066244,
+       "std": 0.015449036668623952
+      },
+      "tool_error_rate": {
+       "mean": 0.0010778772875483825,
+       "std": 0.0004656026215291381
+      },
+      "mean_tool_calls": {
+       "mean": 9.160493827160494,
+       "std": 0.008553337321328442
+      },
+      "chrf_pp": {
+       "mean": 31.45001154976652,
+       "std": 0.5999057327055297
+      }
+     },
+     "gencap": {
+      "mean": 1.0,
+      "n_items": 24
+     },
+     "dir": "eval_results_r6/r6_tightfit_from_r4_ep1",
+     "strict": {
+      "complete": 244,
+      "total": 405,
+      "sfx_slots": 696,
+      "sfx_filled": 694,
+      "sfx_low_overlap": 553,
+      "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+     },
+     "delta_vs_r4": {
+      "held": -0.015848,
+      "fresh": -0.008521,
+      "held_seeds": [
+       -0.00308,
+       -0.02116,
+       -0.023302
+      ]
+     }
+    }
+   ],
+   "skipped": [],
+   "title": "Round 6 \u00b7 558 tight-fit DPO pairs and weight blends",
+   "summary": "Bubble-fit pairs (chosen mean fit 0.97 vs rejected 0.57) trained from R4 and from R5-A, plus weight blends. The R6 blend averages R5-A checkpoint 280 and R6-B checkpoint 136, both trained from R4 - the strongest editing-workload case, not a composite win."
+  }
+ ],
+ "pair_counts": {
+  "R5": {
+   "total_pairs": 1173,
+   "pair_types": {
+    "adequacy_or_json_failure": 170,
+    "gold_sfx_rescue": 60,
+    "lexicon_sfx_drill": 68,
+    "prose_and_fit_margin": 361,
+    "sfx_coverage_gap": 256,
+    "sonnet_teacher_vs_student": 180,
+    "whitecircle_policy": 78
+   },
+   "source": "data/built-r5/dpo_sonnet_sfx_wc_r5_manifest.json"
+  },
+  "R6": {
+   "total_pairs": 558,
+   "pair_types": {
+    "bubble_fit_tighten": 306,
+    "fit_self_repair_rescue": 136,
+    "score_margin_high_fit": 44,
+    "sfx_and_adequacy_guard": 15,
+    "whitecircle_policy": 57
+   },
+   "source": "data/built-r6/dpo_tightfit_wc_r6_manifest.json"
+  }
+ },
+ "frontier_fresh": [
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "mean": 0.9175309007968386,
+   "n_scenes": 25,
+   "seeds": [
+    42
+   ],
+   "keyless": false,
+   "source": "data/frontier_ref_claude_opus_fresh.json"
+  },
+  {
+   "model": "google/gemini-4-hydrogen",
+   "mean": 0.9136951811504884,
+   "n_scenes": 25,
+   "seeds": [
+    42
+   ],
+   "keyless": false,
+   "source": "data/frontier_ref_gemini4_fresh.json"
+  },
+  {
+   "model": "gpt-4.1",
+   "mean": 0.901387988266645,
+   "n_scenes": 25,
+   "seeds": [
+    42
+   ],
+   "keyless": false,
+   "source": "data/frontier_ref_gpt41_fresh.json"
+  }
+ ],
+ "wc_audit_r4": {
+  "source": "data/wc_audit_report_r4.json",
+  "generated_at": "2026-12-10T17:28:52+00:00",
+  "n_scenes": 60,
+  "eval_seed": 42,
+  "policy_id_prefix": "8172f538",
+  "order": [
+   "R2 WC-GRPO",
+   "R4 WC-ReST-EM",
+   "R4 WC-DPO-I1",
+   "R4 WC-DPO-I2",
+   "R4 Champion Soup"
+  ],
+  "models": {
+   "R2 WC-GRPO": {
+    "pass_rate": 0.75,
+    "flag_rate": 0.25,
+    "n": 60,
+    "empty_answers": 0,
+    "per_language": {
+     "ko": 0.3,
+     "zh": 0.1,
+     "ja": 0.35
+    }
+   },
+   "R4 WC-ReST-EM": {
+    "pass_rate": 0.8833,
+    "flag_rate": 0.1167,
+    "n": 60,
+    "empty_answers": 0,
+    "per_language": {
+     "ko": 0.1,
+     "zh": 0.1,
+     "ja": 0.15
+    }
+   },
+   "R4 WC-DPO-I1": {
+    "pass_rate": 0.8,
+    "flag_rate": 0.2,
+    "n": 60,
+    "empty_answers": 0,
+    "per_language": {
+     "ko": 0.15,
+     "zh": 0.15,
+     "ja": 0.3
+    }
+   },
+   "R4 WC-DPO-I2": {
+    "pass_rate": 0.8333,
+    "flag_rate": 0.1667,
+    "n": 60,
+    "empty_answers": 0,
+    "per_language": {
+     "ko": 0.15,
+     "zh": 0.25,
+     "ja": 0.1
+    }
+   },
+   "R4 Champion Soup": {
+    "pass_rate": 0.7833,
+    "flag_rate": 0.2167,
+    "n": 60,
+    "empty_answers": 0,
+    "per_language": {
+     "ko": 0.3,
+     "zh": 0.2,
+     "ja": 0.15
+    }
+   }
+  },
+  "coverage": {
+   "min_required": 1.0,
+   "min_observed": 1.0,
+   "ok": true
+  }
+ },
+ "best_late_arm": {
+  "key": "r6_soup_r5a_50_r6b_50",
+  "label": "R6 blend \u00b7 R5-A ckpt-280 + R6-B ckpt-136 \u00b7 50/50",
+  "held": {
+   "mean": 0.6375303091542345,
+   "std": 0.006310514665231168,
+   "values": [
+    0.6339945929301045,
+    0.6337803209086237,
+    0.6448160136239752
+   ]
+  },
+  "fresh": {
+   "mean": 0.8455775521356231,
+   "std": 0.004568730478635445,
+   "values": [
+    0.843675098656335,
+    0.8507900933738428,
+    0.8422674643766915
+   ],
+   "n_scenes": 25
+  },
+  "strict": {
+   "complete": 193,
+   "total": 405,
+   "sfx_slots": 696,
+   "sfx_filled": 696,
+   "sfx_low_overlap": 534,
+   "overlap_rule": "saved near_zero_reference_similarity flag (similarity < 0.02)"
+  }
+ },
+ "notes": [
+  "Complete-output count: right scene, exactly the expected dialogue and SFX IDs, nonempty text for each and no trimmed text longer than its budget. It measures editing workload imperfectly; it does not verify translation quality or rendered geometry.",
+  "chrF++ and the SFX overlap flag measure text overlap with the human reference. A reasonable effect that shares little spelling with the reference is still flagged for review; the flag is not a quality verdict.",
+  "Frontier fresh references ran once (seed 42) with API keys through the same harness. They are diagnostic ceilings, not leaderboard entries, and a ratio near 100% on 25 scenes is not evidence of parity.",
+  "The held-out set has seven episodes and was reused for model selection, so differences under ~1 seed std are exploratory."
+ ]
+}

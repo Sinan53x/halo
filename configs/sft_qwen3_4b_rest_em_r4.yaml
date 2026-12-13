@@ -1,0 +1,61 @@
+# ComicLoc-Agent round 4 stage 2: On-Policy ReST-EM LoRA-64 refinement on one GPU (Halo 1.3.0,
+# scripts/training/sft.py). Runs gentle low-LR refinement (2.5e-5, 2 epochs, cosine, 10 warmup steps)
+# over on-policy Best-of-K trajectories filtered by deterministic reward (+ optional live White Circle v2
+# policy PASS) mixed with clean gold fallback, prompt-injection demos, and 12% general replay.
+#
+# Every key below is declared by SFTScriptArguments, trl SFTConfig, ModelArguments, or ParallelismArguments.
+# Placeholder HF_NAMESPACE/DATASET_NAME is rendered before launch.
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+
+# --- Dataset ---
+dataset:
+- HF_NAMESPACE/comicloc-rest-em-v4
+conversation_field: messages
+tools_field: tools
+assistant_message_template: "<|im_start|>assistant\n"
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+num_train_epochs: 2.0
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 2.5e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+
+# --- Sequence Length & Packing ---
+max_length: 6144
+packing: true
+
+# --- Output ---
+output_dir: checkpoints/comicloc-r4-rest-em-qwen3-4b-lora
+eval_strategy: steps
+eval_steps: 30
+save_strategy: epoch
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4

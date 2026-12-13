@@ -1,0 +1,115 @@
+{
+  "artifacts_dir": "~/.cache/comicloc/distill_r4/comicloc-sft-v4",
+  "contamination_clean": true,
+  "counts": {
+    "train": 1103,
+    "validation": 127
+  },
+  "dataset": "Sinanxv/comicloc-sft-v4",
+  "distill": {
+    "gate_failure_reasons": {
+      "bubble_fit": 633,
+      "comicloc_score": 446,
+      "coverage": 606,
+      "glossary": 309,
+      "inadequate": 291,
+      "json_invalid": 291,
+      "no_tool_use": 91,
+      "residual_script": 291,
+      "reward_gate": 291,
+      "tool_errors": 159,
+      "turn_bloat": 299
+    },
+    "mean_distilled_comicloc_score": 0.8476,
+    "mean_distilled_turns": 4.485,
+    "mean_rollout_comicloc_score": 0.5383,
+    "pc_scenes": 473,
+    "rollouts": 946,
+    "rollouts_budget_skipped": 0,
+    "rollouts_error": 0,
+    "rollouts_ok": 946,
+    "rollouts_passing_gate": 153,
+    "scenes_distilled": 101,
+    "scenes_dropped_no_reference": 12,
+    "scenes_gold_fallback": 360,
+    "scenes_with_two_passing": 52,
+    "upsample_extra_distinct_trajectories": 52,
+    "upsample_extra_rows": 61,
+    "upsample_factor_on_kept": 1.604
+  },
+  "dry_run": false,
+  "gate": {
+    "max_turns": 5,
+    "min_bubble_coverage": 0.95,
+    "min_bubble_fit": 0.85,
+    "min_comicloc_score": 0.72,
+    "min_glossary": 0.9,
+    "min_tool_calls": 1
+  },
+  "generation": {
+    "max_new_tokens": 2048,
+    "temperature": 0.7,
+    "top_p": 0.8
+  },
+  "hub": {
+    "commit": "557561770f30ccce31edba1e48bcc8a372a7cf45",
+    "private": true,
+    "repo_id": "Sinanxv/comicloc-sft-v4",
+    "sha": "557561770f30ccce31edba1e48bcc8a372a7cf45"
+  },
+  "inputs": {
+    "pc_train_scenes": 473,
+    "r3_synthetic_by_lang": {
+      "ja": 106,
+      "ko": 107,
+      "zh": 107
+    },
+    "r3_synthetic_selected": 320,
+    "splits_used_for_rollouts": [
+      "train"
+    ],
+    "val_scenes": 132
+  },
+  "max_turns": 6,
+  "rollout_wall_seconds": 8.1,
+  "round": 4,
+  "seeds": [
+    101,
+    202
+  ],
+  "spend": {
+    "cache_hits_this_run": 4397,
+    "lifetime_spend_usd": 18.4855,
+    "max_spend_usd": 35.0,
+    "paid_calls_this_run": 0,
+    "prior_cached_spend_usd": 18.4855,
+    "this_run_spend_usd": 0.0,
+    "tokens_this_run": {}
+  },
+  "teacher": "gpt-4.1",
+  "train_stats": {
+    "adversarial_share": 0.117,
+    "by_distill_source": {
+      "gold_fallback": 360,
+      "gold_injection": 129,
+      "gold_r3_synthetic": 320,
+      "gpt-4.1": 162
+    },
+    "by_row_type": {
+      "adversarial_injection_train": 129,
+      "comicloc": 842,
+      "replay": 132
+    },
+    "max_turns": 5,
+    "mean_turns": 4.075,
+    "pc_rows": 522,
+    "pc_share_of_comic": 0.62,
+    "replay_share": 0.1197,
+    "rows": 1103,
+    "synthetic_rows": 320,
+    "turn_histogram": {
+      "4": 898,
+      "5": 73
+    }
+  }
+}

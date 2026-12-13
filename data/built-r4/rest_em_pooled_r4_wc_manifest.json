@@ -1,0 +1,91 @@
+{
+  "contamination": {
+    "clean": true,
+    "leaks": 0
+  },
+  "dataset_dir": "~/.cache/comicloc/rest_em/pooled_r4/dataset_wc",
+  "gate": {
+    "max_turns": 5,
+    "min_bubble_coverage": 0.9,
+    "min_bubble_fit": 0.7,
+    "min_comicloc_score": 0.75,
+    "min_glossary": 0.85,
+    "min_tool_calls": 1
+  },
+  "gate_failure_reasons": {
+    "bubble_fit": 4153,
+    "comicloc_score": 4433,
+    "coverage": 3878,
+    "glossary": 2122,
+    "inadequate": 994,
+    "json_invalid": 1029,
+    "residual_script": 1072,
+    "reward_gate": 994,
+    "schema": 112,
+    "tool_errors": 2921,
+    "turn_bloat": 370
+  },
+  "hub": {
+    "commit": "e855d3d54a61ef127f06b64177c5a61a1640c376",
+    "private": true,
+    "repo_id": "Sinanxv/comicloc-rest-em-v4-wc",
+    "sha": "e855d3d54a61ef127f06b64177c5a61a1640c376"
+  },
+  "mean_kept_comicloc_score": 0.8606,
+  "mean_kept_sfx_coverage": 0.597,
+  "mean_kept_turns": 4.0,
+  "mode": "wc",
+  "pc_scenes_gold_fallback": 286,
+  "pc_scenes_on_policy": 177,
+  "pc_upsample_extra": 89,
+  "rollout_files": [
+    "~/.cache/comicloc/rest_em/r2_wc40/rollouts.jsonl",
+    "~/.cache/comicloc/rest_em/r4_sft_ep1/rollouts.jsonl"
+  ],
+  "rollouts_loaded": 7130,
+  "synth_scenes_gold_fallback": 195,
+  "synth_scenes_on_policy": 45,
+  "tag": "pooled_r4",
+  "train_stats": {
+    "adversarial_share": 0.1047,
+    "by_distill_source": {
+      "gold_fallback": 286,
+      "gold_injection": 107,
+      "gold_synthetic_r3": 195,
+      "on_policy_rest_em_r4_wc": 311
+    },
+    "by_row_type": {
+      "adversarial_injection_train": 107,
+      "comicloc": 792,
+      "replay": 123
+    },
+    "max_turns": 5,
+    "mean_turns": 4.002,
+    "pc_rows": 552,
+    "pc_share_of_comic": 0.697,
+    "replay_share": 0.1204,
+    "rows": 1022,
+    "synthetic_rows": 240,
+    "turn_histogram": {
+      "4": 897,
+      "5": 2
+    }
+  },
+  "val_rows": 127,
+  "whitecircle": {
+    "cache_hits": 0,
+    "candidates_checked": 425,
+    "dry_run": false,
+    "enabled": true,
+    "errors": 0,
+    "events_sent": 1275,
+    "flag_rate": 0.1529,
+    "flagged": 65,
+    "live_checks": 425,
+    "max_events_in_1s": 3,
+    "pass_rate": 0.8471,
+    "passed": 360,
+    "requests": 425,
+    "retries": 0
+  }
+}

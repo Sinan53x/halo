@@ -1,0 +1,1754 @@
+{
+ "generated": "2026-12-08T23:18:58Z",
+ "pipeline": "comicloc.data.web_knowledge (Tavily discovery -> Firecrawl scrape -> offline distillation)",
+ "tavily": {
+  "endpoint": "https://api.tavily.com/search",
+  "search_depth": "advanced",
+  "n_queries": 15,
+  "n_ok": 15,
+  "credits_estimate": 30,
+  "usage_probe": {
+   "before": {
+    "key": {
+     "usage": 0,
+     "limit": null,
+     "search_usage": 0,
+     "crawl_usage": 0,
+     "extract_usage": 0,
+     "map_usage": 0,
+     "research_usage": 0
+    },
+    "account": {
+     "current_plan": "Researcher",
+     "plan_usage": 0,
+     "plan_limit": 1000,
+     "search_usage": 0,
+     "crawl_usage": 0,
+     "extract_usage": 0,
+     "map_usage": 0,
+     "research_usage": 0,
+     "paygo_usage": 0,
+     "paygo_limit": null
+    }
+   },
+   "after": {
+    "key": {
+     "usage": 0,
+     "limit": null,
+     "search_usage": 0,
+     "crawl_usage": 0,
+     "extract_usage": 0,
+     "map_usage": 0,
+     "research_usage": 0
+    },
+    "account": {
+     "current_plan": "Researcher",
+     "plan_usage": 0,
+     "plan_limit": 1000,
+     "search_usage": 0,
+     "crawl_usage": 0,
+     "extract_usage": 0,
+     "map_usage": 0,
+     "research_usage": 0,
+     "paygo_usage": 0,
+     "paygo_limit": null
+    }
+   }
+  },
+  "queries": [
+   {
+    "id": "ko_sfx_en",
+    "topic": "sfx",
+    "lang": "ko",
+    "query": "Korean onomatopoeia list manhwa webtoon sound effects with English meaning",
+    "timestamp": "2026-12-08T22:59:51Z",
+    "status": "ok",
+    "n_results": 8,
+    "response_time": 3.32,
+    "results": [
+     {
+      "url": "https://koreanling.com/korean-onomatopoeia-words-with-webtoons",
+      "title": "Korean Onomatopoeia Words With Webtoons! | Koreanling",
+      "score": 0.69678426
+     },
+     {
+      "url": "https://lingopie.com/blog/korean-onomatopoeia",
+      "title": "Korean Onomatopoeia: 80+ Sounds And Mimetic Words [Guide]",
+      "score": 0.648529281307785
+     },
+     {
+      "url": "https://www.topikguide.com/ultimate-list-of-korean-onomatopoeia-and-mimetic-words",
+      "title": "Ultimate list of Korean Onomatopoeia and mimetic words | TOPIK GUIDE",
+      "score": 0.6248930252768222
+     },
+     {
+      "url": "https://www.90daykorean.com/korean-onomatopoeia",
+      "title": "Korean Onomatopoeia Words You Will Love 의성어",
+      "score": 0.6159163935241108
+     },
+     {
+      "url": "https://www.scribd.com/document/978283978/Manhwa-SFX-Onomatopoeia",
+      "title": "Manhwa Onomatopoeia Guide | PDF",
+      "score": 0.6045575703258563
+     },
+     {
+      "url": "https://koreanwikiproject.com/wiki/Onomatopoeia",
+      "title": "Onomatopoeia - Korean Wiki Project",
+      "score": 0.5851091851401646
+     },
+     {
+      "url": "https://www.instagram.com/p/Dd0_dYfmcy6",
+      "title": "Ever paused mid-panel because you hit a sound effect you couldn't read? 📖✨ These 5 ...",
+      "score": 0.5716055909208104
+     },
+     {
+      "url": "https://www.asianlanguageschool.com/100-interesting-korean-onomatopoeia",
+      "title": "100 Interesting Korean Onomatopoeia",
+      "score": 0.5482353157067938
+     }
+    ]
+   },
+   {
+    "id": "ko_sfx_native",
+    "topic": "sfx",
+    "lang": "ko",
+    "query": "한국어 의성어 의태어 목록 뜻 예문",
+    "timestamp": "2026-12-08T22:59:55Z",
+    "status": "ok",
+    "n_results": 8,
+    "response_time": 5.58,
+    "results": [
+     {
+      "url": "http://waks.aks.ac.kr/extdata/project/2021/AKS-2021-KDA-1250004/AKS-2021-KDA-1250004_TEXT/pdf/07%20%ED%95%9C%EA%B5%AD%EC%96%B4%20%EC%86%8D%EC%9D%98%20%EB%AC%B8%ED%99%94%20%ED%83%90%EC%83%89_6%EC%A3%BC%EC%B0%A8.pdf",
+      "title": "06 한국어의 의성의태어",
+      "score": 0.7687332
+     },
+     {
+      "url": "https://namu.wiki/w/%ED%95%9C%EA%B5%AD%EC%96%B4%EC%9D%98%20%EC%9D%98%EC%84%B1%20%EC%9D%98%ED%83%9C%EC%96%B4",
+      "title": "한국어의 의성 의태어 - 나무위키",
+      "score": 0.7557839178696917
+     },
+     {
+      "url": "https://m.blog.naver.com/pso164/223447835106",
+      "title": "의태어 의성어 모음 (영어 + 한국어 예시 50개씩) : 네이버 블로그",
+      "score": 0.7415154580206073
+     },
+     {
+      "url": "https://m.blog.naver.com/pso164/222968068201",
+      "title": "의성어 의태어 뜻, 차이, 예시 모음 : 네이버 블로그",
+      "score": 0.7058259991377531
+     },
+     {
+      "url": "https://www.scribd.com/document/769079768/Exploring-Culture-Through-Korean-Language-w6-Trang",
+      "title": "Exploring Culture Through Korean Language - W6-Trang | PDF",
+      "score": 0.6979357410297038
+     },
+     {
+      "url": "https://m.blog.naver.com/wlgh113/222524367975",
+      "title": "재밌는 의성어 의태어 뜻과 모음 : 네이버 블로그",
+      "score": 0.6936925418737341
+     },
+     {
+      "url": "https://namu.wiki/w/%ED%95%9C%EA%B5%AD%EC%96%B4%EC%9D%98%20%EC%9D%98%EC%84%B1%20%EC%9D%98%ED%83%9C%EC%96%B4?uuid=e15a3694-408b-4c3d-b7b9-6b34ff402003",
+      "title": "한국어의 의성 의태어 (r469 판) - 나무위키",
+      "score": 0.6403012437713126
+     },
+     {
+      "url": "https://www.youtube.com/playlist?list=PL17RS26FCX9ZchY7ZrSiRVOB7bxFlpac2",
+      "title": "한국어 의성어와 의태어 - YouTube",
+      "score": 0.6328162239639403
+     }
+    ]
+   },
+   {
+    "id": "ko_mimetic_en",
+    "topic": "sfx",
+    "lang": "ko",
+    "query": "Korean mimetic words 의태어 list English translation romanization",
+    "timestamp": "2026-12-08T23:00:01Z",
+    "status": "ok",
+    "n_results": 8,
+    "response_time": 2.95,
+    "results": [
+     {
+      "url": "https://lingopie.com/blog/korean-onomatopoeia",
+      "title": "Korean Onomatopoeia: 80+ Sounds And Mimetic Words [Guide]",
+      "score": 0.7604728
+     },
+     {
+      "url": "https://www.90daykorean.com/mimetic-korean-words/comment-page-2",
+      "title": "Korean Mimetic Words - Fun Vocabulary You'll Love (의태어)",
+      "score": 0.5593803
+     },
+     {
+      "url": "https://www.howtostudykorean.com?p=26568",
+      "title": "Lesson 152: Korean mimetic words (의태어)",
+      "score": 0.552932
+     },
+     {
+      "url": "https://morningcalm.opened.ca/2021/11/20/korean-mimetic-verbs-%EC%9D%98%ED%83%9C%EC%96%B4-emphasizing-feelings-and-imagery-in-speech",
+      "title": "#8 Korean mimetic Verbs – 의태어 – emphasizing feelings and imagery in speech – morningcalm",
+      "score": 0.48982376
+     },
+     {
+      "url": "https://www.topikguide.com/ultimate-list-of-korean-onomatopoeia-and-mimetic-words",
+      "title": "Ultimate list of Korean Onomatopoeia and mimetic words | TOPIK GUIDE",
+      "score": 0.47055414
+     },
+     {
+      "url": "http://anseong.blogspot.com/2014/05/korean-linguistics-onomatopoeia-mimetic-words.html",
+      "title": "Andrew goes to Korea: Wishy-Washy Korean Onomatopoeia (의성어) and Mimetic Words (의태어)",
+      "score": 0.4702196
+     },
+     {
+      "url": "https://www.90daykorean.com/mimetic-korean-words",
+      "title": "Korean Mimetic Words - Fun Vocabulary You'll Love (의태어)",
+      "score": 0.44733956
+     },
+     {
+      "url": "https://www.howtostudykorean.com/unit-7/lessons-151-158/lesson-152",
+      "title": "Lesson 152: Korean mimetic words (의태어)",
+      "score": 0.4447155
+     }
+    ]
+   },
+   {
+    "id": "ko_speech_levels",
+    "topic": "register",
+    "lang": "ko",
+    "query": "Korean speech levels banmal haeyo hapsyo-che formality explained",
+    "timestamp": "2026-12-08T23:00:05Z",
+    "status": "ok",
+    "n_results": 8,
+    "response_time": 8.2,
+    "results": [
+     {
+      "url": "https://daebak.co/blogs/magazine/korean-honorifics-and-speech-levels-explained",
+      "title": "Korean Honorifics and Speech Levels Explained | Daebak",
+      "score": 0.83960253
+     },
+     {
+      "url": "https://www.koreanvalley.com/korean-grammar-blog/the-7-speech-levels-of-korean-explained",
+      "title": "The 7 Speech Levels of Korean Explained - KoreanValley",
+      "score": 0.8055198581059866
+     },
+     {
+      "url": "https://migaku.com/blog/korean/korean-informal-speech",
+      "title": "Korean Speech Levels: 반말 Guide (When to Use Informal)",
+      "score": 0.7808017458258192
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Korean_speech_levels",
+      "title": "Korean speech levels",
+      "score": 0.7787022001969774
+     },
+     {
+      "url": "https://migaku.com/blog/korean/korean-formal-vs-informal-speech",
+      "title": "Korean Formal vs Informal Speech: 7 Levels Explained",
+      "score": 0.7743160829145852
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Korean_speech_levels?oldformat=true",
+      "title": "Korean speech levels - Wikipedia",
+      "score": 0.7606124015362749
+     },
+     {
+      "url": "https://www.haniseoul.com/blogs/korean-speech-levels-and-honorifics-jondaenmal-guide",
+      "title": "The Ultimate Guide to Korean Honorifics and Informal Speech: Speech Levels and Formal Systems | HaniSeoul",
+      "score": 0.7355842738207972
+     },
+     {
+      "url": "https://alchetron.com/Korean-speech-levels",
+      "title": "Korean speech levels - Alchetron, The Free Social Encyclopedia",
+      "score": 0.7296614356016653
+     }
+    ]
+   },
+   {
+    "id": "ko_honorifics",
+    "topic": "register",
+    "lang": "ko",
+    "query": "translating Korean honorifics hyung oppa unnie sunbae -nim into English",
+    "timestamp": "2026-12-08T23:00:14Z",
+    "status": "ok",
+    "n_results": 8,
+    "response_time": 3.55,
+    "results": [
+     {
+      "url": "https://txdonut.com/korean-honorifics-age-culture-explained",
+      "title": "Korean Honorifics Guide: -ssi, -nim, Oppa, Hyung and Sunbae | Texas Donuts",
+      "score": 0.62623847
+     },
+     {
+      "url": "https://www.90daykorean.com/oppa-hyung-noona-unnie/comment-page-41",
+      "title": "Oppa, Hyung, Noona, Unnie – Korean Titles Explained",
+      "score": 0.6246221702581358
+     },
+     {
+      "url": "https://www.learnningtree.com/post/meaning-of-oppa-hyung-unnie-noona-sunbaenim-and-more",
+      "title": "Meaning of Oppa, Hyung, Unnie, Noona, Sunbaenim and more!!",
+      "score": 0.6148675745492166
+     },
+     {
+      "url": "https://k-name.info/culture/korean-titles-oppa-unnie-sunbae",
+      "title": "Oppa, Unnie, Hyung, Sunbae: Korean Titles Explained by a Korean | K-Name",
+      "score": 0.5973838477006218
+     },
+     {
+      "url": "https://www.hilokal.com/blog/difference-between-hyung-oppa-noona-unnie",
+      "title": "Oppa, Hyung, Unnie, Noona - What are the Differences?",
+      "score": 0.5848641207354714
+     },
+     {
+      "url": "https://www.koreatoolhub.com/blog/korean-honorifics-kdrama-guide",
+      "title": "Oppa, Sunbae, Imo: Korean Honorifics in K-Dramas, Explained",
+      "score": 0.5560422286288698
+     },
+     {
+      "url": "https://k-crush.com/korean-honorifics-oppa-unnie-hyung-noona",
+      "title": "Korean Honorifics: Oppa, Unnie, Hyung and Noona - K-Crush",
+      "score": 0.5487175208299824
+     },
+     {
+      "url": "https://havenunchi.com/words/korean-honorifics-explained",
+      "title": "Korean Honorifics Explained — Oppa, Unnie, Hyung, Noona & More · Have Nunchi",
+      "score": 0.5365663611631171
+     }
+    ]
+   },
+   {
+    "id": "ja_sfx_list",
+    "topic": "sfx",
+    "lang": "ja",
+    "query": "Japanese manga sound effects giongo gitaigo list English translation",
+    "timestamp": "2026-12-08T23:00:18Z",
+    "status": "ok",
+    "n_results": 8,
+    "response_time": 4.36,
+    "results": [
+     {
+      "url": "https://www.mangaka.app/blogs/ultimate-guide-manga-sound-effects-onomatopoeia-styling",
+      "title": "Manga Sound Effects & Japanese Onomatopoeia List: SFX Translation & Styling — Mangaka Blog",
+      "score": 0.7992857
+     },
+     {
+      "url": "https://medium.com/@peterslab/japanese-manga-sound-effects-cheat-sheet-40-sfx-and-what-they-actually-mean-2026-1c13a022db77",
+      "title": "Medium",
+      "score": 0.7402951087132326
+     },
+     {
+      "url": "https://wakokujp.com/manga-sound-effects",
+      "title": "How to Read Manga Sound Effects Like a Pro | Wakoku",
+      "score": 0.7155539983591519
+     },
+     {
+      "url": "https://gootaku.com/blog/japanese-manga-sfx-onomatopoeia-guide",
+      "title": "Manga Sound Effects List: 60+ Japanese Onomatopoeia | Gootaku",
+      "score": 0.7022578725379497
+     },
+     {
+      "url": "https://www.anlp.jp/proceedings/annual_meeting/2024/pdf_dir/D1-5.pdf",
+      "title": "[PDF] Focusing on Onomatopoeia in Japanese Shonen Manga",
+      "score": 0.6901955542255216
+     },
+     {
+      "url": "https://soundofcomics.sdsu.edu/sound-effects/2",
+      "title": "Sound Effects | Sound of Comics",
+      "score": 0.6831685611131548
+     },
+     {
+      "url": "https://ai-manga-translator.com/blog/manga-translation-glossary",
+      "title": "The Manga Translation Glossary: 50 Terms Every Reader and Translator Should Know | AI Manga Translator",
+      "score": 0.6801201738966227
+     },
+     {
+      "url": "https://texttomanga.com/tools/japanese-sfx-dictionary",
+      "title": "Japanese Manga SFX Dictionary — 40+ Katakana Sound Effects (Giongo & Gitaigo)",
+      "score": 0.6622335119722693
+     }
+    ]
+   },
+   {
+    "id": "ja_sfx_dictionary",
+    "topic": "sfx",
+    "lang": "ja",
+    "query": "manga SFX dictionary onomatopoeia meaning English equivalent",
+    "timestamp": "2026-12-08T23:00:23Z",
+    "status": "ok",
+    "n_results": 8,
+    "response_time": 2.7,
+    "results": [
+     {
+      "url": "https://www.mangaka.app/blogs/ultimate-guide-manga-sound-effects-onomatopoeia-styling",
+      "title": "Manga Sound Effects & Japanese Onomatopoeia List: SFX Translation & Styling — Mangaka Blog",
+      "score": 0.7509182
+     },
+     {
+      "url": "https://gootaku.com/blog/japanese-manga-sfx-onomatopoeia-guide",
+      "title": "Manga Sound Effects List: 60+ Japanese Onomatopoeia | Gootaku",
+      "score": 0.6731337242620692
+     },
+     {
+      "url": "https://medium.com/@peterslab/japanese-manga-sound-effects-cheat-sheet-40-sfx-and-what-they-actually-mean-2026-1c13a022db77",
+      "title": "Medium",
+      "score": 0.6474341632353997
+     },
+     {
+      "url": "https://www.starkeith.net/coredump/2010/12/31/sound-effects-in-manga",
+      "title": "Sound Effects (Onomatopoeia) in Manga – Core Dump",
+      "score": 0.6249955919823744
+     },
+     {
+      "url": "https://www.boomlibrary.com/blog/trivia-manga-sfx",
+      "title": "[TRIVIA] Manga SFX Glossary | BOOM Library",
+      "score": 0.5919139333604495
+     },
+     {
+      "url": "https://noveltranslator.com/translate-image/japanese-to-english-manga-translator",
+      "title": "Japanese to English Manga Translator | Novel Translator",
+      "score": 0.5785303038878503
+     },
+     {
+      "url": "https://mangastudies.spacekoala.com/sfx.html",
+      "title": "Manga SFX Glossary: Onomatopoeia & Mimesis Translation",
+      "score": 0.5562610789728843
+     },
+     {
+      "url": "https://www1.nbu.ac.jp/~tosyo/bulletin/52-1/52-1-17.pdf",
+      "title": "https://www1.nbu.ac.jp/~tosyo/bulletin/52-1/52-1-17.pdf",
+      "score": 0.5504223243434647
+     }
+    ]
+   },
+   {
+    "id": "ja_honorifics",
+    "topic": "register",
+    "lang": "ja",
+    "query": "Japanese honorifics san kun chan sama senpai translation localization",
+    "timestamp": "2026-12-08T23:00:26Z",
+    "status": "ok",
+    "n_results": 8,
+    "response_time": 3.0,
+    "results": [
+     {
+      "url": "https://bondlingo.tv/blog/honorifics-how-to-use-them-like-a-normal-person",
+      "title": "10 Ways to Use Japanese Honorifics :San Kun Chan Sama Senpai",
+      "score": 0.7426084
+     },
+     {
+      "url": "https://blog.lingodeer.com/japanese-honorifics",
+      "title": "Japanese Honorifics: San or Chan?",
+      "score": 0.7341350571458566
+     },
+     {
+      "url": "https://ai-manga-translator.com/blog/manga-honorifics-explained",
+      "title": "Manga Honorifics Explained: -san, -kun, -chan, -senpai and How Translators Handle Them | AI Manga Translator",
+      "score": 0.7178369156281498
+     },
+     {
+      "url": "https://hanabira.org/blog/japanese-honorifics-san-kun-chan-sama",
+      "title": "Japanese Honorifics: San, Kun, Chan, Sama Explained | Hanabira",
+      "score": 0.7020107809136285
+     },
+     {
+      "url": "https://www.japaninsides.com/japanese-honorifics-san-sama-kun-chan-55810",
+      "title": "Japanese Honorifics: What San, Sama, Kun and Chan Mean | Japan Inside",
+      "score": 0.6818568915700449
+     },
+     {
+      "url": "https://www.kanpai-japan.com/learn-japanese/titles-honorifics-san-kun-chan-senpai",
+      "title": "Titles and Honorifics in Japanese (san, kun, chan, senpai…)",
+      "score": 0.674046573568002
+     },
+     {
+      "url": "https://owlcation.com/humanities/san-chan-sama-or-kun-an-essential-guide-to-japanese-honorifics",
+      "title": "San, Chan, Sama, or Kun? A Guide to Japanese Honorifics - Owlcation",
+      "score": 0.6671597897388221
+     },
+     {
+      "url": "https://kodawari-sensei.com/en/blog/japanese-honorifics",
+      "title": "Japanese Honorifics List: San, Chan, Kun, Sama and More",
+      "score": 0.6471276821228283
+     }
+    ]
+   },
+   {
+    "id": "en_lettering",
+    "topic": "lettering",
+    "lang": "multi",
+    "query": "comic book lettering sound effects conventions onomatopoeia English guide",
+    "timestamp": "2026-12-08T23:00:30Z",
+    "status": "ok",
+    "n_results": 8,
+    "response_time": 2.75,
+    "results": [
+     {
+      "url": "https://www.rascalscomics.com/onomatopoeia-in-comics",
+      "title": "Onomatopoeia in comics",
+      "score": 0.7540105
+     },
+     {
+      "url": "https://personalizedcomics.com/blog/sound-effects-in-comics",
+      "title": "Sound Effects in Comics: A Complete Design Guide",
+      "score": 0.7134895956007459
+     },
+     {
+      "url": "https://www.quora.com/What-are-some-examples-of-onomatopoeia-used-in-comics",
+      "title": "What are some examples of onomatopoeia used in comics? - Quora",
+      "score": 0.6910723666243249
+     },
+     {
+      "url": "https://livecomics.to/comic-book-sound-effects",
+      "title": "Comic book sound effects list: words and what they mean | LiveComics",
+      "score": 0.6804837483632875
+     },
+     {
+      "url": "https://authorwings.com/guides/comic-book-lettering",
+      "title": "Comic Book Lettering: Fonts, Balloons and Rules (2026)",
+      "score": 0.6545943724530732
+     },
+     {
+      "url": "https://trykaiwa.com/blog/english-onomatopoeia-sound-effects-2026",
+      "title": "English Onomatopoeia: 20 Must-Know Sound Effects | Kaiwa Blog",
+      "score": 0.6414345981747543
+     },
+     {
+      "url": "https://www.screenweaver.ai/blog/adapting-comic-book-screenplay-onomatopoeias-splash-pages",
+      "title": "Comic Book to Screenplay: Sound Effects and Splash Pages",
+      "score": 0.6306350524067282
+     },
+     {
+      "url": "https://edukatesg.com/2026/09/18/translate-onomatopoeia-sound-symbolic-words-sound-sensation-effect-across-languages",
+      "title": "Translate Onomatopoeia & Sound-Symbolic Words Across Languages",
+      "score": 0.6110176849941171
+     }
+    ]
+   },
+   {
+    "id": "zh_onomatopoeia",
+    "topic": "sfx",
+    "lang": "zh",
+    "query": "Chinese onomatopoeia list 拟声词 pinyin English equivalent",
+    "timestamp": "2026-12-08T23:00:34Z",
+    "status": "ok",
+    "n_results": 8,
+    "response_time": 5.13,
+    "results": [
+     {
+      "url": "https://chineselanguageguide.com/chinese-grammar/onomatopoeia",
+      "title": "Onomatopoeia In Chinese: Animal And Other Mimetic Words",
+      "score": 0.7272012
+     },
+     {
+      "url": "https://lingopie.com/blog/chinese-onomatopoeia",
+      "title": "Chinese Onomatopoeia: 30+ Sound Words And What They Mean [Guide]",
+      "score": 0.6861087962539358
+     },
+     {
+      "url": "https://www.chinesepod.com/lesson/0491/chinese-onomatopoeia",
+      "title": "Chinese Onomatopoeia | ChinesePod",
+      "score": 0.6552493339670173
+     },
+     {
+      "url": "https://www.quora.com/Are-there-sound-words-onomatopoeia-in-Chinese-like-buzz-and-atchoo-as-the-sounds-of-a-fly-and-a-sneeze",
+      "title": "Are there 'sound words' (onomatopoeia) in Chinese like 'buzz' and 'atchoo' as the sounds of a fly and a sneeze? - Quora",
+      "score": 0.6286860341303608
+     },
+     {
+      "url": "https://ltl-school.com/chinese-onomatopoeia",
+      "title": "Chinese Onomatopoeia | From “Bang” to “Woof Woof” The Complete List",
+      "score": 0.614602120609993
+     },
+     {
+      "url": "https://www.ltl-shanghai.com/chinese-onomatopoeia",
+      "title": "Chinese Onomatopoeia | From “Bang” to “Woof Woof” The Complete List",
+      "score": 0.6066126262435083
+     },
+     {
+      "url": "https://www.fluentu.com/blog/chinese/onomatopoeia-chinese",
+      "title": "The Complete Guide to Onomatopoeia in Chinese | FluentU",
+      "score": 0.5892738463405198
+     },
+     {
+      "url": "https://confusedlaowai.com/2012/06/onomatopoeia-chinese",
+      "title": "Onomatopoeia in Chinese | Confused Laowai",
+      "score": 0.579683133678518
+     }
+    ]
+   },
+   {
+    "id": "zh_cultivation",
+    "topic": "wuxia",
+    "lang": "zh",
+    "query": "xianxia cultivation terms glossary dantian qi meridians foundation establishment",
+    "timestamp": "2026-12-08T23:00:39Z",
+    "status": "ok",
+    "n_results": 8,
+    "response_time": 1.88,
+    "results": [
+     {
+      "url": "https://www.royalroad.com/fiction/14662/the-immortal-dungeon/chapter/169630/glossary-of-common-xianxia-terms",
+      "title": "Glossary of Common Xianxia Terms - The Immortal Dungeon",
+      "score": 0.8143483
+     },
+     {
+      "url": "https://immortalmountain.wordpress.com/glossary/wuxia-xianxia-xuanhuan-terms",
+      "title": "Glossary of Terms in Wuxia, Xianxia & Xuanhuan Novels | Immortal Mountain",
+      "score": 0.8013566975591199
+     },
+     {
+      "url": "https://vsbattles.fandom.com/wiki/User_blog:Muchacho_mrm/Glossary_of_Terms_in_Wuxia,_Xianxia_%26_Xuanhuan_Novels",
+      "title": "User blog:Muchacho mrm/Glossary of Terms in Wuxia, Xianxia & Xuanhuan Novels | VS Battles Wiki | Fandom",
+      "score": 0.7874924199673019
+     },
+     {
+      "url": "https://wuxiatales.com/guides/xianxia-101",
+      "title": "Xianxia 101: Newcomer's Index to Cultivation Novels",
+      "score": 0.7797323973514934
+     },
+     {
+      "url": "https://read.teanovel.com/blog/ai-translation-xianxia-cultivation-terms",
+      "title": "AI Translation for Xianxia Cultivation Terms: A 2026 Survival Guide | TeaNovel",
+      "score": 0.766076273404331
+     },
+     {
+      "url": "https://www.wuxiaworld.com/page/general-glossary-of-terms",
+      "title": "General Glossary of Terms",
+      "score": 0.7639324645911416
+     },
+     {
+      "url": "https://epubcultivation.world/glossary.php",
+      "title": "Cultivation Glossary & FAQ 2025 | 50+ Xianxia Terms Explained",
+      "score": 0.7532431029973645
+     },
+     {
+      "url": "https://blog.langtrack.app/posts/chinese-cultivation-xianxia-vocabulary-glossary",
+      "title": "Xianxia Glossary: Chinese Cultivation Terms with Pinyin",
+      "score": 0.745615086773818
+     }
+    ]
+   },
+   {
+    "id": "zh_wuxia_address",
+    "topic": "wuxia",
+    "lang": "zh",
+    "query": "wuxia terms of address shixiong shijie shifu sect elder glossary",
+    "timestamp": "2026-12-08T23:00:42Z",
+    "status": "ok",
+    "n_results": 8,
+    "response_time": 2.17,
+    "results": [
+     {
+      "url": "https://wuxiasociety.com/shixiong",
+      "title": "Shixiong | 师兄 – Wuxia Terms | WuxiaSociety",
+      "score": 0.84834504
+     },
+     {
+      "url": "https://wuxiasociety.com/shixiong.html",
+      "title": "Shixiong | 师兄 – Wuxia Terms | WuxiaSociety",
+      "score": 0.8430322562099684
+     },
+     {
+      "url": "https://high-pot-in-noose.tumblr.com/post/674000349729898496/terms-you-might-want-to-know-for-your",
+      "title": "Moose, Noose, Mongoose ✌ — Terms You Might Want To Know For Your...",
+      "score": 0.8120921560322918
+     },
+     {
+      "url": "https://wuxiasociety.com/honorifics",
+      "title": "Honorifics and forms of address | 尊称 – Jin Yong | WuxiaSociety",
+      "score": 0.7855482713735682
+     },
+     {
+      "url": "https://immortalmountain.wordpress.com/glossary/terms-of-address",
+      "title": "Terms of Address in Wuxia, Xianxia & Xuanhuan Novels | Immortal Mountain",
+      "score": 0.7699929226467735
+     },
+     {
+      "url": "https://www.tumblr.com/high-pot-in-noose/674000349729898496/terms-you-might-want-to-know-for-your",
+      "title": "Terms You Might Want To Know For Your Wuxia/Xianxia Fic – @high-pot-in-noose on Tumblr",
+      "score": 0.768793844291096
+     },
+     {
+      "url": "https://www.tumblr.com/m0dernchr0n1cles/796880860515270658",
+      "title": "Terms You Might Want To Know For Your Wuxia/Xianxia Fic – @m0dernchr0n1cles on Tumblr",
+      "score": 0.7638016265377571
+     },
+     {
+      "url": "https://www.wuxiaworld.com/page/wuxia-xianxia-terms-of-address",
+      "title": "Wuxia-Xianxia Terms of Address",
+      "score": 0.7633656305392971
+     }
+    ]
+   },
+   {
+    "id": "ko_murim",
+    "topic": "wuxia",
+    "lang": "ko",
+    "query": "murim manhwa terms glossary 무림 sect martial arts meaning",
+    "timestamp": "2026-12-08T23:00:45Z",
+    "status": "ok",
+    "n_results": 8,
+    "response_time": 3.6,
+    "results": [
+     {
+      "url": "https://www.chapterbrief.net/blog/what-is-murim-manhwa-explained",
+      "title": "Murim Meaning: What Is Murim in Manhwa? (무림) Explained",
+      "score": 0.8003801
+     },
+     {
+      "url": "https://noveltranslator.com/translate-image/guides/manhwa-murim",
+      "title": "Murim Manhwa Translation Guide | Novel Translator",
+      "score": 0.7851678667810594
+     },
+     {
+      "url": "https://noveltranslator.com/translate-image/guides/manhwa-martial-arts",
+      "title": "Martial Arts Manhwa Translation Guide: Korean to English | Novel Translator",
+      "score": 0.771501723023587
+     },
+     {
+      "url": "https://manhwacodex.com/blog/What-isMurim-in-Manhwa",
+      "title": "What is Murim in Manhwa? - ManhwaCodex",
+      "score": 0.7504376350295667
+     },
+     {
+      "url": "https://theiconsorigin.blogspot.com/2026/10/manhwa-terms-explained-murim-regression.html",
+      "title": "Manhwa Terms Explained: Murim, Regression, Reincarnation, System & More",
+      "score": 0.7263403784663108
+     },
+     {
+      "url": "https://www.novelbrief.com/blog/what-is-murim-explained",
+      "title": "What Is Murim? Korean Martial Arts Fiction Explained",
+      "score": 0.7058854923968854
+     },
+     {
+      "url": "https://comistitch.com/blog/manhwa-tropes-explained",
+      "title": "Manhwa Tropes Explained: Regressors, Murim, Systems & More",
+      "score": 0.6972563217102624
+     },
+     {
+      "url": "https://blog.hullo.dating/murim-explained-martial-arts-fantasy",
+      "title": "Murim Explained: Why Martial Arts Fantasy Is Trending Again",
+      "score": 0.6969325348198285
+     }
+    ]
+   },
+   {
+    "id": "zh_chengyu",
+    "topic": "wuxia",
+    "lang": "zh",
+    "query": "common Chinese chengyu idioms meaning English translation list",
+    "timestamp": "2026-12-08T23:00:49Z",
+    "status": "ok",
+    "n_results": 8,
+    "response_time": 1.9,
+    "results": [
+     {
+      "url": "https://www.lrec-conf.org/proceedings/lrec2014/pdf/462_Paper.pdf",
+      "title": "Identifying Idioms in Chinese Translations",
+      "score": 0.7989722
+     },
+     {
+      "url": "https://hillslearning.com/articles/chengyu-chinese-idioms",
+      "title": "Chinese Idioms - Chengyu - Cultural Icons and Hanzi",
+      "score": 0.7956313047311985
+     },
+     {
+      "url": "https://www.thelanguageisland.com/2017/01/20/chengyu-chinese-idioms-2",
+      "title": "Chengyu: Chinese Idioms - The Language Island",
+      "score": 0.7925803958278884
+     },
+     {
+      "url": "https://www.travelchinacheaper.com/chinese-idioms",
+      "title": "Chinese Idioms: 21 Useful Chengyu (in Chinese and English)",
+      "score": 0.7626711642740136
+     },
+     {
+      "url": "https://www.writtenchinese.com/10-useful-chinese-chengyu-and-idioms-for-beginners",
+      "title": "10 Useful Chinese Chengyu and Idioms for Beginners",
+      "score": 0.7430280726110695
+     },
+     {
+      "url": "https://www.pimsleur.com/blog/chinese-idioms",
+      "title": "Chinese Idioms: Essential Chengyu and Their Meanings",
+      "score": 0.7256873436112887
+     },
+     {
+      "url": "https://www.cjk.org/data/chinese/general/chinese-english-database-chengyu",
+      "title": "Chinese-English Database of Chengyu - The CJK Dictionary Institute, Inc.",
+      "score": 0.6961972907045664
+     },
+     {
+      "url": "https://www.vocabhacker.com/blog/chinese/a-guide-to-chengyu-for-chinese-learners",
+      "title": "Chinese four character idioms: a guide to Chengyu for Chinese learners",
+      "score": 0.6828777297315067
+     }
+    ]
+   },
+   {
+    "id": "pc_translation",
+    "topic": "peppercarrot",
+    "lang": "multi",
+    "query": "Pepper&Carrot translation documentation contribute translate episode",
+    "timestamp": "2026-12-08T23:00:52Z",
+    "status": "ok",
+    "n_results": 8,
+    "response_time": 3.87,
+    "results": [
+     {
+      "url": "https://www.peppercarrot.com/no/documentation/010_Translate_the_comic.html",
+      "title": "010_Translate_the_comic - Documentation - Pepper&Carrot",
+      "score": 0.83346015
+     },
+     {
+      "url": "https://www.peppercarrot.com/jz/documentation/010_Translate_the_comic.html",
+      "title": "010_Translate_the_comic - Documentation - Pepper&Carrot",
+      "score": 0.8299449455050143
+     },
+     {
+      "url": "https://www.peppercarrot.com/gb/documentation/010_Translate_the_comic.html",
+      "title": "010_Translate_the_comic - Documentation - Pepper&Carrot",
+      "score": 0.8254200784205763
+     },
+     {
+      "url": "https://www.peppercarrot.com/ms/documentation/010_Translate_the_comic.html",
+      "title": "010_Translate_the_comic - Documentation - Pepper&Carrot",
+      "score": 0.8214346334436434
+     },
+     {
+      "url": "https://www.peppercarrot.com/da/documentation/010_Translate_the_comic.html",
+      "title": "010_Translate_the_comic - Documentation - Pepper&Carrot",
+      "score": 0.8152194704095858
+     },
+     {
+      "url": "https://www.peppercarrot.com/go/documentation/010_Translate_the_comic.html",
+      "title": "010_Translate_the_comic - Documentation - Pepper&Carrot",
+      "score": 0.8108830838967769
+     },
+     {
+      "url": "https://www.peppercarrot.com/fi/documentation/010_Translate_the_comic.html",
+      "title": "010_Translate_the_comic - Documentation - Pepper&Carrot",
+      "score": 0.8037317100947626
+     },
+     {
+      "url": "https://www.peppercarrot.com/pt/documentation/010_Translate_the_comic.html",
+      "title": "010_Translate_the_comic - Documentation - Pepper&Carrot",
+      "score": 0.799779873268328
+     }
+    ]
+   }
+  ]
+ },
+ "firecrawl": {
+  "endpoint": "https://api.firecrawl.dev/v1/scrape",
+  "formats": [
+   "markdown"
+  ],
+  "n_pages": 48,
+  "n_ok": 47,
+  "n_error": 1,
+  "remaining_credits_before": 11019,
+  "remaining_credits_after": 10967,
+  "credits_used": 52,
+  "credits_note": "Cumulative across runs (1 credit per scrape). Superseded scrapes were re-selected away by later dedupe rules but still cost credits.",
+  "superseded_scrapes": [
+   "https://en.wikipedia.org/wiki/Korean_speech_levels?oldformat=true",
+   "https://www.peppercarrot.com/en/documentation/010_Translation.html",
+   "https://www.peppercarrot.com/jz/documentation/010_Translate_the_comic.html",
+   "https://www.peppercarrot.com/no/documentation/010_Translate_the_comic.html",
+   "https://www.quora.com/Are-there-sound-words-onomatopoeia-in-Chinese-like-buzz-and-atchoo-as-the-sounds-of-a-fly-and-a-sneeze"
+  ],
+  "pages": [
+   {
+    "url": "https://www.peppercarrot.com/en/documentation/010_Translate_the_comic.html",
+    "topic": "peppercarrot",
+    "lang": "multi",
+    "query_id": "seed",
+    "domain": "peppercarrot.com",
+    "status": "ok",
+    "chars": 20341,
+    "sha256": "f67231490ec64e2260be7867ccacd8f58b293619685594f8ec88bbab0bc57918",
+    "title": "010_Translate_the_comic - Documentation - Pepper&Carrot",
+    "license": "CC-BY-4.0",
+    "archived_path": "data/knowledge/archive/peppercarrot_com_ac1056a089eb4da9.md",
+    "timestamp": "2026-12-08T23:02:42Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://www.peppercarrot.com/en/license/index.html",
+    "topic": "peppercarrot",
+    "lang": "multi",
+    "query_id": "seed",
+    "domain": "peppercarrot.com",
+    "status": "ok",
+    "chars": 32724,
+    "sha256": "98381fc5469bafe2dc59a2f56c076d020b0f5ecd30730dc22d815469b6b63b0e",
+    "title": "About - Pepper&Carrot",
+    "license": "CC-BY-4.0",
+    "archived_path": "data/knowledge/archive/peppercarrot_com_9c7e57904ced40a5.md",
+    "timestamp": "2026-12-08T23:00:58Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Korean_speech_levels",
+    "topic": "register",
+    "lang": "ko",
+    "query_id": "seed",
+    "domain": "en.wikipedia.org",
+    "status": "ok",
+    "chars": 27199,
+    "sha256": "53e1c75f1edce09de6a0a4c4635537a29371ea0818b0cb42ab6c2ec3d3b55c85",
+    "title": "Korean speech levels - Wikipedia",
+    "license": "CC-BY-SA-4.0",
+    "archived_path": "data/knowledge/archive/en_wikipedia_org_fa962bba6115ecb4.md",
+    "timestamp": "2026-12-08T23:01:00Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Korean_honorifics",
+    "topic": "register",
+    "lang": "ko",
+    "query_id": "seed",
+    "domain": "en.wikipedia.org",
+    "status": "ok",
+    "chars": 46808,
+    "sha256": "05bd0cfba44cc07de1aafde7cf1db78b4aa467f5de5149983fdbadd22855fc98",
+    "title": "Korean honorifics - Wikipedia",
+    "license": "CC-BY-SA-4.0",
+    "archived_path": "data/knowledge/archive/en_wikipedia_org_79a90d3cd006c431.md",
+    "timestamp": "2026-12-08T23:01:01Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Japanese_honorifics",
+    "topic": "register",
+    "lang": "ja",
+    "query_id": "seed",
+    "domain": "en.wikipedia.org",
+    "status": "ok",
+    "chars": 85675,
+    "sha256": "5016eb0543b6a2268eb7db07374e0f9ef63021f8db61b842529ada3fc4266a00",
+    "title": "Japanese honorifics - Wikipedia",
+    "license": "CC-BY-SA-4.0",
+    "archived_path": "data/knowledge/archive/en_wikipedia_org_d3080eac5545d1cc.md",
+    "timestamp": "2026-12-08T23:01:05Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Japanese_sound_symbolism",
+    "topic": "sfx",
+    "lang": "ja",
+    "query_id": "seed",
+    "domain": "en.wikipedia.org",
+    "status": "ok",
+    "chars": 37326,
+    "sha256": "d082f67cf999b525b580a7249c7646db85ff85d275c4928a76c1b23c08be79b5",
+    "title": "Japanese sound symbolism - Wikipedia",
+    "license": "CC-BY-SA-4.0",
+    "archived_path": "data/knowledge/archive/en_wikipedia_org_8e57dba8e31eb05d.md",
+    "timestamp": "2026-12-08T23:01:06Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Chinese_honorifics",
+    "topic": "register",
+    "lang": "zh",
+    "query_id": "seed",
+    "domain": "en.wikipedia.org",
+    "status": "ok",
+    "chars": 118165,
+    "sha256": "034306ed8a91ca72a316df5073e79c088ea2ce9ce5675b2fec4378c9de214daf",
+    "title": "Chinese honorifics - Wikipedia",
+    "license": "CC-BY-SA-4.0",
+    "archived_path": "data/knowledge/archive/en_wikipedia_org_ecd477b8487db305.md",
+    "timestamp": "2026-12-08T23:01:09Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Cross-linguistic_onomatopoeias",
+    "topic": "sfx",
+    "lang": "multi",
+    "query_id": "seed",
+    "domain": "en.wikipedia.org",
+    "status": "ok",
+    "chars": 279001,
+    "sha256": "94fb845c47fd10e81f8fed645b30e1d52601c52951e8c3c6e95f1335c9f91fd6",
+    "title": "Cross-linguistic onomatopoeias - Wikipedia",
+    "license": "CC-BY-SA-4.0",
+    "archived_path": "data/knowledge/archive/en_wikipedia_org_6b826bcdf9e87b78.md",
+    "timestamp": "2026-12-08T23:02:43Z",
+    "error": null,
+    "contributed_sfx": 140,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Wuxia",
+    "topic": "wuxia",
+    "lang": "zh",
+    "query_id": "seed",
+    "domain": "en.wikipedia.org",
+    "status": "ok",
+    "chars": 183182,
+    "sha256": "13283bbe544ad6ad0044a2d5715100c209140607ef0b379508ceaf714ab23207",
+    "title": "Wuxia - Wikipedia",
+    "license": "CC-BY-SA-4.0",
+    "archived_path": "data/knowledge/archive/en_wikipedia_org_f1f2006edcee61ef.md",
+    "timestamp": "2026-12-08T23:02:54Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 7
+   },
+   {
+    "url": "https://daebak.co/blogs/magazine/korean-honorifics-and-speech-levels-explained",
+    "topic": "register",
+    "lang": "ko",
+    "query_id": "ko_speech_levels",
+    "domain": "daebak.co",
+    "status": "ok",
+    "chars": 16222,
+    "sha256": "18b4140a49949944ff0c27d3325f5115c3fb131df5b29893cf5975ec9c76ce5c",
+    "title": "\n      Korean Honorifics and Speech Levels Explained | Daebak\n",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:03:03Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://www.mangaka.app/blogs/ultimate-guide-manga-sound-effects-onomatopoeia-styling",
+    "topic": "sfx",
+    "lang": "ja",
+    "query_id": "ja_sfx_list",
+    "domain": "mangaka.app",
+    "status": "ok",
+    "chars": 42131,
+    "sha256": "430a965a4bd0cfe82da8fc8b921dc80b07363021167fb439afea4ae33f118f48",
+    "title": "Manga Sound Effects & Japanese Onomatopoeia List: SFX Translation & Styling — Mangaka Blog",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:03:14Z",
+    "error": null,
+    "contributed_sfx": 28,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://wuxiatales.com/guides/xianxia-101",
+    "topic": "wuxia",
+    "lang": "zh",
+    "query_id": "zh_cultivation",
+    "domain": "wuxiatales.com",
+    "status": "ok",
+    "chars": 14866,
+    "sha256": "cbf127c2fa1b31a7e8314f7c2ba64bf1db77e72172f9c66a663094c40c959fee",
+    "title": "Xianxia 101: Newcomer's Index to Cultivation Novels",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:18:05Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 16
+   },
+   {
+    "url": "https://migaku.com/blog/korean/korean-formal-vs-informal-speech",
+    "topic": "register",
+    "lang": "ko",
+    "query_id": "ko_speech_levels",
+    "domain": "migaku.com",
+    "status": "ok",
+    "chars": 16683,
+    "sha256": "08c523fcd358dc90819b1f72d695f067abe45bbb681a71cc36be25ed38f55427",
+    "title": "Korean Formal vs Informal Speech: 7 Levels Explained",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:03:29Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://immortalmountain.wordpress.com/glossary/terms-of-address",
+    "topic": "wuxia",
+    "lang": "zh",
+    "query_id": "zh_wuxia_address",
+    "domain": "immortalmountain.wordpress.com",
+    "status": "ok",
+    "chars": 10100,
+    "sha256": "5c1e11ac570b3d0398dbb4d56f7920c94f56f6a89644c978227f4ae1fdcfddde",
+    "title": "\nTerms of Address in Wuxia, Xianxia & Xuanhuan Novels | Immortal Mountain\t",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:03:38Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 11
+   },
+   {
+    "url": "https://read.teanovel.com/blog/ai-translation-xianxia-cultivation-terms",
+    "topic": "wuxia",
+    "lang": "zh",
+    "query_id": "zh_cultivation",
+    "domain": "read.teanovel.com",
+    "status": "ok",
+    "chars": 16053,
+    "sha256": "0786d6bc3c3b9690f5991e9cd5c8a6ec82f11ece728e3761d9e50d570c2cbe27",
+    "title": "AI Translation for Xianxia Cultivation Terms: A 2026 Survival Guide | TeaNovel",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:03:49Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 39
+   },
+   {
+    "url": "https://www.wuxiaworld.com/page/wuxia-xianxia-terms-of-address",
+    "topic": "wuxia",
+    "lang": "zh",
+    "query_id": "zh_wuxia_address",
+    "domain": "wuxiaworld.com",
+    "status": "ok",
+    "chars": 7890,
+    "sha256": "a692f8f21361dd214eaae7154a85a0cdf9aa020e0beee64f787dd5f6b41d4dbc",
+    "title": "Wuxia-Xianxia Terms of Address",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:03:58Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 31
+   },
+   {
+    "url": "https://www.travelchinacheaper.com/chinese-idioms",
+    "topic": "wuxia",
+    "lang": "zh",
+    "query_id": "zh_chengyu",
+    "domain": "travelchinacheaper.com",
+    "status": "ok",
+    "chars": 16816,
+    "sha256": "66475d39b933748cc37c673d8b6eb1a9a1a1ff6f82789372a54e2517a6fd2b2a",
+    "title": "Chinese Idioms: 21 Useful Chengyu (in Chinese and English)",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:04:07Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 3
+   },
+   {
+    "url": "https://namu.wiki/w/%ED%95%9C%EA%B5%AD%EC%96%B4%EC%9D%98%20%EC%9D%98%EC%84%B1%20%EC%9D%98%ED%83%9C%EC%96%B4",
+    "topic": "sfx",
+    "lang": "ko",
+    "query_id": "ko_sfx_native",
+    "domain": "namu.wiki",
+    "status": "ok",
+    "chars": 80634,
+    "sha256": "5a47a32217277f2f916fc27f775923db27806932176c3409e2dddc0b6270311d",
+    "title": "한국어의 의성 의태어 - 나무위키",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:04:18Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://blog.langtrack.app/posts/chinese-cultivation-xianxia-vocabulary-glossary",
+    "topic": "wuxia",
+    "lang": "zh",
+    "query_id": "zh_cultivation",
+    "domain": "blog.langtrack.app",
+    "status": "ok",
+    "chars": 21819,
+    "sha256": "3f2fd06eb48019047ef074b4c36266b72f9eca3404b053045ceec502aa68b5f8",
+    "title": "Xianxia Glossary: Chinese Cultivation Terms with Pinyin",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:04:27Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 117
+   },
+   {
+    "url": "https://www.writtenchinese.com/10-useful-chinese-chengyu-and-idioms-for-beginners",
+    "topic": "wuxia",
+    "lang": "zh",
+    "query_id": "zh_chengyu",
+    "domain": "writtenchinese.com",
+    "status": "ok",
+    "chars": 22496,
+    "sha256": "e48ca59ff3859ae874cfd70f10bb4bbf9bdec144e4fc81639efa04eb4af5b661",
+    "title": "10 Useful Chinese Chengyu and Idioms for Beginners",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:04:35Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 1
+   },
+   {
+    "url": "https://m.blog.naver.com/pso164/223447835106",
+    "topic": "sfx",
+    "lang": "ko",
+    "query_id": "ko_sfx_native",
+    "domain": "blog.naver.com",
+    "status": "ok",
+    "chars": 10965,
+    "sha256": "e8bce513f54c0cc0e86fd53ff80dd72131d184b2a0737648b7ea133caab88fe6",
+    "title": "의태어 의성어 모음 (영어 + 한국어 예시 50개씩) : 네이버 블로그",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:04:46Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://medium.com/@peterslab/japanese-manga-sound-effects-cheat-sheet-40-sfx-and-what-they-actually-mean-2026-1c13a022db77",
+    "topic": "sfx",
+    "lang": "ja",
+    "query_id": "ja_sfx_list",
+    "domain": "medium.com",
+    "status": "ok",
+    "chars": 14893,
+    "sha256": "ce24b3ebb7b3ca6d94d1cc2481e5e154fe7b8d488386cd6b3215893528027d20",
+    "title": "Japanese Manga Sound Effects Cheat Sheet: 40 SFX and What They Actually Mean (2026) | by Peter Anderson | Oct, 2026 | Medium",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:04:57Z",
+    "error": null,
+    "contributed_sfx": 4,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://www.thelanguageisland.com/2017/01/20/chengyu-chinese-idioms-2",
+    "topic": "wuxia",
+    "lang": "zh",
+    "query_id": "zh_chengyu",
+    "domain": "thelanguageisland.com",
+    "status": "ok",
+    "chars": 2715,
+    "sha256": "c8e685a3496bd0da30d5595da10412b81167e90bfd3f15852be5b64ad4cf9c67",
+    "title": "Chengyu: Chinese Idioms - The Language Island",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:05:08Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://m.blog.naver.com/pso164/222968068201",
+    "topic": "sfx",
+    "lang": "ko",
+    "query_id": "ko_sfx_native",
+    "domain": "blog.naver.com",
+    "status": "ok",
+    "chars": 12625,
+    "sha256": "682c265c904d90213798097cc14c7d20527e04171e0dd588b77e03a5d1f88202",
+    "title": "의성어 의태어 뜻, 차이, 예시 모음 : 네이버 블로그",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:05:18Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://gootaku.com/blog/japanese-manga-sfx-onomatopoeia-guide",
+    "topic": "sfx",
+    "lang": "ja",
+    "query_id": "ja_sfx_list",
+    "domain": "gootaku.com",
+    "status": "ok",
+    "chars": 17804,
+    "sha256": "7dfdf87879b3a53c681f71669dc379faf3d50640525f796ebee722926bfe60db",
+    "title": "Manga Sound Effects List: 60+ Japanese Onomatopoeia | Gootaku",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:05:30Z",
+    "error": null,
+    "contributed_sfx": 61,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://hanabira.org/blog/japanese-honorifics-san-kun-chan-sama",
+    "topic": "register",
+    "lang": "ja",
+    "query_id": "ja_honorifics",
+    "domain": "hanabira.org",
+    "status": "ok",
+    "chars": 19977,
+    "sha256": "7c0de3590a3b86c9e3c99a1cdd7bd4176839ac7fbaebdb15c8313f0be54027d7",
+    "title": "Japanese Honorifics: San, Kun, Chan, Sama Explained | Hanabira",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:05:41Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://migaku.com/blog/korean/korean-informal-speech",
+    "topic": "register",
+    "lang": "ko",
+    "query_id": "ko_speech_levels",
+    "domain": "migaku.com",
+    "status": "ok",
+    "chars": 13644,
+    "sha256": "9dc51712ac638b9f0238f9fdb2d95351af9c1bbf3e3438ef1b17c64ee79825b2",
+    "title": "Korean Speech Levels: 반말 Guide (When to Use Informal)",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:05:50Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://koreanling.com/korean-onomatopoeia-words-with-webtoons",
+    "topic": "sfx",
+    "lang": "ko",
+    "query_id": "ko_sfx_en",
+    "domain": "koreanling.com",
+    "status": "ok",
+    "chars": 12526,
+    "sha256": "8b0722d8dfb2e3265ae08396dc788a4812a6a1a3cc2000bc0952331dfc83af1c",
+    "title": "Korean Onomatopoeia Words With Webtoons! | Koreanling",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:05:59Z",
+    "error": null,
+    "contributed_sfx": 47,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://noveltranslator.com/translate-image/guides/manhwa-murim",
+    "topic": "wuxia",
+    "lang": "ko",
+    "query_id": "ko_murim",
+    "domain": "noveltranslator.com",
+    "status": "ok",
+    "chars": 11442,
+    "sha256": "33124fae3268588e60f7bf63c6aa81f8bcaa14fbb9e55735fd7d55f895744786",
+    "title": "Murim Manhwa Translation Guide | Novel Translator",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:06:08Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 17
+   },
+   {
+    "url": "https://bondlingo.tv/blog/honorifics-how-to-use-them-like-a-normal-person",
+    "topic": "register",
+    "lang": "ja",
+    "query_id": "ja_honorifics",
+    "domain": "bondlingo.tv",
+    "status": "ok",
+    "chars": 62,
+    "sha256": "3b37eb8bb5415d5e8c4b561692dfabee1f07b592aba75863fc38efe5c3533a73",
+    "title": "メンテナンス中 | BondLingo",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:06:18Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://texttomanga.com/tools/japanese-sfx-dictionary",
+    "topic": "sfx",
+    "lang": "ja",
+    "query_id": "ja_sfx_list",
+    "domain": "texttomanga.com",
+    "status": "ok",
+    "chars": 2098,
+    "sha256": "dedf8d0163e6c6451a5031af0bfaf427e9c2425dff44765c3efd5759ea7fad89",
+    "title": "Japanese Manga SFX Dictionary — 40+ Katakana Sound Effects (Giongo & Gitaigo)",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:06:26Z",
+    "error": null,
+    "contributed_sfx": 6,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://www.90daykorean.com/korean-onomatopoeia",
+    "topic": "sfx",
+    "lang": "ko",
+    "query_id": "ko_sfx_en",
+    "domain": "90daykorean.com",
+    "status": "ok",
+    "chars": 8183,
+    "sha256": "453f58e057ce7f8f613b3041f1d06e648e0a185f039c18538dc2ed12f8db6e6e",
+    "title": "Korean Onomatopoeia Words You Will Love 의성어",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:06:46Z",
+    "error": null,
+    "contributed_sfx": 20,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://wakokujp.com/manga-sound-effects",
+    "topic": "sfx",
+    "lang": "ja",
+    "query_id": "ja_sfx_list",
+    "domain": "wakokujp.com",
+    "status": "ok",
+    "chars": 8380,
+    "sha256": "b705407942e0c5b453c0393b842ae0bbe8e8f9649c5a2cbf85ce408ce5371566",
+    "title": "How to Read Manga Sound Effects Like a Pro | Wakoku",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:06:56Z",
+    "error": null,
+    "contributed_sfx": 17,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://ltl-school.com/chinese-onomatopoeia",
+    "topic": "sfx",
+    "lang": "zh",
+    "query_id": "zh_onomatopoeia",
+    "domain": "ltl-school.com",
+    "status": "ok",
+    "chars": 22814,
+    "sha256": "0fbef119e790c0fe241fa82441b7eae48f8c7b287e52405daedac9ae8edebfaa",
+    "title": "Chinese Onomatopoeia | From “Bang” to “Woof Woof” The Complete List",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:07:04Z",
+    "error": null,
+    "contributed_sfx": 60,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://www.ltl-shanghai.com/chinese-onomatopoeia",
+    "topic": "sfx",
+    "lang": "zh",
+    "query_id": "zh_onomatopoeia",
+    "domain": "ltl-shanghai.com",
+    "status": "ok",
+    "chars": 22823,
+    "sha256": "82f6a37cf6baae7d9c3136bf2c3967ea5bde50019d1acb73aa23b5b3017c0f1b",
+    "title": "Chinese Onomatopoeia | From “Bang” to “Woof Woof” The Complete List",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:07:13Z",
+    "error": null,
+    "contributed_sfx": 60,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://lingopie.com/blog/korean-onomatopoeia",
+    "topic": "sfx",
+    "lang": "ko",
+    "query_id": "ko_mimetic_en",
+    "domain": "lingopie.com",
+    "status": "ok",
+    "chars": 18739,
+    "sha256": "4aa72a1b70340ecf79b09245f158232275b87f602993bb6cfe68056ddd67c1f4",
+    "title": "Korean Onomatopoeia: 80+ Sounds And Mimetic Words [Guide]",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:07:23Z",
+    "error": null,
+    "contributed_sfx": 91,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://www.fluentu.com/blog/chinese/onomatopoeia-chinese",
+    "topic": "sfx",
+    "lang": "zh",
+    "query_id": "zh_onomatopoeia",
+    "domain": "fluentu.com",
+    "status": "ok",
+    "chars": 18113,
+    "sha256": "303024c2faaaa60c3f8ff8fbbe47e41fbef86abc774c59b773fe124d043f835a",
+    "title": "The Complete Guide to Onomatopoeia in Chinese | FluentU",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:07:31Z",
+    "error": null,
+    "contributed_sfx": 32,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://www.hilokal.com/blog/difference-between-hyung-oppa-noona-unnie",
+    "topic": "register",
+    "lang": "ko",
+    "query_id": "ko_honorifics",
+    "domain": "hilokal.com",
+    "status": "ok",
+    "chars": 21834,
+    "sha256": "bffb7fcd09e8ff0e33a06db3561725f69db1b6b8c10bc4821d6de04936661c1d",
+    "title": "Oppa, Hyung, Unnie, Noona - What are the Differences?",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:07:40Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://blog.lingodeer.com/japanese-honorifics",
+    "topic": "register",
+    "lang": "ja",
+    "query_id": "ja_honorifics",
+    "domain": "blog.lingodeer.com",
+    "status": "ok",
+    "chars": 20515,
+    "sha256": "9779aa409482a87aee80c747a61e86688fe8c4c1cfc2745713a935f954be98f3",
+    "title": "Japanese Honorifics: San or Chan?",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:07:54Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://wuxiasociety.com/shixiong",
+    "topic": "wuxia",
+    "lang": "zh",
+    "query_id": "zh_wuxia_address",
+    "domain": "wuxiasociety.com",
+    "status": "ok",
+    "chars": 2899,
+    "sha256": "8971609cc4454aaddbcd2fe91a8ad5ec85347896e97543bbc0cec4e7f4d8a162",
+    "title": "Shixiong | 师兄 – Wuxia Terms | WuxiaSociety",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:18:12Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://chineselanguageguide.com/chinese-grammar/onomatopoeia",
+    "topic": "sfx",
+    "lang": "zh",
+    "query_id": "zh_onomatopoeia",
+    "domain": "chineselanguageguide.com",
+    "status": "ok",
+    "chars": 3611,
+    "sha256": "afa63aa5052948df435c99980c863d121b453e8a4bece1e4e6d992dff977a723",
+    "title": "Onomatopoeia In Chinese: Animal And Other Mimetic Words",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:18:22Z",
+    "error": null,
+    "contributed_sfx": 17,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://www.chapterbrief.net/blog/what-is-murim-manhwa-explained",
+    "topic": "wuxia",
+    "lang": "ko",
+    "query_id": "ko_murim",
+    "domain": "chapterbrief.net",
+    "status": "ok",
+    "chars": 26404,
+    "sha256": "58adedf3300c76326e332cc0268ff7ed9bffa519281deed96283ba5221ea002a",
+    "title": "Murim Meaning: What Is Murim in Manhwa? (무림) Explained",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:08:21Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://www.90daykorean.com/mimetic-korean-words/comment-page-2",
+    "topic": "sfx",
+    "lang": "ko",
+    "query_id": "ko_mimetic_en",
+    "domain": "90daykorean.com",
+    "status": "ok",
+    "chars": 16295,
+    "sha256": "5709955e14285cb17bbdd829c25080e9aa85d2cfe732db3cc2d93070c30b201c",
+    "title": "Korean Mimetic Words - Fun Vocabulary You'll Love (의태어)",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:08:29Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://noveltranslator.com/translate-image/guides/manhwa-martial-arts",
+    "topic": "wuxia",
+    "lang": "ko",
+    "query_id": "ko_murim",
+    "domain": "noveltranslator.com",
+    "status": "ok",
+    "chars": 10982,
+    "sha256": "9a3d7677c4b6e2d42f36188fe73901f6979249a89acbc29746c779951f2f8c52",
+    "title": "Martial Arts Manhwa Translation Guide: Korean to English | Novel Translator",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:08:41Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 11
+   },
+   {
+    "url": "https://confusedlaowai.com/2012/06/onomatopoeia-chinese",
+    "topic": "sfx",
+    "lang": "zh",
+    "query_id": "zh_onomatopoeia",
+    "domain": "confusedlaowai.com",
+    "status": "error",
+    "chars": 0,
+    "sha256": null,
+    "title": null,
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:18:30Z",
+    "error": "HTTP 500: The URL failed to load in the browser with error code \"ERR_TUNNEL_CONNECTION_FAILED\". Firecrawl encountered an internal proxy error while establishing the tunnel. This is an internal Firecrawl proxy error. Please retry or contact support.",
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://morningcalm.opened.ca/2021/11/20/korean-mimetic-verbs-%EC%9D%98%ED%83%9C%EC%96%B4-emphasizing-feelings-and-imagery-in-speech",
+    "topic": "sfx",
+    "lang": "ko",
+    "query_id": "ko_mimetic_en",
+    "domain": "morningcalm.opened.ca",
+    "status": "ok",
+    "chars": 3671,
+    "sha256": "e572b7472bfb1d22efa138ecece0f539539d5d72a36b91c08fece9859efbfea8",
+    "title": "#8 Korean mimetic Verbs – 의태어 – emphasizing feelings and imagery in speech – morningcalm",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:08:50Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "https://www.howtostudykorean.com?p=26568",
+    "topic": "sfx",
+    "lang": "ko",
+    "query_id": "ko_mimetic_en",
+    "domain": "howtostudykorean.com",
+    "status": "ok",
+    "chars": 33323,
+    "sha256": "8cdde30cb463b81cc6a5099ae53af3dbc4d1a86fb3b7b9aca1c280fd33d973fd",
+    "title": "Lesson 152: Korean mimetic words (의태어)",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:08:59Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   },
+   {
+    "url": "http://anseong.blogspot.com/2014/05/korean-linguistics-onomatopoeia-mimetic-words.html",
+    "topic": "sfx",
+    "lang": "ko",
+    "query_id": "ko_mimetic_en",
+    "domain": "anseong.blogspot.com",
+    "status": "ok",
+    "chars": 224,
+    "sha256": "4f2c6665d2f2ff26815c9529ddfa450d296af5989f16c5966c6264c432792bdf",
+    "title": "Andrew goes to Korea: Wishy-Washy Korean Onomatopoeia (의성어) and Mimetic Words (의태어)",
+    "license": null,
+    "archived_path": null,
+    "timestamp": "2026-12-08T23:09:08Z",
+    "error": null,
+    "contributed_sfx": 0,
+    "contributed_terms": 0
+   }
+  ]
+ },
+ "copyright_policy": {
+  "blocked_domains": [
+   "amazon.com",
+   "asuracomic.net",
+   "asurascans.com",
+   "bato.to",
+   "chapmanganato.to",
+   "comic.naver.com",
+   "comick.io",
+   "comixology.com",
+   "facebook.com",
+   "instagram.com",
+   "kissmanga.org",
+   "lezhin.com",
+   "mangadex.org",
+   "mangakakalot.com",
+   "manganato.com",
+   "mangapark.net",
+   "mangaplus.shueisha.co.jp",
+   "mangareader.to",
+   "novelupdates.com",
+   "page.kakao.com",
+   "pinterest.com",
+   "quizlet.com",
+   "quora.com",
+   "reaperscans.com",
+   "royalroad.com",
+   "scribd.com",
+   "tapas.io",
+   "tappytoon.com",
+   "tiktok.com",
+   "twitter.com",
+   "viz.com",
+   "webnovel.com",
+   "webtoon.kakao.com",
+   "webtoons.com",
+   "x.com",
+   "youtube.com"
+  ],
+  "blocked_path_pattern": "/(chapter|chapters|episode-\\d|read|viewer)/|chapter-\\d",
+  "archive_rule": "Raw markdown is archived in-repo only for CC BY / CC BY-SA pages; other pages contribute short factual entries with source URLs (cache kept outside the repo).",
+  "archived": [
+   "data/knowledge/archive/peppercarrot_com_ac1056a089eb4da9.md",
+   "data/knowledge/archive/peppercarrot_com_9c7e57904ced40a5.md",
+   "data/knowledge/archive/en_wikipedia_org_fa962bba6115ecb4.md",
+   "data/knowledge/archive/en_wikipedia_org_79a90d3cd006c431.md",
+   "data/knowledge/archive/en_wikipedia_org_d3080eac5545d1cc.md",
+   "data/knowledge/archive/en_wikipedia_org_8e57dba8e31eb05d.md",
+   "data/knowledge/archive/en_wikipedia_org_ecd477b8487db305.md",
+   "data/knowledge/archive/en_wikipedia_org_6b826bcdf9e87b78.md",
+   "data/knowledge/archive/en_wikipedia_org_f1f2006edcee61ef.md"
+  ]
+ },
+ "summary": {
+  "tavily_queries": 15,
+  "firecrawl_pages_ok": 47,
+  "firecrawl_credits_used": 52,
+  "pages_contributing_sfx": 12,
+  "sfx": {
+   "ko": 157,
+   "ja": 144,
+   "zh": 88
+  },
+  "sfx_total": 389,
+  "sfx_multi_source": 112,
+  "wuxia_terms": {
+   "ko": 20,
+   "zh": 185
+  },
+  "register_terms": {
+   "ko": 18,
+   "ja": 18,
+   "zh": 19
+  }
+ }
+}

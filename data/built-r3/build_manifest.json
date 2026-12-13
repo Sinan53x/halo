@@ -1,0 +1,51 @@
+{
+  "adversarial_grpo_rows": 360,
+  "contamination_clean": true,
+  "counts": {
+    "grpo": {
+      "train": 1799,
+      "validation": 174
+    },
+    "sft": {
+      "train": 1874,
+      "validation": 169
+    }
+  },
+  "fresh_eval_clean": true,
+  "grpo_injection_fraction": 0.2,
+  "hub": [
+    "Sinanxv/comicloc-sft-v3",
+    "Sinanxv/comicloc-grpo-v3"
+  ],
+  "out_dir": "~/.cache/comicloc/built-r3",
+  "round": 3,
+  "scene_counts": {
+    "eval": 135,
+    "train": 1439,
+    "val": 174
+  },
+  "seed": 2026,
+  "sft_v3_stats": {
+    "adversarial_injection_rows": 224,
+    "adversarial_share": 0.1195,
+    "comicloc_rows": 1425,
+    "continuity_repair_rows": 361,
+    "fit_repair_rows": 495,
+    "fit_repair_share_of_scenes": 0.3474,
+    "max_assistant_turns": 6,
+    "max_calls_per_turn": 8,
+    "max_fit_calls_per_turn": 8,
+    "replay_rows": 225,
+    "replay_share": 0.1201,
+    "rows": 1874
+  },
+  "train_val_by_lang": {
+    "ja": 504,
+    "ko": 563,
+    "zh": 546
+  },
+  "train_val_by_source": {
+    "openai_synthetic": 1080,
+    "peppercarrot": 533
+  }
+}

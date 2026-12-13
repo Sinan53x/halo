@@ -1,0 +1,31 @@
+{
+  "adversarial_grpo_rows": 198,
+  "adversarial_sft_rows": 85,
+  "contamination_clean": true,
+  "counts": {
+    "grpo": {
+      "train": 989,
+      "validation": 102
+    },
+    "sft": {
+      "train": 958,
+      "validation": 97
+    }
+  },
+  "grpo_injection_fraction": 0.2,
+  "hub": [
+    "Sinanxv/comicloc-sft-v2",
+    "Sinanxv/comicloc-grpo-v2"
+  ],
+  "replay_fraction": 0.12,
+  "round": 2,
+  "scene_counts": {
+    "eval": 135,
+    "train": 791,
+    "val": 102
+  },
+  "seed": 2026,
+  "self_repair_rows": 244,
+  "sft_adversarial_fraction": 0.1,
+  "sft_style": "tool"
+}

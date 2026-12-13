@@ -1,0 +1,71 @@
+{
+ "round": 2,
+ "generator_model": "gpt-4.1-mini",
+ "prompt_version": "manhwa-gen-v2",
+ "n_pages": 6,
+ "bubbles_per_page": [
+  6,
+  12
+ ],
+ "episodes": [
+  "syn_academy_fantasy_ja_r2_0002",
+  "syn_academy_fantasy_ja_r2_0012",
+  "syn_academy_fantasy_ja_r2_0017",
+  "syn_academy_fantasy_ko_r2_0002",
+  "syn_academy_fantasy_ko_r2_0007",
+  "syn_academy_fantasy_ko_r2_0012",
+  "syn_academy_fantasy_ko_r2_0017",
+  "syn_academy_fantasy_ko_r2_0022",
+  "syn_academy_fantasy_ko_r2_0027",
+  "syn_academy_fantasy_zh_r2_0002",
+  "syn_academy_fantasy_zh_r2_0007",
+  "syn_academy_fantasy_zh_r2_0012",
+  "syn_academy_fantasy_zh_r2_0017",
+  "syn_fantasy_adventure_ja_r2_0003",
+  "syn_fantasy_adventure_ja_r2_0008",
+  "syn_fantasy_adventure_ja_r2_0013",
+  "syn_fantasy_adventure_ja_r2_0018",
+  "syn_fantasy_adventure_ko_r2_0003",
+  "syn_fantasy_adventure_ko_r2_0008",
+  "syn_fantasy_adventure_ko_r2_0013",
+  "syn_fantasy_adventure_ko_r2_0018",
+  "syn_fantasy_adventure_ko_r2_0023",
+  "syn_fantasy_adventure_zh_r2_0003",
+  "syn_fantasy_adventure_zh_r2_0008",
+  "syn_fantasy_adventure_zh_r2_0013",
+  "syn_fantasy_adventure_zh_r2_0018",
+  "syn_modern_romance_ja_r2_0006",
+  "syn_modern_romance_ja_r2_0011",
+  "syn_modern_romance_ja_r2_0016",
+  "syn_modern_romance_ko_r2_0001",
+  "syn_modern_romance_ko_r2_0006",
+  "syn_modern_romance_ko_r2_0011",
+  "syn_modern_romance_ko_r2_0016",
+  "syn_modern_romance_ko_r2_0021",
+  "syn_modern_romance_zh_r2_0011",
+  "syn_modern_romance_zh_r2_0016",
+  "syn_murim_ja_r2_0000",
+  "syn_murim_ja_r2_0005",
+  "syn_murim_zh_r2_0005",
+  "syn_murim_zh_r2_0010"
+ ],
+ "episode_count": 40,
+ "scene_counts": {
+  "train": 216,
+  "val": 24,
+  "eval": 0
+ },
+ "lang_counts": {
+  "ko": 96,
+  "zh": 72,
+  "ja": 72
+ },
+ "kept_cap": {
+  "ko": 16,
+  "zh": 12,
+  "ja": 12
+ },
+ "dropped_episodes": [
+  "syn_modern_romance_ja_r2_0001"
+ ]
+}

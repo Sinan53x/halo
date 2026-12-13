@@ -1,0 +1,18 @@
+{
+  "adversarial_grpo_rows": 356,
+  "contamination_clean": true,
+  "counts": {
+    "train": 1782,
+    "validation": 174
+  },
+  "fresh_eval_clean": true,
+  "grpo_injection_fraction": 0.2,
+  "hub": [
+    "Sinanxv/comicloc-grpo-v4"
+  ],
+  "pc_share_before_inj": 0.6634,
+  "pc_train_rows_x2": 946,
+  "round": 4,
+  "seed": 2026,
+  "selected_synth_train_rows": 480
+}

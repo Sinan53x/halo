@@ -1,0 +1,26 @@
+{
+  "contamination": {
+    "clean": true,
+    "leaks": 0
+  },
+  "dataset_dir": "~/.cache/comicloc/rest_em/dpo_wc_r4/dataset_dpo",
+  "hub": {
+    "commit": "73f67fc5f563a33f6b411d70143259fa3fa9ef74",
+    "private": true,
+    "repo_id": "Sinanxv/comicloc-dpo-v4-wc",
+    "sha": "73f67fc5f563a33f6b411d70143259fa3fa9ef74"
+  },
+  "mean_chosen_score": 0.7881,
+  "mean_rejected_score": 0.2763,
+  "pair_types": {
+    "json_or_adequacy_failure": 178,
+    "score_margin_mid": 26,
+    "score_margin_worst": 188,
+    "whitecircle_policy": 64
+  },
+  "scenes_with_pairs": 315,
+  "tag": "dpo_wc_r4",
+  "test_pairs": 43,
+  "total_pairs": 456,
+  "train_pairs": 413
+}

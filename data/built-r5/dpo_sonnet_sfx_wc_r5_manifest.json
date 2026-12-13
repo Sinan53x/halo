@@ -1,0 +1,40 @@
+{
+  "contamination": {
+    "clean": true,
+    "leaks": 0
+  },
+  "dataset_dir": "~/.cache/comicloc/rest_em/dpo_sonnet_sfx_wc_r5/dataset_dpo",
+  "hub": {
+    "commit": "3a82d35ab723d31e1da5e4dded64df9691761633",
+    "private": true,
+    "repo_id": "Sinanxv/comicloc-dpo-v5-sonnet-sfx-wc",
+    "sha": "3a82d35ab723d31e1da5e4dded64df9691761633"
+  },
+  "lexicon_drills": 68,
+  "mean_chosen_score": 0.8105,
+  "mean_rejected_score": 0.4849,
+  "pair_types": {
+    "adequacy_or_json_failure": 170,
+    "gold_sfx_rescue": 60,
+    "lexicon_sfx_drill": 68,
+    "prose_and_fit_margin": 361,
+    "sfx_coverage_gap": 256,
+    "sonnet_teacher_vs_student": 180,
+    "whitecircle_policy": 78
+  },
+  "scenes_with_pairs": 630,
+  "sft_rows": 199,
+  "sonnet_scenes_loaded": 160,
+  "tag": "dpo_sonnet_sfx_wc_r5",
+  "test_pairs": 59,
+  "total_pairs": 1173,
+  "train_pairs": 1114,
+  "wc_screen": {
+    "cache_hits": 73,
+    "events_sent": 2244,
+    "live_checks": 748,
+    "max_events_in_1s": 3,
+    "requests": 748,
+    "retries": 0
+  }
+}

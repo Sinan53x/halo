@@ -1,0 +1,79 @@
+{
+  "contamination": {
+    "clean": true,
+    "leaks": 0
+  },
+  "dataset_dir": "~/.cache/comicloc/rest_em/pooled_r4/dataset_det",
+  "gate": {
+    "max_turns": 5,
+    "min_bubble_coverage": 0.9,
+    "min_bubble_fit": 0.7,
+    "min_comicloc_score": 0.75,
+    "min_glossary": 0.85,
+    "min_tool_calls": 1
+  },
+  "gate_failure_reasons": {
+    "bubble_fit": 4153,
+    "comicloc_score": 4433,
+    "coverage": 3878,
+    "glossary": 2122,
+    "inadequate": 994,
+    "json_invalid": 1029,
+    "residual_script": 1072,
+    "reward_gate": 994,
+    "schema": 112,
+    "tool_errors": 2921,
+    "turn_bloat": 370
+  },
+  "hub": {
+    "commit": "df2160032b5c497f8df873ea213b9822cf03553d",
+    "private": true,
+    "repo_id": "Sinanxv/comicloc-rest-em-v4-det",
+    "sha": "df2160032b5c497f8df873ea213b9822cf03553d"
+  },
+  "mean_kept_comicloc_score": 0.8608,
+  "mean_kept_sfx_coverage": 0.6229,
+  "mean_kept_turns": 4.0,
+  "mode": "det",
+  "pc_scenes_gold_fallback": 279,
+  "pc_scenes_on_policy": 184,
+  "pc_upsample_extra": 92,
+  "rollout_files": [
+    "~/.cache/comicloc/rest_em/r2_wc40/rollouts.jsonl",
+    "~/.cache/comicloc/rest_em/r4_sft_ep1/rollouts.jsonl"
+  ],
+  "rollouts_loaded": 7130,
+  "synth_scenes_gold_fallback": 173,
+  "synth_scenes_on_policy": 67,
+  "tag": "pooled_r4",
+  "train_stats": {
+    "adversarial_share": 0.1044,
+    "by_distill_source": {
+      "gold_fallback": 279,
+      "gold_injection": 107,
+      "gold_synthetic_r3": 173,
+      "on_policy_rest_em_r4_det": 343
+    },
+    "by_row_type": {
+      "adversarial_injection_train": 107,
+      "comicloc": 795,
+      "replay": 123
+    },
+    "max_turns": 5,
+    "mean_turns": 4.002,
+    "pc_rows": 555,
+    "pc_share_of_comic": 0.6981,
+    "replay_share": 0.12,
+    "rows": 1025,
+    "synthetic_rows": 240,
+    "turn_histogram": {
+      "4": 900,
+      "5": 2
+    }
+  },
+  "val_rows": 127,
+  "whitecircle": {
+    "dry_run": false,
+    "enabled": false
+  }
+}

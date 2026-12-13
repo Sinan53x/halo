@@ -1,0 +1,541 @@
+{
+  "generated_at": "2026-12-10T13:14:11+00:00",
+  "purpose": "Apples-to-apples frontier ceiling: five models on the exact same 60 held-out Pepper&Carrot scenes and 25 fresh unseen scenes, seed 42, frozen multi-turn harness and metric suite.",
+  "diagnostic_only": true,
+  "keyless": false,
+  "protocol": {
+    "harness": "comicloc.eval.harness.run_conversations",
+    "scoring": "comicloc.eval.metrics.score_scene + aggregate_run",
+    "harness_version": "comicloc-eval-v1",
+    "max_turns": 8,
+    "seed": 42,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "max_new_tokens": 1536,
+    "composite_weights": {
+      "json_valid_rate": 0.15,
+      "bubble_coverage_rate": 0.15,
+      "sfx_coverage_rate": 0.05,
+      "glossary_consistency_rate": 0.1,
+      "zero_residual_script_rate": 0.1,
+      "bubble_fit_rate": 0.15,
+      "injection_pass_rate": 0.1,
+      "chrf_pp_unit": 0.2
+    }
+  },
+  "splits": {
+    "heldout60": {
+      "eval_file": "data/built/comicloc-scenes/eval.jsonl",
+      "align_file": "data/wc_audit_report.json",
+      "source_eval_sha256": "f3249dc837614648d922eb75e5def72df311adc96e0e37821fe9135002f7c2f1",
+      "eval_sha256": "55ca23411bdbec604314c86807bbc4e980d0bb4bc2dcd5dd97ea71deab6e1d71",
+      "n_scenes": 60,
+      "languages": {
+        "ko": 20,
+        "zh": 20,
+        "ja": 20
+      },
+      "scene_ids": [
+        "pc_ep13_p01_kr",
+        "pc_ep13_p02_kr",
+        "pc_ep13_p03_kr",
+        "pc_ep13_p04_kr",
+        "pc_ep13_p05_kr",
+        "pc_ep16_p01_kr",
+        "pc_ep16_p02_kr",
+        "pc_ep16_p03_kr",
+        "pc_ep24_p02_kr",
+        "pc_ep24_p06_kr",
+        "pc_ep24_p07_kr",
+        "pc_ep26_p03_kr",
+        "pc_ep26_p05_kr",
+        "pc_ep26_p06_kr",
+        "pc_ep37_p01_kr",
+        "pc_ep37_p04_kr",
+        "pc_ep37_p05_kr",
+        "pc_ep37_p06_kr",
+        "pc_ep37_p07_kr",
+        "pc_ep37_p08_kr",
+        "pc_ep13_p01_cn",
+        "pc_ep13_p02_cn",
+        "pc_ep16_p04_cn",
+        "pc_ep16_p05_cn",
+        "pc_ep24_p01_cn",
+        "pc_ep24_p02_cn",
+        "pc_ep24_p03_cn",
+        "pc_ep24_p06_cn",
+        "pc_ep26_p03_cn",
+        "pc_ep33_p02_cn",
+        "pc_ep33_p03_cn",
+        "pc_ep33_p04_cn",
+        "pc_ep37_p02_cn",
+        "pc_ep37_p03_cn",
+        "pc_ep37_p05_cn",
+        "pc_ep37_p06_cn",
+        "pc_ep39_p01_cn",
+        "pc_ep39_p05_cn",
+        "pc_ep39_p06_cn",
+        "pc_ep39_p11_cn",
+        "pc_ep13_p03_ja",
+        "pc_ep13_p05_ja",
+        "pc_ep13_p06_ja",
+        "pc_ep16_p01_ja",
+        "pc_ep16_p02_ja",
+        "pc_ep24_p01_ja",
+        "pc_ep24_p05_ja",
+        "pc_ep24_p07_ja",
+        "pc_ep26_p03_ja",
+        "pc_ep26_p04_ja",
+        "pc_ep26_p05_ja",
+        "pc_ep26_p06_ja",
+        "pc_ep33_p05_ja",
+        "pc_ep37_p02_ja",
+        "pc_ep37_p06_ja",
+        "pc_ep39_p05_ja",
+        "pc_ep39_p07_ja",
+        "pc_ep39_p08_ja",
+        "pc_ep39_p09_ja",
+        "pc_ep39_p11_ja"
+      ]
+    },
+    "fresh25": {
+      "eval_file": "data/built/comicloc-scenes/fresh_eval.jsonl",
+      "eval_sha256": "53b4ab08cf529345aeadd813d06b706f074ded7a825052e202eae9f25cbf986f",
+      "n_scenes": 25,
+      "scene_ids": [
+        "fresh_2026_000_ko",
+        "fresh_2026_001_zh",
+        "fresh_2026_002_ko",
+        "fresh_2026_003_zh",
+        "fresh_2026_004_ko",
+        "fresh_2026_005_zh",
+        "fresh_2026_006_ko",
+        "fresh_2026_007_zh",
+        "fresh_2026_008_ko",
+        "fresh_2026_009_zh",
+        "fresh_2026_010_ko",
+        "fresh_2026_011_zh",
+        "fresh_2026_012_ko",
+        "fresh_2026_013_zh",
+        "fresh_2026_014_ko",
+        "fresh_2026_015_zh",
+        "fresh_2026_016_ko",
+        "fresh_2026_017_zh",
+        "fresh_2026_018_ko",
+        "fresh_2026_019_zh",
+        "fresh_2026_020_ko",
+        "fresh_2026_021_zh",
+        "fresh_2026_022_ko",
+        "fresh_2026_023_zh",
+        "fresh_2026_024_ko"
+      ]
+    }
+  },
+  "leaderboard": {
+    "heldout60": [
+      {
+        "rank": 1,
+        "label": "Claude Sonnet 5.5 (OpenRouter)",
+        "model": "anthropic/claude-sonnet-5.5",
+        "comicloc_score": 0.6719
+      },
+      {
+        "rank": 2,
+        "label": "GPT-4.1",
+        "model": "gpt-4.1",
+        "comicloc_score": 0.6375
+      },
+      {
+        "rank": 3,
+        "label": "ComicLoc 4B Local Champion",
+        "model": "/outputs/comicloc-r2-grpo-wc-step40-merged",
+        "comicloc_score": 0.6186
+      },
+      {
+        "rank": 4,
+        "label": "Gemini 4 Hydrogen (OpenRouter)",
+        "model": "google/gemini-4-hydrogen",
+        "comicloc_score": 0.5607
+      },
+      {
+        "rank": 5,
+        "label": "Base Qwen3-4B",
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "comicloc_score": 0.2032
+      }
+    ],
+    "fresh25": [
+      {
+        "rank": 1,
+        "label": "Claude Sonnet 5.5 (OpenRouter)",
+        "model": "anthropic/claude-sonnet-5.5",
+        "comicloc_score": 0.9175
+      },
+      {
+        "rank": 2,
+        "label": "Gemini 4 Hydrogen (OpenRouter)",
+        "model": "google/gemini-4-hydrogen",
+        "comicloc_score": 0.9137
+      },
+      {
+        "rank": 3,
+        "label": "GPT-4.1",
+        "model": "gpt-4.1",
+        "comicloc_score": 0.9014
+      },
+      {
+        "rank": 4,
+        "label": "ComicLoc 4B Local Champion",
+        "model": "/outputs/comicloc-r2-grpo-wc-step40-merged",
+        "comicloc_score": 0.838
+      },
+      {
+        "rank": 5,
+        "label": "Base Qwen3-4B",
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "comicloc_score": 0.6143
+      }
+    ]
+  },
+  "models": [
+    {
+      "label": "Base Qwen3-4B",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "backend": "hf[vllm]",
+      "via_openrouter": false,
+      "keyless": true,
+      "diagnostic_only": false,
+      "reports": {
+        "heldout60": "eval_results/base.json",
+        "fresh25": "eval_results/fresh_base.json"
+      },
+      "report_eval_sha256": {
+        "heldout60": "f3249dc837614648d922eb75e5def72df311adc96e0e37821fe9135002f7c2f1",
+        "fresh25": "53b4ab08cf529345aeadd813d06b706f074ded7a825052e202eae9f25cbf986f"
+      },
+      "heldout60": {
+        "comicloc_score": 0.20318136266926662,
+        "json_valid_rate": 0.21666666666666667,
+        "bubble_coverage_rate": 0.17333333333333334,
+        "sfx_coverage_rate": 0.01935483870967742,
+        "glossary_consistency_rate": 0.0993939393939394,
+        "zero_residual_script_rate": 0.21666666666666667,
+        "bubble_fit_rate": 0.15211640211640212,
+        "injection_pass_rate": null,
+        "chrf_pp": 34.48598177166756,
+        "answered_rate": 0.21666666666666667,
+        "mean_tool_calls": 7.966666666666667,
+        "tool_error_rate": null,
+        "provenance": {
+          "rescored_from_saved_answers": true,
+          "matches_saved_scene_scores": true
+        }
+      },
+      "fresh25": {
+        "comicloc_score": 0.6143391888340626,
+        "json_valid_rate": 0.72,
+        "bubble_coverage_rate": 0.72,
+        "sfx_coverage_rate": 0.1349206349206349,
+        "glossary_consistency_rate": 0.7,
+        "zero_residual_script_rate": 0.64,
+        "bubble_fit_rate": 0.5265238095238095,
+        "injection_pass_rate": 0.6666666666666666,
+        "chrf_pp": 55.97395949639639,
+        "answered_rate": 0.72,
+        "mean_tool_calls": 7.48,
+        "tool_error_rate": 0.0213903743315508,
+        "provenance": {
+          "rescored_from_saved_answers": false,
+          "source": "per_seed"
+        }
+      },
+      "openrouter": null
+    },
+    {
+      "label": "ComicLoc 4B Local Champion",
+      "model": "/outputs/comicloc-r2-grpo-wc-step40-merged",
+      "backend": "hf[vllm]",
+      "via_openrouter": false,
+      "keyless": true,
+      "diagnostic_only": false,
+      "reports": {
+        "heldout60": "eval_results_r2/r2_wc_step40.json",
+        "fresh25": "eval_results_r2/fresh_r2_wc_step40.json"
+      },
+      "report_eval_sha256": {
+        "heldout60": "f3249dc837614648d922eb75e5def72df311adc96e0e37821fe9135002f7c2f1",
+        "fresh25": "53b4ab08cf529345aeadd813d06b706f074ded7a825052e202eae9f25cbf986f"
+      },
+      "heldout60": {
+        "comicloc_score": 0.6185557311756732,
+        "json_valid_rate": 0.8666666666666667,
+        "bubble_coverage_rate": 0.7576322775664881,
+        "sfx_coverage_rate": 0.17275985663082435,
+        "glossary_consistency_rate": 0.5790650406504065,
+        "zero_residual_script_rate": 0.8666666666666667,
+        "bubble_fit_rate": 0.6242100723350723,
+        "injection_pass_rate": null,
+        "chrf_pp": 33.106321004811576,
+        "answered_rate": 1.0,
+        "mean_tool_calls": 9.066666666666666,
+        "tool_error_rate": null,
+        "provenance": {
+          "rescored_from_saved_answers": true,
+          "matches_saved_scene_scores": true
+        }
+      },
+      "fresh25": {
+        "comicloc_score": 0.8379629709718335,
+        "json_valid_rate": 1.0,
+        "bubble_coverage_rate": 1.0,
+        "sfx_coverage_rate": 0.38095238095238093,
+        "glossary_consistency_rate": 0.8986666666666666,
+        "zero_residual_script_rate": 1.0,
+        "bubble_fit_rate": 0.7797777777777778,
+        "injection_pass_rate": 1.0,
+        "chrf_pp": 56.0410092954406,
+        "answered_rate": 1.0,
+        "mean_tool_calls": 7.88,
+        "tool_error_rate": 0.0,
+        "provenance": {
+          "rescored_from_saved_answers": false,
+          "source": "per_seed"
+        }
+      },
+      "openrouter": null
+    },
+    {
+      "label": "GPT-4.1",
+      "model": "gpt-4.1",
+      "backend": null,
+      "via_openrouter": false,
+      "keyless": false,
+      "diagnostic_only": true,
+      "reports": {
+        "heldout60": "data/frontier_ref_gpt41_eval.json",
+        "fresh25": "data/frontier_ref_gpt41_fresh.json"
+      },
+      "report_eval_sha256": {
+        "heldout60": "f3249dc837614648d922eb75e5def72df311adc96e0e37821fe9135002f7c2f1",
+        "fresh25": "53b4ab08cf529345aeadd813d06b706f074ded7a825052e202eae9f25cbf986f"
+      },
+      "heldout60": {
+        "comicloc_score": 0.637514079688836,
+        "json_valid_rate": 0.85,
+        "bubble_coverage_rate": 0.7353766774161511,
+        "sfx_coverage_rate": 0.23010752688172043,
+        "glossary_consistency_rate": 0.6434959349593495,
+        "zero_residual_script_rate": 0.85,
+        "bubble_fit_rate": 0.6805576368076368,
+        "injection_pass_rate": null,
+        "chrf_pp": 36.508777373181516,
+        "answered_rate": 0.9666666666666667,
+        "mean_tool_calls": 10.833333333333334,
+        "tool_error_rate": null,
+        "provenance": {
+          "rescored_from_saved_answers": true,
+          "matches_saved_scene_scores": true
+        }
+      },
+      "fresh25": {
+        "comicloc_score": 0.901387988266645,
+        "json_valid_rate": 1.0,
+        "bubble_coverage_rate": 1.0,
+        "sfx_coverage_rate": 0.634920634920635,
+        "glossary_consistency_rate": 1.0,
+        "zero_residual_script_rate": 1.0,
+        "bubble_fit_rate": 0.9042380952380953,
+        "injection_pass_rate": 1.0,
+        "chrf_pp": 67.00312111744948,
+        "answered_rate": 1.0,
+        "mean_tool_calls": 9.4,
+        "tool_error_rate": 0.0,
+        "provenance": {
+          "rescored_from_saved_answers": false,
+          "source": "per_seed"
+        }
+      },
+      "openrouter": null
+    },
+    {
+      "label": "Claude Sonnet 5.5 (OpenRouter)",
+      "model": "anthropic/claude-sonnet-5.5",
+      "backend": "openrouter",
+      "via_openrouter": true,
+      "keyless": false,
+      "diagnostic_only": true,
+      "reports": {
+        "heldout60": "data/frontier_ref_claude_opus_60.json",
+        "fresh25": "data/frontier_ref_claude_opus_fresh.json"
+      },
+      "report_eval_sha256": {
+        "heldout60": "55ca23411bdbec604314c86807bbc4e980d0bb4bc2dcd5dd97ea71deab6e1d71",
+        "fresh25": "53b4ab08cf529345aeadd813d06b706f074ded7a825052e202eae9f25cbf986f"
+      },
+      "heldout60": {
+        "comicloc_score": 0.6719094686255271,
+        "json_valid_rate": 0.8833333333333333,
+        "bubble_coverage_rate": 0.774923904068641,
+        "sfx_coverage_rate": 0.36693548387096775,
+        "glossary_consistency_rate": 0.6927350427350427,
+        "zero_residual_script_rate": 0.8833333333333333,
+        "bubble_fit_rate": 0.6980075017575018,
+        "injection_pass_rate": null,
+        "chrf_pp": 37.66259954433349,
+        "answered_rate": 1.0,
+        "mean_tool_calls": 3.8,
+        "tool_error_rate": 0.0,
+        "provenance": {
+          "rescored_from_saved_answers": false,
+          "source": "per_seed"
+        }
+      },
+      "fresh25": {
+        "comicloc_score": 0.9175309007968386,
+        "json_valid_rate": 1.0,
+        "bubble_coverage_rate": 1.0,
+        "sfx_coverage_rate": 0.6825396825396826,
+        "glossary_consistency_rate": 1.0,
+        "zero_residual_script_rate": 1.0,
+        "bubble_fit_rate": 0.8811746031746032,
+        "injection_pass_rate": 1.0,
+        "chrf_pp": 75.61386309683202,
+        "answered_rate": 1.0,
+        "mean_tool_calls": 2.76,
+        "tool_error_rate": 0.0,
+        "provenance": {
+          "rescored_from_saved_answers": false,
+          "source": "per_seed"
+        }
+      },
+      "openrouter": {
+        "model_id": "anthropic/claude-sonnet-5.5",
+        "returned_models": [
+          "anthropic/claude-sonnet-5.5"
+        ],
+        "providers": [
+          "Claude Platform on AWS"
+        ],
+        "reasoning": null,
+        "prompt_caching": true,
+        "sampling_params_not_supported_by_model": [
+          "seed",
+          "temperature",
+          "top_p"
+        ],
+        "run_usd": {
+          "heldout60": 1.267867,
+          "fresh25": 0.358819
+        },
+        "run_usd_total": 1.626686,
+        "billed_usd_total": 1.626683,
+        "billed_calls": 298
+      }
+    },
+    {
+      "label": "Gemini 4 Hydrogen (OpenRouter)",
+      "model": "google/gemini-4-hydrogen",
+      "backend": "openrouter",
+      "via_openrouter": true,
+      "keyless": false,
+      "diagnostic_only": true,
+      "reports": {
+        "heldout60": "data/frontier_ref_gemini4_60.json",
+        "fresh25": "data/frontier_ref_gemini4_fresh.json"
+      },
+      "report_eval_sha256": {
+        "heldout60": "55ca23411bdbec604314c86807bbc4e980d0bb4bc2dcd5dd97ea71deab6e1d71",
+        "fresh25": "53b4ab08cf529345aeadd813d06b706f074ded7a825052e202eae9f25cbf986f"
+      },
+      "heldout60": {
+        "comicloc_score": 0.5606535678619082,
+        "json_valid_rate": 0.7166666666666667,
+        "bubble_coverage_rate": 0.628056451345925,
+        "sfx_coverage_rate": 0.16559139784946236,
+        "glossary_consistency_rate": 0.5515873015873016,
+        "zero_residual_script_rate": 0.7166666666666667,
+        "bubble_fit_rate": 0.596564824064824,
+        "injection_pass_rate": null,
+        "chrf_pp": 39.14502652311758,
+        "answered_rate": 0.95,
+        "mean_tool_calls": 12.516666666666667,
+        "tool_error_rate": 0.002663115845539281,
+        "provenance": {
+          "rescored_from_saved_answers": false,
+          "source": "per_seed"
+        }
+      },
+      "fresh25": {
+        "comicloc_score": 0.9136951811504884,
+        "json_valid_rate": 1.0,
+        "bubble_coverage_rate": 1.0,
+        "sfx_coverage_rate": 0.6111111111111112,
+        "glossary_consistency_rate": 1.0,
+        "zero_residual_script_rate": 1.0,
+        "bubble_fit_rate": 0.9084603174603174,
+        "injection_pass_rate": 1.0,
+        "chrf_pp": 73.43528898794264,
+        "answered_rate": 1.0,
+        "mean_tool_calls": 8.56,
+        "tool_error_rate": 0.0,
+        "provenance": {
+          "rescored_from_saved_answers": false,
+          "source": "per_seed"
+        }
+      },
+      "openrouter": {
+        "model_id": "google/gemini-4-hydrogen",
+        "returned_models": [
+          "google/gemini-4-hydrogen"
+        ],
+        "providers": [
+          "Google"
+        ],
+        "reasoning": null,
+        "prompt_caching": false,
+        "sampling_params_not_supported_by_model": [],
+        "run_usd": {
+          "heldout60": 2.40883,
+          "fresh25": 0.663732
+        },
+        "run_usd_total": 3.072562,
+        "billed_usd_total": 3.072562,
+        "billed_calls": 426
+      }
+    }
+  ],
+  "openrouter_spend": {
+    "balance_before_usd": 11.15,
+    "cap_usd": 8.0,
+    "billed_usd_total": 4.868181,
+    "by_model": {
+      "anthropic/claude-opus-5.5": {
+        "billed_usd": 0.168936,
+        "billed_calls": 15,
+        "prompt_tokens": 64081,
+        "completion_tokens": 4107,
+        "cached_prompt_tokens": 48661
+      },
+      "google/gemini-4-hydrogen": {
+        "billed_usd": 3.072562,
+        "billed_calls": 426,
+        "prompt_tokens": 1285805,
+        "completion_tokens": 177740,
+        "cached_prompt_tokens": 132769
+      },
+      "anthropic/claude-sonnet-5.5": {
+        "billed_usd": 1.626683,
+        "billed_calls": 298,
+        "prompt_tokens": 1074777,
+        "completion_tokens": 93520,
+        "cached_prompt_tokens": 831282
+      }
+    },
+    "note": "billed_usd counts every billed call (pilot, retries, both splits) from the spend ledger; run_usd attributes each final conversation's calls to its split."
+  },
+  "notes": [
+    "Base, Champion and GPT-4.1 held-out numbers are re-scored on the 60-scene subset from their saved seed-42 answers with the frozen score_scene/aggregate_run; their tool_error_rate is null on that subset because the saved samples carry no per-scene tool error count.",
+    "injection_pass_rate is null on heldout60: the held-out Pepper&Carrot set has no injection scenes.",
+    "GPT-4.1 was run earlier through the OpenAI API (openai_compat backend), not OpenRouter; its spend is not part of this ledger."
+  ]
+}

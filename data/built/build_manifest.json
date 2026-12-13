@@ -1,0 +1,44 @@
+{
+  "clean": true,
+  "config_contract": {
+    "context_fields": [
+      "scene"
+    ],
+    "conversation_field": "messages",
+    "grpo_config": "~/.t3/scratch/comicloc-agent/configs/grpo_env_qwen3_4b_whitecircle.yaml",
+    "prompt_field": "prompt",
+    "sft_config": "~/.t3/scratch/comicloc-agent/configs/sft_qwen3_4b_lora.yaml",
+    "tools_field": "tools"
+  },
+  "contamination_rate": 0.0,
+  "counts": {
+    "comicloc-grpo": {
+      "train": 719,
+      "validation": 78
+    },
+    "comicloc-scenes": {
+      "eval": 135,
+      "fresh_eval": 25,
+      "train": 575,
+      "val": 78
+    },
+    "comicloc-sft": {
+      "train": 623,
+      "validation": 73
+    }
+  },
+  "fresh_eval_zero_overlap": true,
+  "hub": {
+    "dry_run": false,
+    "enabled": true,
+    "repos": {
+      "comicloc-grpo": "Sinanxv/comicloc-grpo",
+      "comicloc-scenes": "Sinanxv/comicloc-scenes",
+      "comicloc-sft": "Sinanxv/comicloc-sft"
+    }
+  },
+  "injection_fraction": 0.2,
+  "out_dir": "~/.t3/scratch/comicloc-agent/data/built",
+  "replay_fraction": 0.1,
+  "sft_style": "tool"
+}

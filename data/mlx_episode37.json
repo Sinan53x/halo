@@ -1,0 +1,104 @@
+{
+  "load_seconds": 1.109,
+  "chip": "Apple M4",
+  "os": "27.0.1",
+  "mlx_lm": "0.32.2",
+  "mlx": "0.32.5",
+  "model_bytes": 2263022417,
+  "quantization": {
+    "group_size": 64,
+    "bits": 4,
+    "mode": "affine"
+  },
+  "pages": [
+    {
+      "scene_id": "pc_ep37_p01_kr",
+      "seconds": 32.662,
+      "tokens": 467,
+      "end_to_end_tokens_per_second": 14.3,
+      "turns": 4,
+      "calls": 7,
+      "tool_errors": 0,
+      "parsed": true,
+      "final": "{\"scene_id\": \"pc_ep37_p01_kr\", \"translations\": [{\"id\": \"b01\", \"text_en\": \"T...\"}, {\"id\": \"b02\", \"text_en\": \"It feels good to be here!\"}, {\"id\": \"b03\", \"text_en\": \"Oh, it's market day.\"}, {\"id\": \"b04\", \"text_en\": \"Let's go up and pack our lunch.\"}, {\"id\": \"b05\", \"text_en\": \"I knew you'd like that!\"}], \"sfx_translations\": [], \"glossary_updates\": {}}"
+    },
+    {
+      "scene_id": "pc_ep37_p02_kr",
+      "seconds": 38.378,
+      "tokens": 599,
+      "end_to_end_tokens_per_second": 15.61,
+      "turns": 4,
+      "calls": 9,
+      "tool_errors": 0,
+      "parsed": true,
+      "final": "{\"scene_id\": \"pc_ep37_p02_kr\", \"translations\": [{\"id\": \"b01\", \"text_en\": \"Phantom\"}, {\"id\": \"b02\", \"text_en\": \"Torreya\"}, {\"id\": \"b03\", \"text_en\": \"100 000 Ko\"}, {\"id\": \"b04\", \"text_en\": \"Shichimi\"}, {\"id\": \"b05\", \"text_en\": \"250 000 Ko\"}, {\"id\": \"b06\", \"text_en\": \"Pepper\"}, {\"id\": \"b07\", \"text_en\": \"1 000 000 Ko\"}], \"sfx_translations\": [], \"glossary_updates\": {}}"
+    },
+    {
+      "scene_id": "pc_ep37_p03_kr",
+      "seconds": 42.4,
+      "tokens": 642,
+      "end_to_end_tokens_per_second": 15.14,
+      "turns": 4,
+      "calls": 9,
+      "tool_errors": 0,
+      "parsed": true,
+      "final": "{\"scene_id\": \"pc_ep37_p03_kr\", \"translations\": [{\"id\": \"b01\", \"text_en\": \"I've gotta put this all over the place.\"}, {\"id\": \"b02\", \"text_en\": \"All the way out here.\"}, {\"id\": \"b03\", \"text_en\": \"Let's get out of here before we're discovered.\"}, {\"id\": \"b04\", \"text_en\": \"We have a more important problem right now...\"}, {\"id\": \"b05\", \"text_en\": \"That light...\"}, {\"id\": \"b06\", \"text_en\": \"I'm sure we're near our den.\"}, {\"id\": \"b07\", \"text_en\": \"Gotcha!\"}], \"sfx_translations\": [], \"glossary_updates\": {}}"
+    },
+    {
+      "scene_id": "pc_ep37_p04_kr",
+      "seconds": 40.104,
+      "tokens": 569,
+      "end_to_end_tokens_per_second": 14.19,
+      "turns": 4,
+      "calls": 7,
+      "tool_errors": 0,
+      "parsed": true,
+      "final": "{\"scene_id\": \"pc_ep37_p04_kr\", \"translations\": [{\"id\": \"b01\", \"text_en\": \"What human keeps bothering me like this?\"}, {\"id\": \"b02\", \"text_en\": \"It's an honor to meet you, Phoenix!\"}, {\"id\": \"b03\", \"text_en\": \"I'm Pepper, a witch of Chaosah.\"}, {\"id\": \"b04\", \"text_en\": \"I've recently absorbed large amounts of Rea's dragon, and since then, this has started growing in my body every day...\"}, {\"id\": \"b05\", \"text_en\": \"It can paralyze all my powers and eventually kill me.\"}], \"sfx_translations\": [], \"glossary_updates\": {}}"
+    },
+    {
+      "scene_id": "pc_ep37_p05_kr",
+      "seconds": 90.25,
+      "tokens": 1632,
+      "end_to_end_tokens_per_second": 18.08,
+      "turns": 4,
+      "calls": 10,
+      "tool_errors": 0,
+      "parsed": true,
+      "final": "{\"scene_id\": \"pc_ep37_p05_kr\", \"translations\": [{\"id\": \"b01\", \"text_en\": \"Hmm...\"}, {\"id\": \"b02\", \"text_en\": \"I'm sorry...\"}, {\"id\": \"b03\", \"text_en\": \"...so I need your Phoenix tears to heal you, right?\"}, {\"id\": \"b04\", \"text_en\": \"Yes, that's my only hope.\"}, {\"id\": \"b05\", \"text_en\": \"*sigh*\"}, {\"id\": \"b06\", \"text_en\": \"...so what are you waiting for?\"}, {\"id\": \"b07\", \"text_en\": \"Make me cry.\"}, {\"id\": \"b08\", \"text_en\": \"And do it in one minute!\"}, {\"id\": \"b09\", \"text_en\": \"Yeah?!\"}, {\"id\": \"b10\", \"text_en\": \"Make you cry?!\"}, {\"id\": \"b11\", \"text_en\": \"I didn't know you were so sensitive...\"}, {\"id\": \"b12\", \"text_en\": \"You're so sensitive, huh?!\"}, {\"id\": \"b13\", \"text_en\": \"Eh...\"}, {\"id\": \"b14\", \"text_en\": \"Yeah!\"}, {\"id\": \"b15\", \"text_en\": \"I mean, think about all the people starving around the world.\"}, {\"id\": \"b16\", \"text_en\": \"I'll try.\"}, {\"id\": \"b17\", \"text_en\": \"Oh, no, no, no!\"}, {\"id\": \"b18\", \"text_en\": \"I have a better idea:\"}, {\"id\": \"b19\", \"text_en\": \"The people you love.\"}, {\"id\": \"b20\", \"text_en\": \"Not enough?\"}, {\"id\": \"b21\", \"text_en\": \"The animals we abandoned?\"}, {\"id\": \"b22\", \"text_en\": \"Those animals we abandoned are so pitiful...\"}], \"sfx_translations\": [], \"glossary_updates\": {}}"
+    },
+    {
+      "scene_id": "pc_ep37_p06_kr",
+      "seconds": 60.207,
+      "tokens": 1020,
+      "end_to_end_tokens_per_second": 16.94,
+      "turns": 4,
+      "calls": 10,
+      "tool_errors": 0,
+      "parsed": true,
+      "final": "{\"scene_id\": \"pc_ep37_p06_kr\", \"translations\": [{\"id\": \"b01\", \"text_en\": \"Now... how are you feeling?\"}, {\"id\": \"b02\", \"text_en\": \"Not in the mood to cry, are you?\"}, {\"id\": \"b03\", \"text_en\": \"Playing around now?!\"}, {\"id\": \"b04\", \"text_en\": \"That's all you've got?!\"}, {\"id\": \"b05\", \"text_en\": \"They at least had a chance to use something!\"}, {\"id\": \"b06\", \"text_en\": \"Even if it was tragedy!\"}, {\"id\": \"b07\", \"text_en\": \"For effort!\"}, {\"id\": \"b08\", \"text_en\": \"For effort!\"}, {\"id\": \"b09\", \"text_en\": \"But you?!\"}, {\"id\": \"b10\", \"text_en\": \"You just came in with your body!\"}, {\"id\": \"b11\", \"text_en\": \"Get down, you little pest!\"}, {\"id\": \"b12\", \"text_en\": \"Go home and get ready properly!\"}], \"sfx_translations\": [], \"glossary_updates\": {}}"
+    },
+    {
+      "scene_id": "pc_ep37_p07_kr",
+      "seconds": 62.431,
+      "tokens": 1055,
+      "end_to_end_tokens_per_second": 16.9,
+      "turns": 4,
+      "calls": 10,
+      "tool_errors": 0,
+      "parsed": true,
+      "final": "{\"scene_id\": \"pc_ep37_p07_kr\", \"translations\": [{\"id\": \"b01\", \"text_en\": \"Eeek! Think, Pepper! Think of a sad story.\"}, {\"id\": \"b02\", \"text_en\": \"You can do it.\"}, {\"id\": \"b03\", \"text_en\": \"You can do it.\"}, {\"id\": \"b04\", \"text_en\": \"No...\"}, {\"id\": \"b05\", \"text_en\": \"I can't think.\"}, {\"id\": \"b06\", \"text_en\": \"HEY! GET OUT!\"}, {\"id\": \"b07\", \"text_en\": \"If you don't pay, get out of my shop right now!\"}, {\"id\": \"b08\", \"text_en\": \"Oh, what a bother...\"}, {\"id\": \"b09\", \"text_en\": \"CARROT!\"}, {\"id\": \"b10\", \"text_en\": \"You don't have time to worry about me right now!\"}, {\"id\": \"b11\", \"text_en\": \"WHAT?!\"}, {\"id\": \"b12\", \"text_en\": \"Oh, right...\"}, {\"id\": \"b13\", \"text_en\": \"I'll take this.\"}], \"sfx_translations\": [], \"glossary_updates\": {}}"
+    },
+    {
+      "scene_id": "pc_ep37_p08_kr",
+      "seconds": 59.705,
+      "tokens": 998,
+      "end_to_end_tokens_per_second": 16.72,
+      "turns": 4,
+      "calls": 10,
+      "tool_errors": 0,
+      "parsed": true,
+      "final": "{\"scene_id\": \"pc_ep37_p08_kr\", \"translations\": [{\"id\": \"b01\", \"text_en\": \"Ah! You again.\"}, {\"id\": \"b02\", \"text_en\": \"You're so fast...\"}, {\"id\": \"b03\", \"text_en\": \"With metal weapons?!\"}, {\"id\": \"b04\", \"text_en\": \"Joking?!\"}, {\"id\": \"b05\", \"text_en\": \"You think I'll let you...\"}, {\"id\": \"b06\", \"text_en\": \"HEY!\"}, {\"id\": \"b07\", \"text_en\": \"NO!\"}, {\"id\": \"b08\", \"text_en\": \"That's too much!\"}, {\"id\": \"b09\", \"text_en\": \"Move, Carrot!\"}, {\"id\": \"b10\", \"text_en\": \"You have to hold your tears!\"}], \"sfx_translations\": [{\"id\": \"s01\", \"text_en\": \"Tap\"}, {\"id\": \"s02\", \"text_en\": \"Tap\"}, {\"id\": \"s03\", \"text_en\": \"Tap\"}, {\"id\": \"s04\", \"text_en\": \"Crack!\"}, {\"id\": \"s05\", \"text_en\": \"Crack!\"}, {\"id\": \"s06\", \"text_en\": \"Crack!\"}], \"glossary_updates\": {}}"
+    }
+  ],
+  "mlx_peak_bytes": 3485988568
+}

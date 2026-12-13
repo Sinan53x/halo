@@ -1,0 +1,87 @@
+{
+ "dataset": "ComicLoc-Agent Pepper&Carrot localization set",
+ "attribution": "David Revoy & Pepper&Carrot contributors (https://www.peppercarrot.com, CC BY 4.0)",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "upstream": "https://framagit.org/peppercarrot/webcomics",
+ "changes_made": [
+  "Extracted speech-bubble/SFX text from official per-language Inkscape SVGs (no artwork modified).",
+  "Aligned KO/ZH/JA text objects to the official English lettering by SVG id and position.",
+  "Derived char_budget, reading order, speaker and Korean honorific labels; added glossary seeds from names-reference .po files.",
+  "Dropped title/credits/patron-support boilerplate; split by whole episode."
+ ],
+ "records": [
+  {
+   "url": "https://www.peppercarrot.com/0_sources/README.md",
+   "kind": "upstream",
+   "license": "CC-BY-4.0",
+   "note": "Webcomics source repository README: content licensed CC BY 4.0.",
+   "mode": "firecrawl",
+   "status": "archived",
+   "license_evidence": "License Content in this repository is licensed under the \\[Creative Commons Attribution 4.0 International\\](https://creativecommons.org/licenses/by/4.0",
+   "sha256": "1a1c0390e0b50bd6ca7e5e96fc9926bbd8e6f0842c687ee3bef043ed829e4f92",
+   "bytes": 2178,
+   "retrieved": "2026-12-06"
+  },
+  {
+   "url": "https://www.peppercarrot.com/en/license/index.html",
+   "kind": "license",
+   "license": "CC-BY-4.0",
+   "note": "Pepper&Carrot license / credits page (redirects to about#credits).",
+   "mode": "firecrawl",
+   "status": "archived",
+   "license_evidence": "ps://www.peppercarrot.com/core/img/ccby-large.jpg)](https://creativecommons.org/licenses/by/4.0/deed.en) Pepper&Carrot webcomics, translations and artwork",
+   "sha256": "9ec34c0c84c6e50ed787498efb32b00d5735d28fc63c7b16a27d64aae5f1d0bb",
+   "bytes": 49713,
+   "retrieved": "2026-12-06"
+  },
+  {
+   "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+   "kind": "license",
+   "license": "CC-BY-4.0",
+   "note": "CC BY 4.0 legal code.",
+   "mode": "firecrawl",
+   "status": "archived",
+   "license_evidence": "[Skip to content](https://creativecommons.org/licenses/by/4.0/legalcode.en#main-content-marker) Languages available Baha",
+   "sha256": "2efa9a650b0c5e467d56620c402aa09fc09ec8f76077ea15938d5e56c21c5946",
+   "bytes": 25180,
+   "retrieved": "2026-12-06"
+  },
+  {
+   "url": "https://www.peppercarrot.com/0_sources/1_translation-names-references/kr.po",
+   "kind": "glossary",
+   "license": "CC-BY-4.0",
+   "note": "Korean character/place-name glossary (translation names references).",
+   "mode": "firecrawl",
+   "status": "archived",
+   "license_evidence": "inherits repository license (see webcomics README.md)",
+   "sha256": "788d77489da51a11962e7617995ee3cf35b74175705e0fc1543866f7c061b66a",
+   "bytes": 11327,
+   "retrieved": "2026-12-06"
+  },
+  {
+   "url": "https://www.peppercarrot.com/0_sources/1_translation-names-references/cn.po",
+   "kind": "glossary",
+   "license": "CC-BY-4.0",
+   "note": "Chinese character/place-name glossary.",
+   "mode": "firecrawl",
+   "status": "archived",
+   "license_evidence": "inherits repository license (see webcomics README.md)",
+   "sha256": "43dfd478b3edd62d40aec4cee213dcc7cefcc94af87638a06f988734a14a854b",
+   "bytes": 11136,
+   "retrieved": "2026-12-06"
+  },
+  {
+   "url": "https://www.peppercarrot.com/0_sources/1_translation-names-references/ja.po",
+   "kind": "glossary",
+   "license": "CC-BY-4.0",
+   "note": "Japanese character/place-name glossary.",
+   "mode": "firecrawl",
+   "status": "archived",
+   "license_evidence": "inherits repository license (see webcomics README.md)",
+   "sha256": "118e8e797bdce01836ecdc67d8ec3cc51d05b7d22cfd9dcf43f877514b8c3e9c",
+   "bytes": 10984,
+   "retrieved": "2026-12-06"
+  }
+ ]
+}

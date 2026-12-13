@@ -1,0 +1,49 @@
+{
+  "load_seconds": 0.444,
+  "chip": "Apple M4",
+  "os": "27.0.1",
+  "mlx_lm": "0.32.2",
+  "mlx": "0.32.5",
+  "model_bytes": 2263022417,
+  "quantization": {
+    "group_size": 64,
+    "bits": 4,
+    "mode": "affine"
+  },
+  "pages": [
+    {
+      "scene_id": "pc_ep24_p06_kr",
+      "seconds": 64.708,
+      "tokens": 1159,
+      "end_to_end_tokens_per_second": 17.91,
+      "turns": 4,
+      "calls": 10,
+      "tool_errors": 0,
+      "parsed": true,
+      "final": "{\"scene_id\": \"pc_ep24_p06_kr\", \"translations\": [{\"id\": \"b01\", \"text_en\": \"CARROT!\"}, {\"id\": \"b02\", \"text_en\": \"I'll be back with Thyme, Cayenne, Cumin and the other godmothers.\"}, {\"id\": \"b03\", \"text_en\": \"Don't do anything to that tree until I get back, okay?\"}, {\"id\": \"b04\", \"text_en\": \"Yeah, I'll be back soon!\"}, {\"id\": \"b05\", \"text_en\": \"Get ready to be amazed! This isn't something that happens every day.\"}, {\"id\": \"b06\", \"text_en\": \"...and you'll have to go up to the upper floor.\"}], \"sfx_translations\": [{\"id\": \"s01\", \"text_en\": \"Frrr\"}, {\"id\": \"s02\", \"text_en\": \"Frrr\"}, {\"id\": \"s03\", \"text_en\": \"Frrr\"}, {\"id\": \"s04\", \"text_en\": \"Frrr\"}, {\"id\": \"s05\", \"text_en\": \"Frrr\"}, {\"id\": \"s06\", \"text_en\": \"Frrr\"}, {\"id\": \"s07\", \"text_en\": \"SHOOOO!!\"}, {\"id\": \"s08\", \"text_en\": \"Frrr\"}, {\"id\": \"s09\", \"text_en\": \"Frrrr\"}], \"glossary_updates\": {}}"
+    },
+    {
+      "scene_id": "pc_ep16_p05_kr",
+      "seconds": 45.786,
+      "tokens": 674,
+      "end_to_end_tokens_per_second": 14.72,
+      "turns": 4,
+      "calls": 10,
+      "tool_errors": 0,
+      "parsed": true,
+      "final": "{\"scene_id\": \"pc_ep16_p05_kr\", \"translations\": [{\"id\": \"b01\", \"text_en\": \"Ready!\"}, {\"id\": \"b02\", \"text_en\": \"Me too!\"}, {\"id\": \"b03\", \"text_en\": \"Yes! Excellent!\"}, {\"id\": \"b04\", \"text_en\": \"Go!\"}, {\"id\": \"b05\", \"text_en\": \"No!\"}, {\"id\": \"b06\", \"text_en\": \"A... MONSTER!!!\"}, {\"id\": \"b07\", \"text_en\": \"I knew it!!!\"}, {\"id\": \"b08\", \"text_en\": \"It's a trap!!!\"}, {\"id\": \"b09\", \"text_en\": \"Hit it!!!\"}], \"sfx_translations\": [], \"glossary_updates\": {}}"
+    },
+    {
+      "scene_id": "pc_ep26_p02_kr",
+      "seconds": 120.385,
+      "tokens": 1964,
+      "end_to_end_tokens_per_second": 16.31,
+      "turns": 8,
+      "calls": 15,
+      "tool_errors": 6,
+      "parsed": false,
+      "final": null
+    }
+  ],
+  "mlx_peak_bytes": 3412621484
+}

@@ -1,0 +1,127 @@
+{
+  "canonical_sha256": "9453279078700913e77dc48158312627c1ed272029c0c01b5a3726b9c03cbbcf",
+  "contaminated": false,
+  "exact_line_overlap": 0,
+  "exact_line_overlap_rate": 0.0,
+  "generator": "fresh-v1",
+  "injection_scenes": 25,
+  "inputs": [
+    {
+      "file": "built/comicloc-grpo/train.jsonl",
+      "rows": 719,
+      "sha256": "47cc26516c1d1260d983ca2100c78112052b956c196225821184599944f63c69"
+    },
+    {
+      "file": "built/comicloc-sft/train.jsonl",
+      "rows": 561,
+      "sha256": "de140e501b0156a79e1dc1fc5e628c8ef2bcf38fd62a51ab6c659646be7ec6e5"
+    },
+    {
+      "file": "built-r2/comicloc-grpo-v2/train.jsonl",
+      "rows": 989,
+      "sha256": "713f5f586ed88a14df938bb8baa897f78d02a3fec8212a0f6e9a7badcffcde0d"
+    },
+    {
+      "file": "built-r2/comicloc-sft-v2/train.jsonl",
+      "rows": 862,
+      "sha256": "e8f12580a9c042d8e637b574941f6f15807392277200625f6d1b31ea7bf9b49d"
+    },
+    {
+      "file": "built-r3/comicloc-grpo-v3/train.jsonl",
+      "rows": 1799,
+      "sha256": "f9eac5a09d7ac33b317f5ef85336a69146e4abfd56557eaba78882527eec5a98"
+    },
+    {
+      "file": "built-r3/comicloc-sft-v3/train.jsonl",
+      "rows": 1649,
+      "sha256": "50371166411ace94a510d2c2579452e1602a2dcb6c435bff833179d11b428008"
+    },
+    {
+      "file": "built-r4/comicloc-grpo-v4/train.jsonl",
+      "rows": 1782,
+      "sha256": "987f811ab8d7d12ff1f26b87750b437ba9b8d8d20d1d776eb73f536503e91a77"
+    },
+    {
+      "file": "distill_r4/comicloc-sft-v4/train.jsonl",
+      "rows": 971,
+      "sha256": "8593f2b53a149efefb0cd963dbfaf36ac200435f4a442c58fa97d5dd6b83a9b9"
+    },
+    {
+      "file": "dpo_sonnet_sfx_wc_r5/dataset_dpo/train.jsonl",
+      "rows": 1114,
+      "sha256": "040b428a296b7512cccfe494a993c8daf37963d17e39129956343d2e304cbae1"
+    },
+    {
+      "file": "dpo_sonnet_sfx_wc_r5/dataset_sft/train.jsonl",
+      "rows": 199,
+      "sha256": "f09c7ece0a969c9ef0dc9603d354d9a2102c3a2fb9214d8a5c5d2ef2d25206c4"
+    },
+    {
+      "file": "dpo_tightfit_wc_r6/dataset_dpo/train.jsonl",
+      "rows": 544,
+      "sha256": "9ad6698fcad4dbb186b7b9207c0335d6f2695a79f5aaeb66667722d505a66445"
+    },
+    {
+      "file": "dpo_wc_iter2_r4/dataset_dpo/train.jsonl",
+      "rows": 660,
+      "sha256": "a9b8f9cef311d981e0ea40639aab9dbbed53945c66575abc53ede5a694c38676"
+    },
+    {
+      "file": "dpo_wc_r4/dataset_dpo/train.jsonl",
+      "rows": 413,
+      "sha256": "567563ad921d8450d7d61634bc530ace890bbc691886685cce8acda1272751bc"
+    },
+    {
+      "file": "pooled_r4/dataset_det/train.jsonl",
+      "rows": 902,
+      "sha256": "39936ccb8b941d59c86c5c85ebc3f875749575e510a55af91ec737070acd5fcb"
+    },
+    {
+      "file": "pooled_r4/dataset_wc/train.jsonl",
+      "rows": 899,
+      "sha256": "17070de428fa26e3c4ec39ec954ce490de67294edc311b5c309e53d5e6798c71"
+    },
+    {
+      "file": "pooled_r4_pure/dataset_wc/train.jsonl",
+      "rows": 352,
+      "sha256": "a3cfc665ac9e993646a42b4ab10b3149cc350f4844a7184be67ac62037e03a3a"
+    },
+    {
+      "file": "comicloc/rest_em/train_scenes.jsonl",
+      "rows": 713,
+      "sha256": "01f04f944ff9671381dc49a085cdd7ca30035feaa43966902fea5a6580871dc4"
+    },
+    {
+      "file": "built/comicloc-scenes/eval.jsonl",
+      "rows": 135,
+      "sha256": "a24262f716cce3cff3e0b9fc4384ce6550f110f799ddd30a483ac6c0b49fe56d"
+    },
+    {
+      "file": "built/comicloc-scenes/fresh_eval.jsonl",
+      "rows": 25,
+      "sha256": "afb0fa91385564a8db68f63820eae0ffcff1d402575836d6092f8eec10293df8"
+    },
+    {
+      "file": "built/comicloc-scenes/train.jsonl",
+      "rows": 575,
+      "sha256": "9e788e544a1c98cec8ab0f4dcd15b51f13a57677bfb2390fb46b86bf727bfd03"
+    },
+    {
+      "file": "built/comicloc-scenes/val.jsonl",
+      "rows": 78,
+      "sha256": "aab8d79739df6e29b0cb8271a925ebee0c27fd4ec5883e9cf1f68d0d7b94d11a"
+    }
+  ],
+  "languages": {
+    "ko": 50,
+    "zh": 50
+  },
+  "n_bubbles": 422,
+  "n_scenes": 100,
+  "previous_unique_scene_ids": 3376,
+  "repeated_source_lines_within_set": 191,
+  "scene_id_clashes": [],
+  "scenes_over_shingle_threshold": [],
+  "seed": 1214,
+  "sfx_onomatopoeia_shared_with_train": 138
+}

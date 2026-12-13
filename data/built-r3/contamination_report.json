@@ -1,0 +1,71 @@
+{
+  "fresh_eval": {
+    "bubble": {
+      "clean": true,
+      "compared": {
+        "protected": 50,
+        "reference": 5406
+      },
+      "english_exact": [],
+      "english_near": [],
+      "episode_leaks": [],
+      "exact": [],
+      "level": "bubble",
+      "near": []
+    },
+    "clean": true,
+    "n_fresh_eval": 25,
+    "n_train_val_checked": 1613,
+    "path": "~/.t3/scratch/comicloc-agent/data/built/comicloc-scenes/fresh_eval.jsonl",
+    "scene": {
+      "clean": true,
+      "compared": {
+        "protected": 25,
+        "reference": 1493
+      },
+      "english_exact": [],
+      "english_near": [],
+      "episode_leaks": [],
+      "exact": [],
+      "level": "scene",
+      "near": []
+    },
+    "sha256_prefix": "afb0fa91"
+  },
+  "held_out_eval": {
+    "bubble": {
+      "clean": true,
+      "compared": {
+        "protected": 1003,
+        "reference": 4775
+      },
+      "english_exact": [],
+      "english_near": [],
+      "episode_leaks": [],
+      "exact": [],
+      "level": "bubble",
+      "near": []
+    },
+    "metadata_audit": {
+      "checked": 1000,
+      "duplicate_scene_ids": [],
+      "errors": [],
+      "n_errors": 0,
+      "ok": true,
+      "total_rows": 1748
+    },
+    "scene": {
+      "clean": true,
+      "compared": {
+        "protected": 297,
+        "reference": 1326
+      },
+      "english_exact": [],
+      "english_near": [],
+      "episode_leaks": [],
+      "exact": [],
+      "level": "scene",
+      "near": []
+    }
+  }
+}

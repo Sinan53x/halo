@@ -114,3 +114,11 @@ keys/
 
 # Halo Competition: raw agent sessions stay out of git; the manifest says where the redacted archive goes
 /trajectories/
+
+# Local evaluation reports expanded from the checked-in compressed copies.
+/eval_results/
+/eval_results_r[2-6]/
+/hf_space/dist/
+/demo-app/dist/
+/demo-app/node_modules/
+/demo-app/*.tsbuildinfo

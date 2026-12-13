@@ -1,0 +1,109 @@
+# ComicLoc-Agent round 3 stage 2b (full run): environmental GRPO with the deterministic ComicLoc rewards PLUS the
+# round 2 White Circle policy term that reads the WHOLE trajectory (`view: full`: tool outputs are context;
+# assistant text and tool-call arguments are scored completion events).
+# Halo 1.3.0, scripts/training/grpo/environmental.py via scripts/train_comicloc_env_grpo.py (registers `comicloc`).
+#
+# Round 3 changes vs round 2: comicloc-grpo-v3, LoRA rank 64 / alpha 128 to match the R3 SFT adapter, 60 steps
+# (round 2's validation and held-out peak sat at steps 40-60; checkpoints every 20 keep 20/40/60) at lr 1.2e-5 with
+# 5 warmup steps. beta 0.02, rollout_max_tokens 3072, max_prompt_length 4096 and the 1x32 accumulation are unchanged.
+# The White Circle term keeps the live round 2 multilingual policy (configs/whitecircle_policy_r2.yaml, provisioned as
+# WHITECIRCLE_POLICY_ID_R2 in .env; launchers export it as WHITECIRCLE_POLICY_ID) at weight 0.20.
+#
+# Identical to configs/grpo_env_qwen3_4b_det_r3.yaml except `rewards:` and `output_dir`, so det-vs-WC is a clean
+# ablation. Placeholders replaced by scripts/launch_*.sh before launch: HF_NAMESPACE <- $HF_NAMESPACE,
+# WHITECIRCLE_ENV_ID <- $WHITECIRCLE_ENV_ID, WHITECIRCLE_POLICY_ID <- the round 2 policy id exported at launch
+# (WHITECIRCLE_POLICY_ID_R2 in .env).
+#
+# White Circle is used ONLY here, at training time. Eval (scripts/run_full_eval.sh) never calls it and needs no key.
+# Needs WHITECIRCLE_API_KEY in the trainer's environment (Halo reads it; it is never written to a file or logged).
+#
+# Every key is declared by a dataclass the entry point parses; the reward term keys by halo/rewards/terms.py
+# (WhiteCircleTerm: environment_id, policies, checklist, region, view, max_retries, request_timeout,
+# max_concurrency, on_error, name, weight, exponent). scripts/verify_submission.py checks both.
+#
+# Launch (Halo image; vLLM server on GPU 0 first):
+#   WHITECIRCLE_API_KEY=wc-... CUDA_VISIBLE_DEVICES=1 \
+#     torchrun --nproc_per_node=1 scripts/train_comicloc_env_grpo.py <rendered copy> --report_to=none
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507   # launchers pass --model_name_or_path=<merged SFT checkpoint> if any
+attn_implementation: flash_attention_2
+
+# --- Environment (EnvironmentConfig) ---
+environment_type: comicloc
+max_turns: 8          # the env's own default: glossary lookup/update, fit and continuity checks, final JSON
+rewards:
+  - source: environment   # the deterministic ComicLoc grade (reward/objective) + the env's declared shaping terms
+  - source: whitecircle   # the live round 2 multilingual trajectory policy (comicloc/env/whitecircle_policy.py policies_file_r2)
+    name: comicloc_policy
+    environment_id: WHITECIRCLE_ENV_ID
+    policies: [WHITECIRCLE_POLICY_ID]
+    region: us
+    view: full
+    weight: 0.20
+    max_concurrency: 1  # conservative for the 5 policy-checks/sec promo cap; ask #support-whitecircle for a project bump before raising
+    on_error: neutral     # an outage scores this term 0 and keeps the episode; the training wrapper aborts if verdict coverage drops
+
+# --- Ray workers / rollout server (AsyncRolloutConfig) ---
+rollout_actor_budget: 16
+rollout_server_url: "http://localhost:8000"
+enable_prefetch: false   # one server: roll out, then train on-policy
+rollout_temperature: 1.0
+rollout_max_tokens: 3072
+
+# --- Dataset (EnvironmentalGRPOScriptArguments) ---
+dataset:
+- HF_NAMESPACE/comicloc-grpo-v3
+prompt_field: prompt
+context_fields:
+- scene
+max_prompt_length: 4096
+
+# --- GRPO ---
+num_generations: 8
+num_generations_eval: 1
+beta: 0.02               # looser KL than round 1 so the tuned weights can move the policy
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+use_chunked_grpo_logprobs: true   # forward 1 unpadded trajectory per call + chunked 152k-vocab logprobs (~16 GiB peak VRAM)
+eval_rollout_batch_size: 8
+
+# --- Training ---
+per_device_train_batch_size: 1   # 1 completion x 32 accumulation = 4 prompts x 8 generations per step (zero padding OOM)
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 32
+max_steps: 60
+learning_rate: 1.2e-05
+lr_scheduler_type: cosine
+warmup_steps: 5
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Output ---
+output_dir: checkpoints/comicloc-r3-grpo-wc-qwen3-4b
+eval_strategy: steps
+eval_steps: 20
+save_steps: 20
+save_total_limit: 4
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+log_completions: true
+num_completions_to_print: 2
+
+# --- PEFT ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj

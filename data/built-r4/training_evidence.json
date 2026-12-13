@@ -1,0 +1,142 @@
+{
+  "comicloc-r4-dpo-iter2-from-restem/checkpoint-166": {
+    "alpha": 128,
+    "args": {
+      "beta": 0.1,
+      "data_seed": null,
+      "gradient_accumulation_steps": 4,
+      "learning_rate": 1.5e-05,
+      "max_length": 6144,
+      "num_train_epochs": 2.0,
+      "per_device_train_batch_size": 2,
+      "seed": 42,
+      "warmup_steps": 10
+    },
+    "epoch": 2.0,
+    "init": "/outputs/comicloc-r4-rest-em-wc-ep2-merged",
+    "lora_rank": 64,
+    "max_steps": 166,
+    "sha256": {
+      "adapter_config.json": "38536fdda63b9810f321cf4a7f24e29396963eb0a817957189d708e01e88eaa9",
+      "trainer_state.json": "a52b6b467f7b0ebe0f3d669aabe9823fb6c4d0248fb87ef7d7fcca4178a3e5f6",
+      "training_args.bin": "1bb8f2861bea5d2b608fab240da3b05691575b42cd5e8d79fb4cd129a8560582"
+    }
+  },
+  "comicloc-r4-dpo-iter2-from-restem/checkpoint-83": {
+    "alpha": 128,
+    "args": {
+      "beta": 0.1,
+      "data_seed": null,
+      "gradient_accumulation_steps": 4,
+      "learning_rate": 1.5e-05,
+      "max_length": 6144,
+      "num_train_epochs": 2.0,
+      "per_device_train_batch_size": 2,
+      "seed": 42,
+      "warmup_steps": 10
+    },
+    "epoch": 1.0,
+    "init": "/outputs/comicloc-r4-rest-em-wc-ep2-merged",
+    "lora_rank": 64,
+    "max_steps": 166,
+    "sha256": {
+      "adapter_config.json": "38536fdda63b9810f321cf4a7f24e29396963eb0a817957189d708e01e88eaa9",
+      "trainer_state.json": "ef4dac46eae4fffe7fb221942f02b7d9f23981124ed1ac6b5f061534aabde2a1",
+      "training_args.bin": "1bb8f2861bea5d2b608fab240da3b05691575b42cd5e8d79fb4cd129a8560582"
+    }
+  },
+  "comicloc-r4-dpo-wc/checkpoint-104": {
+    "alpha": 128,
+    "args": {
+      "beta": 0.1,
+      "data_seed": null,
+      "gradient_accumulation_steps": 4,
+      "learning_rate": 1.5e-05,
+      "max_length": 6144,
+      "num_train_epochs": 2.0,
+      "per_device_train_batch_size": 2,
+      "seed": 42,
+      "warmup_steps": 10
+    },
+    "epoch": 2.0,
+    "init": "Sinanxv/comicloc-qwen3-4b",
+    "lora_rank": 64,
+    "max_steps": 104,
+    "sha256": {
+      "adapter_config.json": "b6bdcea32e87821acc7bff3a11d0926fe5e1aa7f123c07b9ea8ba101bfc2e668",
+      "trainer_state.json": "9fe445508f5786e0ad6f77ddadbff1fe9f5ec82a16534cf4d188eb56d1c47e4f",
+      "training_args.bin": "3ae9d70ac5e980be0e2df41f5ce10764a464759e7dac474f49cfa0504e5a3b2c"
+    }
+  },
+  "comicloc-r4-dpo-wc/checkpoint-52": {
+    "alpha": 128,
+    "args": {
+      "beta": 0.1,
+      "data_seed": null,
+      "gradient_accumulation_steps": 4,
+      "learning_rate": 1.5e-05,
+      "max_length": 6144,
+      "num_train_epochs": 2.0,
+      "per_device_train_batch_size": 2,
+      "seed": 42,
+      "warmup_steps": 10
+    },
+    "epoch": 1.0,
+    "init": "Sinanxv/comicloc-qwen3-4b",
+    "lora_rank": 64,
+    "max_steps": 104,
+    "sha256": {
+      "adapter_config.json": "b6bdcea32e87821acc7bff3a11d0926fe5e1aa7f123c07b9ea8ba101bfc2e668",
+      "trainer_state.json": "d0e66fada00881af5a4ec761d1138507b99898507c28e7cf754f8597cfb21629",
+      "training_args.bin": "3ae9d70ac5e980be0e2df41f5ce10764a464759e7dac474f49cfa0504e5a3b2c"
+    }
+  },
+  "comicloc-r4-rest-em-wc/checkpoint-37": {
+    "alpha": 128,
+    "epoch": 1.0,
+    "init": "Sinanxv/comicloc-qwen3-4b",
+    "lora_rank": 64,
+    "max_logged_learning_rate": 2.5e-05,
+    "max_steps": 74,
+    "sha256": {
+      "adapter_config.json": "c56acc8fbdb1a9ba0b7b85c181a61befba2b9aaed0da79ed2970fc479c498540",
+      "trainer_state.json": "fb2e2328d4360a8da0658bbd8c977e7fdb1ebc6ae3e68fb2d9c38cf3ae818edb"
+    }
+  },
+  "comicloc-r4-rest-em-wc/checkpoint-74": {
+    "alpha": 128,
+    "epoch": 2.0,
+    "init": "Sinanxv/comicloc-qwen3-4b",
+    "lora_rank": 64,
+    "max_logged_learning_rate": 2.5e-05,
+    "max_steps": 74,
+    "sha256": {
+      "adapter_config.json": "c56acc8fbdb1a9ba0b7b85c181a61befba2b9aaed0da79ed2970fc479c498540",
+      "trainer_state.json": "3bd8b61eff34c0b8594b97cf0ed64690175eedc7592d62bf8859c693c5c32f06"
+    }
+  },
+  "comicloc-r4-sft/checkpoint-43": {
+    "alpha": 128,
+    "epoch": 1.0,
+    "init": "Qwen/Qwen3-4B-Instruct-2507",
+    "lora_rank": 64,
+    "max_logged_learning_rate": 5e-05,
+    "max_steps": 86,
+    "sha256": {
+      "adapter_config.json": "80b1a65b08fd621a208d1cea5dfbeec4f4859b6f1a11949029fb9a1b0eedff10",
+      "trainer_state.json": "8aaeb0e2df14554e2b2287bee912463ea1de8268e188e095b046d4ec6bf7250c"
+    }
+  },
+  "comicloc-r4-sft/checkpoint-86": {
+    "alpha": 128,
+    "epoch": 2.0,
+    "init": "Qwen/Qwen3-4B-Instruct-2507",
+    "lora_rank": 64,
+    "max_logged_learning_rate": 5e-05,
+    "max_steps": 86,
+    "sha256": {
+      "adapter_config.json": "80b1a65b08fd621a208d1cea5dfbeec4f4859b6f1a11949029fb9a1b0eedff10",
+      "trainer_state.json": "95c6d2e3c2e46ca68ffa4bb0431d683e0233dac7997d5f85e0aeea38154c62be"
+    }
+  }
+}

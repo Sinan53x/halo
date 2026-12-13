@@ -1,0 +1,22 @@
+{
+  "hardware": "Modal 1x H200 (halo:vllm-0.32.0-1.3.0)",
+  "train_scenes": 713,
+  "total_rollouts": 11408,
+  "runs": [
+    {
+      "tag": "r2_wc40",
+      "rollouts": 4278,
+      "sha256_prefix": "8dfa64fee27a"
+    },
+    {
+      "tag": "r4_sft_ep1",
+      "rollouts": 2852,
+      "sha256_prefix": "5dc95d8e86f0"
+    },
+    {
+      "tag": "r4_dpo_wc_ep2",
+      "rollouts": 4278,
+      "sha256_prefix": "7579a4d0b88e"
+    }
+  ]
+}

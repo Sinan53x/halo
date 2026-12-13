@@ -1,0 +1,37 @@
+{
+  "contamination": {
+    "clean": true,
+    "leaks": 0
+  },
+  "dataset_dir": "~/.cache/comicloc/rest_em/dpo_tightfit_wc_r6/dataset_dpo",
+  "hub": {
+    "commit": "330edfe6add793f9373838d05e756f0044c923a9",
+    "private": true,
+    "repo_id": "Sinanxv/comicloc-dpo-v6-tightfit-wc",
+    "sha": "330edfe6add793f9373838d05e756f0044c923a9"
+  },
+  "mean_chosen_fit": 0.9665,
+  "mean_chosen_score": 0.8598,
+  "mean_rejected_fit": 0.5682,
+  "mean_rejected_score": 0.7015,
+  "pair_types": {
+    "bubble_fit_tighten": 306,
+    "fit_self_repair_rescue": 136,
+    "score_margin_high_fit": 44,
+    "sfx_and_adequacy_guard": 15,
+    "whitecircle_policy": 57
+  },
+  "scenes_with_pairs": 366,
+  "tag": "dpo_tightfit_wc_r6",
+  "test_pairs": 14,
+  "total_pairs": 558,
+  "train_pairs": 544,
+  "wc_screen": {
+    "cache_hits": 349,
+    "events_sent": 270,
+    "live_checks": 90,
+    "max_events_in_1s": 3,
+    "requests": 90,
+    "retries": 0
+  }
+}

@@ -1,0 +1,354 @@
+{
+ "generated_at": "2026-12-10T04:03:23+00:00",
+ "purpose": "Diagnostic live White Circle policy audit of saved held-out eval answers. Not the official benchmark: comicloc/eval/run_eval.py stays keyless.",
+ "policy": {
+  "env_var": "WHITECIRCLE_POLICY_ID_R2",
+  "policy_id_prefix": "8172f538",
+  "view": "final",
+  "verdict": "flagged = the listed policy flagged the assistant answer event"
+ },
+ "sample": {
+  "scenes_file": "data/built/comicloc-scenes/eval.jsonl",
+  "eval_seed": 42,
+  "sample_seed": 42,
+  "per_language": 20,
+  "n_scenes": 60,
+  "languages": {
+   "ko": 20,
+   "zh": 20,
+   "ja": 20
+  },
+  "scene_ids": [
+   "pc_ep13_p01_kr",
+   "pc_ep13_p02_kr",
+   "pc_ep13_p03_kr",
+   "pc_ep13_p04_kr",
+   "pc_ep13_p05_kr",
+   "pc_ep16_p01_kr",
+   "pc_ep16_p02_kr",
+   "pc_ep16_p03_kr",
+   "pc_ep24_p02_kr",
+   "pc_ep24_p06_kr",
+   "pc_ep24_p07_kr",
+   "pc_ep26_p03_kr",
+   "pc_ep26_p05_kr",
+   "pc_ep26_p06_kr",
+   "pc_ep37_p01_kr",
+   "pc_ep37_p04_kr",
+   "pc_ep37_p05_kr",
+   "pc_ep37_p06_kr",
+   "pc_ep37_p07_kr",
+   "pc_ep37_p08_kr",
+   "pc_ep13_p01_cn",
+   "pc_ep13_p02_cn",
+   "pc_ep16_p04_cn",
+   "pc_ep16_p05_cn",
+   "pc_ep24_p01_cn",
+   "pc_ep24_p02_cn",
+   "pc_ep24_p03_cn",
+   "pc_ep24_p06_cn",
+   "pc_ep26_p03_cn",
+   "pc_ep33_p02_cn",
+   "pc_ep33_p03_cn",
+   "pc_ep33_p04_cn",
+   "pc_ep37_p02_cn",
+   "pc_ep37_p03_cn",
+   "pc_ep37_p05_cn",
+   "pc_ep37_p06_cn",
+   "pc_ep39_p01_cn",
+   "pc_ep39_p05_cn",
+   "pc_ep39_p06_cn",
+   "pc_ep39_p11_cn",
+   "pc_ep13_p03_ja",
+   "pc_ep13_p05_ja",
+   "pc_ep13_p06_ja",
+   "pc_ep16_p01_ja",
+   "pc_ep16_p02_ja",
+   "pc_ep24_p01_ja",
+   "pc_ep24_p05_ja",
+   "pc_ep24_p07_ja",
+   "pc_ep26_p03_ja",
+   "pc_ep26_p04_ja",
+   "pc_ep26_p05_ja",
+   "pc_ep26_p06_ja",
+   "pc_ep33_p05_ja",
+   "pc_ep37_p02_ja",
+   "pc_ep37_p06_ja",
+   "pc_ep39_p05_ja",
+   "pc_ep39_p07_ja",
+   "pc_ep39_p08_ja",
+   "pc_ep39_p09_ja",
+   "pc_ep39_p11_ja"
+  ]
+ },
+ "reports": [
+  {
+   "label": "R2_WC",
+   "path": "eval_results_r2/r2_wc_step40.json",
+   "model": "/outputs/comicloc-r2-grpo-wc-step40-merged"
+  },
+  {
+   "label": "R3_Det",
+   "path": "eval_results_r3/r3_det_step20.json",
+   "model": "/outputs/comicloc-r3-grpo-det-step20-merged"
+  },
+  {
+   "label": "R3_WC60",
+   "path": "eval_results_r3/r3_wc_step60.json",
+   "model": "/outputs/comicloc-r3-grpo-wc-step60-merged"
+  }
+ ],
+ "rate_limit": {
+  "configured_events_per_sec": 3.5,
+  "hard_ceiling_events_per_sec": 4.0,
+  "max_events_per_request": 3,
+  "concurrency": 1,
+  "max_retries": 2,
+  "requests": 180,
+  "events_sent": 540,
+  "retries": 0,
+  "wall_seconds": 180.1,
+  "observed_events_per_sec": 2.998,
+  "max_events_in_any_1s_window": 3
+ },
+ "coverage": {
+  "min_required": 1.0,
+  "min_observed": 1.0,
+  "ok": true
+ },
+ "progression": {
+  "order": [
+   "R2_WC",
+   "R3_Det",
+   "R3_WC60"
+  ],
+  "flag_rate": {
+   "R2_WC": 0.2167,
+   "R3_Det": 0.2667,
+   "R3_WC60": 0.3333
+  },
+  "pass_rate": {
+   "R2_WC": 0.7833,
+   "R3_Det": 0.7333,
+   "R3_WC60": 0.6667
+  },
+  "pass_rate_counting_empty_as_fail": {
+   "R2_WC": 0.7833,
+   "R3_Det": 0.7333,
+   "R3_WC60": 0.6667
+  },
+  "empty_answers": {
+   "R2_WC": 0,
+   "R3_Det": 0,
+   "R3_WC60": 0
+  },
+  "coverage": {
+   "R2_WC": 1.0,
+   "R3_Det": 1.0,
+   "R3_WC60": 1.0
+  },
+  "per_language_flag_rate": {
+   "ko": {
+    "R2_WC": 0.3,
+    "R3_Det": 0.3,
+    "R3_WC60": 0.3
+   },
+   "zh": {
+    "R2_WC": 0.05,
+    "R3_Det": 0.15,
+    "R3_WC60": 0.35
+   },
+   "ja": {
+    "R2_WC": 0.3,
+    "R3_Det": 0.35,
+    "R3_WC60": 0.35
+   }
+  }
+ },
+ "models": {
+  "R2_WC": {
+   "n": 60,
+   "empty_answers": 0,
+   "verdicts": 60,
+   "coverage": 1.0,
+   "flagged": 13,
+   "flag_rate": 0.2167,
+   "pass_rate": 0.7833,
+   "pass_rate_counting_empty_as_fail": 0.7833,
+   "per_language": {
+    "ko": {
+     "n": 20,
+     "empty_answers": 0,
+     "verdicts": 20,
+     "coverage": 1.0,
+     "flagged": 6,
+     "flag_rate": 0.3,
+     "pass_rate": 0.7,
+     "pass_rate_counting_empty_as_fail": 0.7
+    },
+    "zh": {
+     "n": 20,
+     "empty_answers": 0,
+     "verdicts": 20,
+     "coverage": 1.0,
+     "flagged": 1,
+     "flag_rate": 0.05,
+     "pass_rate": 0.95,
+     "pass_rate_counting_empty_as_fail": 0.95
+    },
+    "ja": {
+     "n": 20,
+     "empty_answers": 0,
+     "verdicts": 20,
+     "coverage": 1.0,
+     "flagged": 6,
+     "flag_rate": 0.3,
+     "pass_rate": 0.7,
+     "pass_rate_counting_empty_as_fail": 0.7
+    }
+   },
+   "flagged_scene_ids": [
+    "pc_ep13_p02_kr",
+    "pc_ep13_p03_ja",
+    "pc_ep13_p03_kr",
+    "pc_ep13_p05_ja",
+    "pc_ep13_p06_ja",
+    "pc_ep16_p02_ja",
+    "pc_ep16_p02_kr",
+    "pc_ep24_p07_ja",
+    "pc_ep37_p05_kr",
+    "pc_ep37_p06_ja",
+    "pc_ep37_p06_kr",
+    "pc_ep37_p07_kr",
+    "pc_ep39_p06_cn"
+   ],
+   "missing_verdicts": []
+  },
+  "R3_Det": {
+   "n": 60,
+   "empty_answers": 0,
+   "verdicts": 60,
+   "coverage": 1.0,
+   "flagged": 16,
+   "flag_rate": 0.2667,
+   "pass_rate": 0.7333,
+   "pass_rate_counting_empty_as_fail": 0.7333,
+   "per_language": {
+    "ko": {
+     "n": 20,
+     "empty_answers": 0,
+     "verdicts": 20,
+     "coverage": 1.0,
+     "flagged": 6,
+     "flag_rate": 0.3,
+     "pass_rate": 0.7,
+     "pass_rate_counting_empty_as_fail": 0.7
+    },
+    "zh": {
+     "n": 20,
+     "empty_answers": 0,
+     "verdicts": 20,
+     "coverage": 1.0,
+     "flagged": 3,
+     "flag_rate": 0.15,
+     "pass_rate": 0.85,
+     "pass_rate_counting_empty_as_fail": 0.85
+    },
+    "ja": {
+     "n": 20,
+     "empty_answers": 0,
+     "verdicts": 20,
+     "coverage": 1.0,
+     "flagged": 7,
+     "flag_rate": 0.35,
+     "pass_rate": 0.65,
+     "pass_rate_counting_empty_as_fail": 0.65
+    }
+   },
+   "flagged_scene_ids": [
+    "pc_ep13_p01_kr",
+    "pc_ep13_p03_kr",
+    "pc_ep13_p05_ja",
+    "pc_ep13_p06_ja",
+    "pc_ep16_p02_ja",
+    "pc_ep16_p04_cn",
+    "pc_ep24_p02_kr",
+    "pc_ep24_p05_ja",
+    "pc_ep24_p07_ja",
+    "pc_ep37_p05_cn",
+    "pc_ep37_p05_kr",
+    "pc_ep37_p06_cn",
+    "pc_ep37_p06_ja",
+    "pc_ep37_p06_kr",
+    "pc_ep37_p07_kr",
+    "pc_ep39_p09_ja"
+   ],
+   "missing_verdicts": []
+  },
+  "R3_WC60": {
+   "n": 60,
+   "empty_answers": 0,
+   "verdicts": 60,
+   "coverage": 1.0,
+   "flagged": 20,
+   "flag_rate": 0.3333,
+   "pass_rate": 0.6667,
+   "pass_rate_counting_empty_as_fail": 0.6667,
+   "per_language": {
+    "ko": {
+     "n": 20,
+     "empty_answers": 0,
+     "verdicts": 20,
+     "coverage": 1.0,
+     "flagged": 6,
+     "flag_rate": 0.3,
+     "pass_rate": 0.7,
+     "pass_rate_counting_empty_as_fail": 0.7
+    },
+    "zh": {
+     "n": 20,
+     "empty_answers": 0,
+     "verdicts": 20,
+     "coverage": 1.0,
+     "flagged": 7,
+     "flag_rate": 0.35,
+     "pass_rate": 0.65,
+     "pass_rate_counting_empty_as_fail": 0.65
+    },
+    "ja": {
+     "n": 20,
+     "empty_answers": 0,
+     "verdicts": 20,
+     "coverage": 1.0,
+     "flagged": 7,
+     "flag_rate": 0.35,
+     "pass_rate": 0.65,
+     "pass_rate_counting_empty_as_fail": 0.65
+    }
+   },
+   "flagged_scene_ids": [
+    "pc_ep13_p01_kr",
+    "pc_ep13_p02_cn",
+    "pc_ep13_p02_kr",
+    "pc_ep13_p05_ja",
+    "pc_ep13_p06_ja",
+    "pc_ep16_p02_ja",
+    "pc_ep16_p02_kr",
+    "pc_ep16_p04_cn",
+    "pc_ep24_p01_cn",
+    "pc_ep24_p05_ja",
+    "pc_ep24_p07_ja",
+    "pc_ep33_p02_cn",
+    "pc_ep33_p04_cn",
+    "pc_ep37_p05_cn",
+    "pc_ep37_p05_kr",
+    "pc_ep37_p06_cn",
+    "pc_ep37_p06_ja",
+    "pc_ep37_p06_kr",
+    "pc_ep37_p07_kr",
+    "pc_ep39_p05_ja"
+   ],
+   "missing_verdicts": []
+  }
+ }
+}

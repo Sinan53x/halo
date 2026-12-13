@@ -1,0 +1,36 @@
+{
+  "bubble": {
+    "clean": true,
+    "compared": {
+      "protected": 636,
+      "reference": 1427
+    },
+    "english_exact": [],
+    "english_near": [],
+    "episode_leaks": [],
+    "exact": [],
+    "level": "bubble",
+    "near": []
+  },
+  "metadata_audit": {
+    "checked": 1000,
+    "duplicate_scene_ids": [],
+    "errors": [],
+    "n_errors": 0,
+    "ok": true,
+    "total_rows": 1028
+  },
+  "scene": {
+    "clean": true,
+    "compared": {
+      "protected": 225,
+      "reference": 678
+    },
+    "english_exact": [],
+    "english_near": [],
+    "episode_leaks": [],
+    "exact": [],
+    "level": "scene",
+    "near": []
+  }
+}

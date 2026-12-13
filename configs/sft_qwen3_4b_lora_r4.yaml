@@ -1,0 +1,71 @@
+# ComicLoc-Agent round 4 stage 1: frontier-distilled LoRA-64 SFT of Qwen/Qwen3-4B-Instruct-2507 on one GPU (Halo 1.3.0,
+# scripts/training/sft.py). Differences from round 3 (`sft_qwen3_4b_lora_r3.yaml`): the comicloc-sft-v4 corpus,
+# 2 epochs at 5e-5 (was 6e-5) with 15 warmup steps (was 20) and evaluation every 40 steps (was 50). LoRA rank 64 /
+# alpha 128, max_length 6144 with packing and save_strategy: epoch (keeps the epoch-1 and epoch-2 adapters through
+# save_total_limit: 2) are unchanged.
+#
+# Every key below is declared by a dataclass that scripts/training/sft.py parses (SFTScriptArguments, trl SFTConfig,
+# ModelArguments, ParallelismArguments). tests/test_modal_r4.py checks that against the Halo checkout.
+#
+# Placeholder: HF_NAMESPACE is replaced by scripts/launch_*.sh with $HF_NAMESPACE before launch (`dataset` cannot be
+# overridden on the command line). The frozen HF dataset ships whole-episode `train` and `validation` splits. It is
+# loaded without an `@train` selector and without test_size, so Halo evaluates on those episodes instead of randomly
+# re-splitting rows.
+#
+# Launch on Modal (1x H200 by default; scripts/modal_app.py overrides output_dir to /outputs/comicloc-r4-sft and
+# model_name_or_path to --base-model):
+#   bash scripts/launch_modal.sh sft-r4 [--gpu H200|B200] [--base-model Qwen/Qwen3-8B] --execute
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+
+# --- Dataset ---
+dataset:
+- HF_NAMESPACE/comicloc-sft-v4
+conversation_field: messages
+tools_field: tools
+assistant_message_template: "<|im_start|>assistant\n"
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+num_train_epochs: 2.0
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 15
+
+# --- Sequence Length & Packing ---
+max_length: 6144          # multi-turn repair transcripts on dense pages stay under this cap
+packing: true
+
+# --- Output ---
+output_dir: checkpoints/comicloc-r4-sft-qwen3-4b-lora
+eval_strategy: steps
+eval_steps: 40
+save_strategy: epoch
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4

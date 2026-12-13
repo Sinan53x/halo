@@ -1,0 +1,92 @@
+# ComicLoc-Agent round 4 DPO: a RECORD of the settings the judged R4 DPO runs used. No code reads this file.
+#
+# Attribution: both R4 DPO runs were trained by Hugging Face TRL's DPOTrainer, called directly from
+# scripts/modal_rest_em.py::train_dpo inside the Halo 1.3.0 training image (public.ecr.aws/whitecircle/halo:hopper-1.3.0)
+# on one Modal H200. They did NOT run Halo's scripts/training/preference/dpo.py, and Halo's config loader never saw this
+# file. train_dpo hard-codes the TRL DPOConfig below and takes the rest from the `modal run` flags in `launch`.
+# `bash scripts/reproduce_r4.sh verify` checks that every value under trl_dpo_config and peft_lora still matches that
+# function, so this record cannot drift from the code without the check failing.
+#
+# Steps and commands: docs/REPRODUCE.md. "unrecorded" means no saved evidence shows the value. Treat it as unknown.
+
+recipe: r4_dpo
+trainer: trl.DPOTrainer
+entrypoint: scripts/modal_rest_em.py::train_dpo
+image: public.ecr.aws/whitecircle/halo:hopper-1.3.0   # tag only; digest and the TRL/transformers/PEFT versions are unrecorded
+hardware: 1x H200 (Modal)
+
+# --- DPO iteration 1, parent A of the R4 soup (eval tag r4_dpo_wc_ep2) ---
+iter1:
+  init_model: Sinanxv/comicloc-qwen3-4b          # R2 champion (R2 WC-GRPO step 40, merged); revision unrecorded
+  dataset: Sinanxv/comicloc-dpo-v4-wc
+  dataset_revision: 73f67fc5f563a33f6b411d70143259fa3fa9ef74   # data/built-r4/dpo_wc_r4_manifest.json
+  pairs: {train: 413, test: 43}
+  num_train_epochs: 2.0
+  checkpoint_used: checkpoint-104 (epoch 2)
+  merged_as: /outputs/comicloc-r4-dpo-wc-ep2-merged
+  launch: >-
+    modal run scripts/modal_rest_em.py --stage dpo --init-model <iter1.init_model> --dataset <iter1.dataset>
+    --dst <run dir> --lr 1.5e-5 --beta 0.1 --epochs 2
+
+# --- DPO iteration 2, parent B of the R4 soup (eval tag r4_dpo_iter2_from_restem_ep1) ---
+iter2:
+  init_model: /outputs/comicloc-r4-rest-em-wc-ep2-merged
+  dataset: Sinanxv/comicloc-dpo-v4-iter2-wc
+  dataset_revision: ff04d6ec8e1ea6ecc8bb06a17896f58685a3c617   # data/built-r4/dpo_wc_iter2_r4_manifest.json
+  pairs: {train: 660, test: 86}
+  num_train_epochs: 2.0
+  checkpoint_used: checkpoint-83 (epoch 1)
+  merged_as: /outputs/comicloc-r4-dpo-iter2-from-restem-ep1-merged
+  launch: >-
+    modal run scripts/modal_rest_em.py --stage dpo --init-model <iter2.init_model> --dataset <iter2.dataset>
+    --dst <run dir> --lr 1.5e-5 --beta 0.1 --epochs 2
+
+# Recovered from both runs. See data/built-r4/training_evidence.json.
+learning_rate: 1.5e-5
+seed: 42
+data_seed: null
+
+# --- Fixed in train_dpo for both iterations (checked by reproduce_r4.sh verify) ---
+trl_dpo_config:
+  beta: 0.1
+  loss_type: sigmoid
+  lr_scheduler_type: cosine
+  warmup_steps: 10
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4
+  gradient_checkpointing: true
+  bf16: true
+  max_length: 6144
+  eval_strategy: epoch
+  save_strategy: epoch
+  save_total_limit: 2
+  save_only_model: true
+  logging_steps: 1
+  report_to: none
+  dataloader_num_workers: 2
+  # Not set by train_dpo, so the library defaults apply: seed and data_seed (transformers default seed 42).
+  # rpo_alpha stays 0.0 and full_finetune stays false at the CLI defaults. The runs record no flags that override them.
+
+peft_lora:
+  r: 64
+  lora_alpha: 128          # train_dpo sets lora_alpha = 2 * r
+  lora_dropout: 0.0
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  reference_model: none    # ref_model=None with a PEFT adapter: TRL scores the reference with the adapter disabled
+
+# Rows are rendered with the init model's chat template, including the `tools` column. Rows whose chosen or rejected
+# completion does not extend the rendered prompt are dropped silently. The run log prints the rendered pair count,
+# and that log is not in this repository.
+
+# --- Merge and soup into R4 ---
+merge: bash scripts/launch_modal.sh merge --adapter <run dir>/checkpoint-<step> --dst <merged dir> --execute
+soup:
+  entrypoint: scripts/modal_rest_em.py::soup_models
+  alpha: 0.5               # bf16 tensors averaged in fp32: 0.5 * A + 0.5 * B, cast back to bf16
+  model_a: /outputs/comicloc-r4-dpo-wc-ep2-merged          # A/B order affects only which config/tokenizer files are copied
+  model_b: /outputs/comicloc-r4-dpo-iter2-from-restem-ep1-merged
+  dst: /outputs/comicloc-r4-soup-dpo-i1-i2
+  hub_repo: Sinanxv/comicloc-qwen3-4b-r4-champion
+  hub_revision_private: 38d4c467cc9c7b90fa83f996e54f9d46747da207   # docs/HALO_FINISH_PLAN.md; check it against the Hub

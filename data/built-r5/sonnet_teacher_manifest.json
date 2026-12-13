@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-12-10T19:37:21+00:00",
+  "model": "anthropic/claude-sonnet-5.5",
+  "seed": 501,
+  "max_turns": 6,
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "max_new_tokens": 1536,
+  "contract": "comicloc.env",
+  "rollouts_path": "~/.cache/comicloc/r5_sonnet_teacher/rollouts.jsonl",
+  "candidate_scenes_ranked": 240,
+  "scenes_attempted": 160,
+  "scenes_completed": 160,
+  "scenes_answered": 160,
+  "stop_reason": null,
+  "openrouter_cost_usd": 3.44032,
+  "openrouter_billed_calls": 575,
+  "per_language": {
+    "ja": 53,
+    "zh": 53,
+    "ko": 54
+  },
+  "mean_sonnet_score": 0.6233,
+  "mean_4b_score_same_scenes": 0.5588,
+  "mean_sfx_coverage": 0.359,
+  "mean_bubble_fit": 0.6124,
+  "mean_chrf_pp": 39.2941,
+  "mean_bubble_coverage": 0.7314,
+  "json_valid_rate": 0.8375,
+  "per_language_scores": {
+    "ko": {
+      "n": 54,
+      "sonnet": 0.6123,
+      "r4_4b": 0.5457
+    },
+    "zh": {
+      "n": 53,
+      "sonnet": 0.608,
+      "r4_4b": 0.5373
+    },
+    "ja": {
+      "n": 53,
+      "sonnet": 0.6499,
+      "r4_4b": 0.5938
+    }
+  },
+  "zero_eval_overlap": true
+}

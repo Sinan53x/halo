@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --nav-h: 52px;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  :focus-visible { @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-paper; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-ink/10 bg-white shadow-[0_1px_0_rgba(22,21,26,0.04),0_14px_34px_rgba(26,23,20,0.05)]; }
+  .chip { @apply inline-flex items-center whitespace-nowrap gap-1 rounded-full px-2 py-0.5 text-xs font-semibold; }
+  .label { @apply text-[11px] font-bold uppercase tracking-[0.16em] text-ink-mute; }
+  .seg { @apply inline-flex rounded-xl border border-ink/10 bg-paper-deep p-1; }
+  .seg > button { @apply rounded-lg px-3 py-2 text-sm font-semibold text-ink-soft transition-colors; }
+  .seg > button[aria-pressed="true"] { @apply bg-ink text-white shadow-[2px_2px_0_rgba(26,23,20,0.18)]; }
+  .seg > button:not([aria-pressed="true"]):hover { @apply bg-white text-ink; }
+
+  /* Comic panel: hard ink border, offset shadow, square-ish corners. */
+  .panel { @apply rounded-[6px] border-2 border-ink bg-white shadow-panel; }
+  /* Narration caption box: the yellow rectangle comics use for "Meanwhile...". Used for provenance labels. */
+  .caption { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] border-[1.5px] border-ink bg-caption px-1.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase leading-4 tracking-[0.08em] text-ink; }
+  .caption-muted { @apply caption bg-white text-ink-soft; }
+  .press { transition: transform 140ms var(--ease-out); }
+  .press:active { transform: scale(0.97); }
+  .halftone { background-image: radial-gradient(rgba(22, 21, 26, 0.13) 1px, transparent 1.2px); background-size: 7px 7px; }
+}
+
+.korean { font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+* { scrollbar-width: thin; scrollbar-color: rgba(22, 21, 26, 0.34) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: rgba(22, 21, 26, 0.28); border-radius: 999px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* Range input used as the compare-slider handle: invisible track, full-height hit area. */
+.compare-range { -webkit-appearance: none; appearance: none; background: transparent; cursor: ew-resize; }
+.compare-range::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 100vh; background: transparent; }
+.compare-range::-moz-range-thumb { width: 44px; height: 100vh; background: transparent; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,289 @@
+{
+ "dataset": "ComicLoc-Agent synthetic Korean/Chinese manhwa episodes",
+ "created": "2026-12-06",
+ "source": "openai_synthetic",
+ "license": "Apache-2.0",
+ "attribution": "ComicLoc-Agent synthetic manhwa dataset (Apache-2.0)",
+ "generator": {
+  "provider": "openai",
+  "model": "gpt-4.1-mini",
+  "prompt_version": "manhwa-gen-v1"
+ },
+ "critic": {
+  "provider": "openrouter",
+  "models": [
+   "qwen/qwen3-235b-a22b-2507",
+   "google/gemini-2.5-flash-lite"
+  ],
+  "threshold": 3.5,
+  "prompt_version": "manhwa-critic-v1"
+ },
+ "requested_episodes": 35,
+ "kept_episodes": 20,
+ "kept_scenes": 120,
+ "bubbles": 247,
+ "sfx": 63,
+ "scenes_by_lang": {
+  "ko": 78,
+  "zh": 42
+ },
+ "splits": {
+  "train": 102,
+  "val": 18,
+  "eval": 0
+ },
+ "rejected_episodes": [
+  {
+   "episode_id": "syn_murim_ko_000",
+   "reason": "critic_or_schema",
+   "details": [
+    {
+     "models": [
+      "google/gemini-2.5-flash-lite",
+      "qwen/qwen3-235b-a22b-2507"
+     ],
+     "mean": {
+      "naturalness": 5.0,
+      "honorific_accuracy": 5.0,
+      "schema_validity": 5.0
+     },
+     "passed": false,
+     "schema_issues": [
+      "b01:unknown_speaker"
+     ],
+     "prompt_version": "manhwa-critic-v1"
+    }
+   ]
+  },
+  {
+   "episode_id": "syn_murim_zh_005",
+   "reason": "critic_or_schema",
+   "details": [
+    {
+     "models": [
+      "google/gemini-2.5-flash-lite",
+      "qwen/qwen3-235b-a22b-2507"
+     ],
+     "mean": {
+      "naturalness": 4.0,
+      "honorific_accuracy": 4.0,
+      "schema_validity": 5.0
+     },
+     "passed": false,
+     "schema_issues": [
+      "b01:unknown_speaker"
+     ],
+     "prompt_version": "manhwa-critic-v1"
+    }
+   ]
+  },
+  {
+   "episode_id": "syn_murim_ko_010",
+   "reason": "critic_or_schema",
+   "details": [
+    {
+     "models": [
+      "google/gemini-2.5-flash-lite",
+      "qwen/qwen3-235b-a22b-2507"
+     ],
+     "mean": {
+      "naturalness": 4.5,
+      "honorific_accuracy": 4.5,
+      "schema_validity": 5.0
+     },
+     "passed": false,
+     "schema_issues": [
+      "b02:unknown_speaker"
+     ],
+     "prompt_version": "manhwa-critic-v1"
+    }
+   ]
+  },
+  {
+   "episode_id": "syn_hunter_tower_ko_016",
+   "reason": "critic_or_schema",
+   "details": [
+    {
+     "models": [
+      "google/gemini-2.5-flash-lite",
+      "qwen/qwen3-235b-a22b-2507"
+     ],
+     "mean": {
+      "naturalness": 5.0,
+      "honorific_accuracy": 5.0,
+      "schema_validity": 5.0
+     },
+     "passed": false,
+     "schema_issues": [
+      "b01:unknown_speaker"
+     ],
+     "prompt_version": "manhwa-critic-v1"
+    }
+   ]
+  },
+  {
+   "episode_id": "syn_academy_fantasy_ko_018",
+   "reason": "critic_or_schema",
+   "details": [
+    {
+     "models": [
+      "google/gemini-2.5-flash-lite",
+      "qwen/qwen3-235b-a22b-2507"
+     ],
+     "mean": {
+      "naturalness": 5.0,
+      "honorific_accuracy": 5.0,
+      "schema_validity": 5.0
+     },
+     "passed": false,
+     "schema_issues": [
+      "b01:unknown_speaker"
+     ],
+     "prompt_version": "manhwa-critic-v1"
+    }
+   ]
+  },
+  {
+   "episode_id": "syn_slice_of_life_zh_019",
+   "reason": "critic_or_schema",
+   "details": [
+    {
+     "models": [
+      "google/gemini-2.5-flash-lite",
+      "qwen/qwen3-235b-a22b-2507"
+     ],
+     "mean": {
+      "naturalness": 3.5,
+      "honorific_accuracy": 3.0,
+      "schema_validity": 5.0
+     },
+     "passed": false,
+     "schema_issues": [],
+     "prompt_version": "manhwa-critic-v1"
+    }
+   ]
+  },
+  {
+   "episode_id": "syn_murim_zh_020",
+   "reason": "critic_or_schema",
+   "details": [
+    {
+     "models": [
+      "google/gemini-2.5-flash-lite",
+      "qwen/qwen3-235b-a22b-2507"
+     ],
+     "mean": {
+      "naturalness": 3.5,
+      "honorific_accuracy": 3.0,
+      "schema_validity": 5.0
+     },
+     "passed": false,
+     "schema_issues": [],
+     "prompt_version": "manhwa-critic-v1"
+    }
+   ]
+  },
+  {
+   "episode_id": "syn_murim_zh_r001",
+   "reason": "critic_or_schema",
+   "details": [
+    {
+     "models": [
+      "google/gemini-2.5-flash-lite",
+      "qwen/qwen3-235b-a22b-2507"
+     ],
+     "mean": {
+      "naturalness": 3.5,
+      "honorific_accuracy": 3.0,
+      "schema_validity": 5.0
+     },
+     "passed": false,
+     "schema_issues": [],
+     "prompt_version": "manhwa-critic-v1"
+    }
+   ]
+  },
+  {
+   "episode_id": "syn_murim_zh_r006",
+   "reason": "critic_or_schema",
+   "details": [
+    {
+     "models": [
+      "google/gemini-2.5-flash-lite",
+      "qwen/qwen3-235b-a22b-2507"
+     ],
+     "mean": {
+      "naturalness": 3.5,
+      "honorific_accuracy": 3.0,
+      "schema_validity": 5.0
+     },
+     "passed": false,
+     "schema_issues": [],
+     "prompt_version": "manhwa-critic-v1"
+    },
+    {
+     "models": [
+      "google/gemini-2.5-flash-lite",
+      "qwen/qwen3-235b-a22b-2507"
+     ],
+     "mean": {
+      "naturalness": 4.0,
+      "honorific_accuracy": 3.0,
+      "schema_validity": 5.0
+     },
+     "passed": false,
+     "schema_issues": [],
+     "prompt_version": "manhwa-critic-v1"
+    }
+   ]
+  },
+  {
+   "episode_id": "syn_murim_ko_022",
+   "reason": "critic_or_schema",
+   "details": [
+    {
+     "models": [
+      "google/gemini-2.5-flash-lite",
+      "qwen/qwen3-235b-a22b-2507"
+     ],
+     "mean": {
+      "naturalness": 3.5,
+      "honorific_accuracy": 3.0,
+      "schema_validity": 5.0
+     },
+     "passed": false,
+     "schema_issues": [],
+     "prompt_version": "manhwa-critic-v1"
+    },
+    {
+     "models": [
+      "google/gemini-2.5-flash-lite",
+      "qwen/qwen3-235b-a22b-2507"
+     ],
+     "mean": {
+      "naturalness": 3.5,
+      "honorific_accuracy": 3.0,
+      "schema_validity": 5.0
+     },
+     "passed": false,
+     "schema_issues": [],
+     "prompt_version": "manhwa-critic-v1"
+    }
+   ]
+  }
+ ],
+ "estimated_spend_usd": {
+  "openai": 0.1,
+  "openrouter": 0.066
+ },
+ "notes": "Whole-episode split, eval_frac=0.0 so eval stays pure Pepper&Carrot + fresh_eval. Batch 2 retried rejected episodes and added buffer episodes.",
+ "dropped_over_cap": [],
+ "ko_scene_share": 0.65,
+ "dropped_for_lang_balance": [
+  "syn_academy_fantasy_ko_008",
+  "syn_academy_fantasy_ko_r004",
+  "syn_hunter_tower_ko_001",
+  "syn_modern_romance_ko_024",
+  "syn_murim_ko_r002"
+ ]
+}
